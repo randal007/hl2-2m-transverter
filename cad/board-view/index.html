@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>2 m transverter board</title>
+<meta name="claude:search" content="Interactive 3D view of a routed four-layer circuit board for a 28 to 144 MHz ham radio transverter. Turn and zoom the board, tap a part to see its value and nets, pull the copper layers apart, and flip it over. A green PCB on a plain ground, like a KiCad or Gerber 3D board viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4e2da,#1b1c1a);--ink:light-dark(#1a1c18,#f1f0e8);--soft:light-dark(#55574f,#b3b4a9);--card:light-dark(#fbfaf5,#292b27);--line:light-dark(#c4c2b6,#45483f);--hot:light-dark(#a8420f,#ffa262)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 16px 0;display:flex;gap:4px 16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:22px;line-height:1.1;font-weight:600;margin:0}
+header p{margin:0;color:var(--soft);font-size:14px}
+main{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-3px;cursor:grab}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--soft);pointer-events:none}
+#info{position:absolute;left:16px;right:16px;bottom:8px;max-width:400px;background:var(--card);border-radius:10px;padding:12px 52px 12px 14px;max-height:55%;overflow:auto}
+#info[hidden]{display:none}
+#info b{font-size:18px;font-weight:600}#info p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+#info .n{color:var(--hot)}
+#x{position:absolute;right:4px;top:4px;width:44px;border:0;background:none;font-size:22px;padding:0}
+footer{padding:8px 16px 14px;display:grid;gap:8px;max-width:760px;width:100%;margin-inline:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 auto}
+button,input[type=search]{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;padding:0 12px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+input[type=search]{font-size:16px;flex:1 1 130px;width:130px}
+label.s{display:flex;align-items:center;gap:12px;height:36px}label.s input{flex:1;accent-color:var(--hot);height:36px}
+</style></head><body>
+<header><h1>2 m transverter board</h1><p>139 × 146 mm, four layers, 232 parts</p></header>
+<main><canvas id="c" tabindex="0" aria-label="3D view of the circuit board. Drag to turn, pinch or scroll to zoom, arrow keys to turn."></canvas>
+<div id="msg" role="status">Loading the board…</div>
+<div id="info" hidden aria-live="polite"><div id="t"></div><button id="x" aria-label="Close">×</button></div></main>
+<footer>
+<div class="row" id="views"><button data-v="3d">3D</button><button data-v="top">Top</button><button data-v="back">Bottom</button><button data-v="rf">RF</button><button data-v="pa">50 W</button></div>
+<label class="s" for="ex">Pull layers apart<input id="ex" type="range" min="0" max="100" value="0"></label>
+<div class="row"><button id="parts" aria-pressed="true">Parts</button><button id="can" aria-pressed="false">Shield</button><input id="q" type="search" placeholder="Find U7, C54…" aria-label="Find a part" list="refs" autocomplete="off"><datalist id="refs"></datalist></div>
+</footer>
+<script src="view.js"></script>
+</body></html>

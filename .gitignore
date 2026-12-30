@@ -5,3 +5,4 @@ out/
 fp-info-cache
 *.kicad_prl
 *.lck
+cad/board-view/board.json
