@@ -31,10 +31,12 @@ jobs:
           fi
           S
           docker run --rm --user root -v "$PWD:/w" kicad/kicad:10.0 bash /w/run.sh
+      - name: Pass or fail
+        run: python3 hardware/scripts/gate.py out
       - name: Summary
         if: always()
         run: |
-          { echo '```'; cat out/version.txt; echo 'KiCad findings by type:'; grep -oE '^\[[a-z_]+\]' out/erc.rpt | sort | uniq -c; grep MISSING out/footprints.txt || echo 'All named footprints exist'; tail -n 200 out/erc.rpt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; cat out/version.txt; echo 'KiCad findings by type:'; grep -oE '^\[[a-z_]+\]' out/erc.rpt | sort | uniq -c; grep MISSING out/footprints.txt || echo 'All named footprints exist'; python3 hardware/scripts/gate.py out || true; tail -n 200 out/erc.rpt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cat out/erc.rpt
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1,0 +1,10 @@
+(version 1)
+# Edge-mount SMA jacks straddle the board edge: their pads reach the edge by design.
+(rule "SMA pads at the board edge"
+  (constraint edge_clearance (min 0mm))
+  (condition "A.memberOfFootprint('J1') || A.memberOfFootprint('J2') || A.memberOfFootprint('J3') || B.memberOfFootprint('J1') || B.memberOfFootprint('J2') || B.memberOfFootprint('J3')"))
+
+# INA226 (MSOP-10, 0.5 mm pitch): its pins sit 0.195 mm apart whatever net class they carry.
+(rule "INA226 pin spacing"
+  (constraint clearance (min 0.15mm))
+  (condition "A.memberOfFootprint('U11') && B.memberOfFootprint('U11')"))

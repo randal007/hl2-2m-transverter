@@ -20,7 +20,7 @@ fp('C_1111_HighQ','High-Q RF capacitor, 1111 case (2.8 x 2.8 mm)',[('1',-1.4,0,1
 fp('PowerPads_2','Two M3 ring-lug or heavy wire pads for 15 A',[('1',-6,0,9,9,3.4),('2',6,0,9,9,3.4)],rect(-10.8,-4.9,10.8,4.9,'F.SilkS'),'through_hole',-6,6)
 # DC1: printed coupler. Main line 2.8 mm, gap 1.2, sense line 0.8, 22 mm long. Inner layers must be cleared under it.
 def poly(x1,y1,x2,y2,k):return f'(fp_poly (pts (xy {x1} {y1}) (xy {x2} {y1}) (xy {x2} {y2}) (xy {x1} {y2})) (stroke (width 0) (type solid)) (fill solid) (layer "F.Cu") (uuid "{U(k)}"))'
-n='Coupler_30dB';o=[f'(footprint "{n}" (version 20240108) (generator "tv_gen") (layer "F.Cu") (descr "Printed -30 dB coupler at 146 MHz for FR-4 with ground 1.5 mm below. Terminate pads 3 and 4 with 137 ohm. No copper on inner layers here") (attr exclude_from_pos_files exclude_from_bom) (net_tie_pad_groups "1,2" "3,4")']
+n='Coupler_30dB';o=[f'(footprint "{n}" (version 20240108) (generator "tv_gen") (layer "F.Cu") (descr "Printed -30 dB coupler at 146 MHz for FR-4 with ground 1.5 mm below. Terminate pads 3 and 4 with 137 ohm. No copper on inner layers here") (attr exclude_from_pos_files) (net_tie_pad_groups "1,2" "3,4")']
 for k,v,y,l in(('Reference','REF**',-3.2,'F.SilkS'),('Value',n,5,'F.Fab')):o.append(f'(property "{k}" "{v}" (at 0 {y} 0) (layer "{l}") (uuid "{U(n+k)}") (effects (font (size 1 1) (thickness 0.15))))')
 o+=[poly(-11,-1.4,11,1.4,n+'a'),poly(-11,2.6,11,3.4,n+'b')]
 for k,x,y,w,h in(('1',-10.3,0,1.4,2.8),('2',10.3,0,1.4,2.8),('3',-10.6,3,.8,.8),('4',10.6,3,.8,.8)):o.append(f'(pad "{k}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu") (uuid "{U(n+k+"p")}"))')
@@ -72,9 +72,9 @@ fp2('SW_Toggle_NKK_M2012_RightAnglePC','NKK M2012 SPDT miniature toggle, right-a
 # PROVISIONAL. Known from DS-PP1545: 7.9 mm pole pitch, housing 7.9 x 24.6 mm, bottom-row tail about 28.6 mm behind the
 # mating face, tail 5.8 mm below. Anderson's PCB layout drawing (hole size and staple holes) was not available.
 # Anderson specifies 2.3 to 3.8 mm thick boards for its PCB contacts; this board is 1.6 mm.
-fp2('Powerpole_PP15-45_1336G1_2pole_PROVISIONAL','PROVISIONAL Anderson PP15/45 2-pole on 1336G1 right-angle PCB contacts. Pole pitch 7.9 mm and tail position from DS-PP1545; tail slot size and staple holes are guesses. Anderson rates PCB contacts for 2.3-3.8 mm boards. Pad 1 red (+), pad 2 black (-)',
-   [('1',-3.95,0,'oval',3.6,5.6,(2.0,4.0)),('2',3.95,0,'oval',3.6,5.6,(2.0,4.0))],
-   G(-7.9,-28.6,7.9,-4.0,'F.Fab')+G(-8,-28.7,8,-3.9,'F.SilkS')[1:]+panel(-28.6,9),'through_hole',(-8.5,-29.1,8.5,3.3),ref=(0,4.2),val=(0,-20),texts=(('PANEL',0,-27.6,'Dwgs.User',.8),('PROVISIONAL',0,-14,'F.Fab',1.2),('+',-3.95,-6,'F.SilkS',1.5),('-',3.95,-6,'F.SilkS',1.5)))
+fp2('Powerpole_PP15-45_1336G1_2pole_PROVISIONAL','PROVISIONAL Anderson PP15/45 2-pole on 1336G1 right-angle PCB contacts. Pole pitch 7.9 mm and tail position from DS-PP1545; tail slot size and staple holes are guesses. Anderson rates PCB contacts for 2.3-3.8 mm boards. Pad 1 red (+), pad 2 black (-): red on the left looking into the contacts, tongues down (as in the 3D model)',
+   [('1',3.95,0,'oval',3.6,5.6,(2.0,4.0)),('2',-3.95,0,'oval',3.6,5.6,(2.0,4.0))],
+   G(-7.9,-28.6,7.9,-4.0,'F.Fab')+G(-8,-28.7,8,-3.9,'F.SilkS')[1:]+panel(-28.6,9),'through_hole',(-8.5,-29.1,8.5,3.3),ref=(0,4.2),val=(0,-20),texts=(('PANEL',0,-27.6,'Dwgs.User',.8),('PROVISIONAL',0,-14,'F.Fab',1.2),('+',3.95,-6,'F.SilkS',1.5),('-',-3.95,-6,'F.SilkS',1.5)))
 
 # SO-239 on the rear plate, joined to the board by a strap to the centre contact and a ground bracket under the flange screws.
 # Positions from the 3D model (main_board.part: strap hole 16.5 mm from the board edge, bracket holes 9.6 mm either side, 5 mm from the edge).

@@ -2,7 +2,7 @@
 
 A 28 to 144 MHz transverter for the Hermes Lite 2: about 50 W, one board, extruded aluminum case, Wi-Fi monitoring.
 
-**Status: paper design. Nothing has been built, and there is no board layout yet. Don't order boards from this.**
+**Status: paper design. Nothing has been built, and the board layout has only just started. Don't order boards from this.**
 
 - [Schematic](docs/schematic.pdf)
 - [RF notes](docs/rf.md)
