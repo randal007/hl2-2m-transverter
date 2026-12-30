@@ -37,7 +37,7 @@ Below about 3 C at the heatsink the circuit reads the sensor as failed and won't
 - CI fails on any ERC error, missing footprint, DRC error or schematic/board mismatch (`scripts/gate.py`). Unrouted connections are allowed until the board is routed. Silkscreen warnings are counted, not failed.
 
 ### Footprints drawn for the edge parts
-- Powerpole PP15/45 with 1336G1 right-angle contacts: **provisional**. Anderson's PCB hole drawing is behind a login, so the pole pitch (7.9 mm) and tail position (28.6 mm behind the mating face) come from the DS-PP1545 sheet. Anderson rates these PCB contacts for boards 2.3 to 3.8 mm thick; this board is 1.6 mm.
+- Powerpole PP15/45 with 1336G1 right-angle contacts: **provisional**. Anderson's PCB hole drawing is behind a login, so the pole pitch (7.9 mm) and tail position (28.6 mm behind the mating face) come from the DS-PP1545 sheet. Anderson rates these PCB contacts for boards 2.3 to 3.8 mm thick; this board is 1.6 mm. The owner chose to keep them on 1.6 mm (they don't take much force to unplug), so the board stays 1.6 mm.
 - SO-239 on a strap and bracket: the centre pin is wired to a pad, the bracket bolts to the board.
 - RCA jack: Same Sky RCJ-011 drawing.
 - Power switch: NKK M2012 right angle (terminal code 30), from the Series M catalogue. The catalogue gives no hole sizes, so the 1.7 mm holes are my choice.
