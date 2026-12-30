@@ -680,7 +680,7 @@
   },
   {
    "title": "Solder the tall parts",
-   "note": "Stand both output coils about 1.3 mm off the board. One white capacitor sits partly under the second coil, and they mustn't touch.\nSolder the ESP32 flat by its edge pads, its USB end flush with the board edge: tack two corners, check it, then the rest. Its firmware loads over USB-C, through the front plate once it's built.\nCheck the big capacitor's stripe.\nTrim every joint on the back to 2 mm or less, and wear glasses while you do.",
+   "note": "Let both output coils' feet rest on their pads. That leaves the turns about 0.7 mm above the board, so they never rub on it.\nSolder the ESP32 flat by its edge pads, its USB end flush with the board edge: tack two corners, check it, then the rest. Its firmware loads over USB-C, through the front plate once it's built.\nCheck the big capacitor's stripe.\nTrim every joint on the back to 2 mm or less, and wear glasses while you do.",
    "moves": [
     {
      "add": [

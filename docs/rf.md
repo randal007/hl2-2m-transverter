@@ -31,7 +31,7 @@ Made by `hardware/scripts/layout.py`. Coordinates are mm from the left edge (x) 
 - Each bandpass filter has its coils alternately above and below the signal line, with the trimmer opposite each coil. This doubles the spacing between neighbouring coils and cuts their coupling.
 - LO_TX and LO_RX leave the splitter (just inside the shield, over J3) as In2 striplines, between the In1 and bottom-layer grounds, so they never cross the IF lines on top.
 - Rear edge, left to right: TX IN (J1), RX OUT (J2), LO (J3), PTT, Powerpole, antenna, fan. The antenna wire's hole is right beside relay K1's antenna contact.
-- The antenna wire and its two ground braids (12 or 14 AWG, 1/4 in tinned) stay as short as the jack allows, about 20 mm. The braids solder straight to the top ground, with vias to the planes. +12 V and FAN_FORCE cross under the wire on the top layer, between its pad and the ground pads; the bottom ground is unbroken there. Have the RF reviewer look at it.
+- The antenna wire and its two ground braids (12 or 14 AWG, 1/4 in tinned) stay as short as the jack allows, about 20 mm. The braids solder straight to the top ground, with vias to the planes. +12 V and FAN_FORCE cross under the wire on In2, just behind its pad. The top, In1 and bottom grounds are all unbroken there, so the wire never sees them.
 - K1 lies on its side (rotated 90). That is the only way round where the antenna, TX and RX lines don't cross.
 - The 50 W path: module output, low-pass column at the right edge (x 126), coupler DC1, K1's NO contact. Inner layers are cleared under all of it (rule areas `rf-clear ...`) and under the three bandpass filters.
 - TX_DRV reaches module pin 1 from the rear side: there are ground pins on both sides of it.

@@ -159,11 +159,12 @@ DCX = XO - 14.3                            # coupler centre: IN pad at XO-4, OUT
 K1X = DCX - 10.3 - 25.0                    # K1 rotated 90: NO A at K1X+25, COM A at K1X+20, NC A at K1X+15
 ANTX = K1X + 20.0
 # The line drops straight off the module's output lead (ground leads 1.4 mm either side), then turns 45
-# degrees into the column. The inner shunt capacitors sit 5 mm off the column so the turn clears them.
+# degrees into the column. The inner shunt capacitors sit 5 mm off the column so the turn clears them. C67 and C68
+# sit in the gap between the two coils, so neither coil's body hangs over a capacitor.
 put('C64', XO - 5.0, 78.0, 180); put('C65', XO + 4.0, 78.0, 0)
-put('L16', XO, 86.0, 270)
-put('C66', XO - 5.0, 94.5, 180); put('C67', XO + 4.0, 94.5, 0); put('C68', XO + 4.0, 98.0, 0)
-put('L17', XO, 103.0, 270)
+put('L16', XO, 85.65, 270)
+put('C66', XO - 5.0, 94.5, 180); put('C67', XO + 4.0, 92.7, 0); put('C68', XO + 4.0, 96.2, 0)
+put('L17', XO, 103.2, 270)
 put('C69', XO + 4.0, 110.5, 0); put('C70', XO + 4.0, 114.0, 0)
 put('DC1', DCX, YC, 180)                   # IN at the right end, sense line 3 mm toward the front
 put('K1', K1X, YC, 90)
@@ -380,11 +381,12 @@ def project_settings(pro):
 
 def keepouts(b):
     """No copper on In1/In2 under the 50 W path, the coupler, the output-filter parts and the bandpass
-    resonators (docs/rf.md): the bottom layer is their ground."""
+    resonators (docs/rf.md): the bottom layer is their ground. The antenna area stops 1 mm behind J7's pad, so
+    +12V and FAN_FORCE can cross there on In2, between solid ground on the top layer, In1 and the bottom."""
     for z in list(b.Zones()):
         if z.GetIsRuleArea() and (z.GetZoneName().startswith("rf-clear") or z.GetZoneName() == 'no vias under the XIAO'): b.Delete(z)
     areas = [(XO - 6, 71, XO + 6, YC + 2.5, 'output filter'), (DCX - 12, YC - 4.5, XO + 2, YC + 2.5, 'coupler'),
-             (K1X + 13, YC - 2.5, K1X + 28, BOARD['l'], 'relay and antenna'), (19, Y1 - 9, 47, Y1 + 9, 'filter 1'),
+             (K1X + 13, YC - 2.5, K1X + 28, 133.6, 'relay and antenna'), (19, Y1 - 9, 47, Y1 + 9, 'filter 1'),
              (11, Y2 - 9, 39, Y2 + 9, 'filter 2'), (25, Y4 - 9, 52, Y4 + 9, 'filter 3')]
     for x1, y1, x2, y2, name in areas:
         z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetZoneName('rf-clear ' + name)

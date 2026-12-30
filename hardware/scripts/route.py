@@ -52,11 +52,12 @@ def rf50(b):
     XO, YC, ANTX, DCX = L.XO, L.YC, L.ANTX, L.DCX
     w = 2.8
     # off the module lead straight down (its ground leads are 1.4 mm either side), then 45 degrees
-    trk(b, RFO, [(122.0, 68.0), (122.0, 72.5), (XO, 78.0), (XO, 81.5)], w)
+    trk(b, RFO, [(122.0, 68.0), (122.0, 72.5), (XO, 78.0), (XO, 81.15)], w)
     trk(b, RFO, [(XO - 2.2, 78.0), (XO + 2.2, 78.0)], w)                 # over C64 and C65
-    trk(b, N2, [(XO, 90.5), (XO, 98.5)], w)
-    trk(b, N2, [(XO - 2.2, 94.5), (XO + 2.2, 94.5)], w); trk(b, N2, [(XO, 98.0), (XO + 2.2, 98.0)], w)
-    trk(b, N3, [(XO, 107.5), (XO, YC), (XO - 2.6, YC)], w)              # into the coupler's IN pad
+    trk(b, N2, [(XO, 90.15), (XO, 98.7)], w)
+    trk(b, N2, [(XO - 2.2, 94.5), (XO, 94.5)], w)                       # C66
+    trk(b, N2, [(XO, 92.7), (XO + 2.2, 92.7)], w); trk(b, N2, [(XO, 96.2), (XO + 2.2, 96.2)], w)  # C67, C68
+    trk(b, N3, [(XO, 107.7), (XO, YC), (XO - 2.6, YC)], w)              # into the coupler's IN pad
     trk(b, N3, [(XO, 110.5), (XO + 2.2, 110.5)], w); trk(b, N3, [(XO, YC), (XO + 2.2, YC)], w)
     # coupler OUT pad lands on K1's NO contact; tune pad C73 beside it
     k14 = (DCX - 10.3, YC)
