@@ -12,7 +12,7 @@ jobs:
           cat > run.sh <<'S'
           set -u; cd /w/hardware/transverter; O=/w/out
           kicad-cli version | tee $O/version.txt
-          V=$(kicad-cli version | cut -d. -f1,2); T=$(find / -name fp-lib-table -path '*template*' 2>/dev/null | head -1); echo "footprint table: $T"
+          V=$(kicad-cli version | cut -d. -f1,2); T=/usr/share/kicad/template/fp-lib-table; echo "footprint table: $T"
           mkdir -p ~/.config/kicad/$V && cp "$T" ~/.config/kicad/$V/fp-lib-table
           F=$(dirname "$(find / -type d -name 'Resistor_SMD.pretty' 2>/dev/null | head -1)"); echo "footprints: $F"
           export KICAD10_FOOTPRINT_DIR="$F"

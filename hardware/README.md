@@ -1,6 +1,6 @@
-# 2 m transverter: one-board KiCad schematic, revision D
+# 2 m transverter: one-board KiCad schematic, revision E
 
-Paper design. Nothing here has been built, and the files have not been opened in KiCad yet.
+Paper design. Nothing here has been built, and nobody has reviewed it yet.
 This version replaces the two separate boards of revision A.
 
 - `transverter/`: the whole transverter on one board, with a parts list (`_bom.csv`)
@@ -25,15 +25,15 @@ This version replaces the two separate boards of revision A.
 - It can only stop transmit (INHIBIT) or force the fan on (FAN_FORCE). It can't key the amplifier, turn the fan off or override a cutoff.
 - No firmware is written yet. Check the module's pin order against Seeed's drawing before layout.
 
-## Checked without KiCad
-A separate script read the finished file back: no unconnected pins, missing junctions, undriven inputs or supplies, or clashing outputs. Filters were simulated from the values in the file.
+## Checks
+KiCad 10's electrical rules check runs on every push. A separate script also read the finished file back: no unconnected pins, missing junctions, undriven inputs or supplies, or clashing outputs. Filters were simulated from the values in the file.
 Fan circuit, simulated: fan on at 45 C, off at 36. Bias cut 75 C, back on 66. The 5 V regulator's tolerance moves the cut between about 72 and 78 C, and the sensor can add 2 C either way. An open or shorted sensor lead cuts the bias.
 Below about 3 C at the heatsink the circuit reads the sensor as failed and won't transmit.
 
 ## Still open
-1. Footprints to draw from the makers' drawings: DC1 printed coupler, Anderson Powerpole PCB contacts, SO-239, RCA jack, power switch, ESP32 sockets.
+1. Footprints to draw from the makers' drawings: Anderson Powerpole PCB contacts, SO-239, RCA jack, power switch, ESP32 sockets.
 2. Board layout.
-3. KiCad's own rule checks. Expect a warning that symbol library `tv` isn't found, since the symbols are embedded.
+3. KiCad's design rule check, once there is a layout.
 4. Check transistor, diode and regulator pin numbers again, and whether RF near the module upsets the LM35.
 5. A review by a second person before ordering.
 

@@ -171,7 +171,7 @@ s.ox=s.oy=0
 # ---- monitor
 s.ox=200
 s.txt(2,6,'MONITOR: can stop transmit or force the fan on. The hardware cutoffs work without it',2.4)
-s.add('INA226',12,20,'INA226','Package_SO:VSSOP-10_3x3mm_P0.5mm')
+s.add('INA226',12,20,'INA226','Package_SO:MSOP-10_3x3mm_P0.5mm')
 for dy,n in((-3,'VIN_F'),(-1,'VMOD'),(1,'VMOD')): s.w((7,20+dy),(5,20+dy)); s.lab(5,20+dy,n,True)
 for dx in(-2,0,2): s.gnd(12+dx,26)
 s.w((12,14),(12,12)); s.lab(12,12,'3V3_X',True); s.w((12,12),(20,12)); s.add('C_V',20,14,'100n') ; s.gnd(20,16)

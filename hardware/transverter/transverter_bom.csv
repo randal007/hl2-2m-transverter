@@ -88,7 +88,7 @@ Qty,Value,References,Footprint
 1,47u 25V,C82,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm
 2,10u 1A,L18 L19,Inductor_SMD:L_1210_3225Metric
 1,12V FAN,J8,Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical
-1,INA226,U11,Package_SO:VSSOP-10_3x3mm_P0.5mm
+1,INA226,U11,Package_SO:MSOP-10_3x3mm_P0.5mm
 2,4.7k,R48 R49,Resistor_SMD:R_0805_2012Metric
 1,Seeed XIAO ESP32S3,U12,to be drawn
 1,MCP6004,U13,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm
