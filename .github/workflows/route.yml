@@ -1,0 +1,52 @@
+name: Place and route
+# Rebuilds the board from layout.py and route.py, checks it, and commits it to the same branch.
+# Runs when a commit message contains [route].
+on: { push: { branches-ignore: [main], paths: ['hardware/scripts/**', '.github/workflows/route.yml'] } }
+permissions: { contents: write }
+jobs:
+  route:
+    if: contains(github.event.head_commit.message, '[route]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Freerouting 2.6.0
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh api repos/freerouting/freerouting/releases/tags/v2.6.0 --jq '.assets[].name' | tee assets.txt
+          mkdir -p fr && gh release download v2.6.0 --repo freerouting/freerouting --dir fr --pattern '*linux*x64*' || true
+          ls -la fr; cd fr; for f in *.zip; do [ -f "$f" ] && unzip -q "$f"; done; for f in *.tar.gz *.tgz; do [ -f "$f" ] && tar xf "$f"; done; find . -maxdepth 3 | head -40
+      - name: Place, route, check
+        run: |
+          mkdir -p out && chmod 777 out
+          cat > run.sh <<'S'
+          set -eu; cd /w/hardware; export TMPDIR=/w/out
+          V=$(kicad-cli version | cut -d. -f1,2); mkdir -p ~/.config/kicad/$V && cp /usr/share/kicad/template/fp-lib-table ~/.config/kicad/$V/fp-lib-table
+          export FREEROUTING=$(find /w/fr -type f -name 'freerouting-cli*' ! -name '*.zip' ! -name '*.gz' ! -name '*.cfg' ! -name '*.jar' | head -1); echo "freerouting: $FREEROUTING"; chmod +x "$FREEROUTING"
+          python3 scripts/layout.py --force
+          kicad-cli pcb drc --severity-error --format json -o /w/out/placed.json transverter/transverter.kicad_pcb || true
+          python3 scripts/route.py || { tail -50 /w/out/freerouting.log; exit 1; }
+          tail -15 /w/out/freerouting.log || true
+          kicad-cli pcb drc --severity-all --schematic-parity --format json -o /w/out/drc.json transverter/transverter.kicad_pcb
+          python3 scripts/jlc.py
+          S
+          docker run --rm --user root -e HOME=/root -v "$PWD:/w" kicad/kicad:10.0 bash /w/run.sh
+      - name: Report
+        if: always()
+        run: |
+          python3 - <<'P'
+          import json,os
+          for n in ('placed','drc'):
+              if os.path.exists(f'out/{n}.json'):
+                  d=json.load(open(f'out/{n}.json')); print('==',n,'unrouted',len(d['unconnected_items']),'parity',len(d.get('schematic_parity',[])))
+                  for v in d['violations']:
+                      if v['severity']=='error': print(v['type'],'|',v['description'],'|',' ; '.join(f"{i['description']} @{i['pos']['x']:.2f},{i['pos']['y']:.2f}" for i in v['items']))
+                  if n=='drc':
+                      for v in d['unconnected_items']: print('UNROUTED',' ; '.join(f"{i['description']} @{i['pos']['x']:.2f},{i['pos']['y']:.2f}" for i in v['items']))
+          P
+      - name: Commit the board
+        run: |
+          sudo chown -R "$USER" hardware
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add hardware/transverter/transverter.kicad_pcb hardware/transverter/transverter.kicad_pro hardware/fab
+          git commit -m "Board placed and routed by the workflow" && git push

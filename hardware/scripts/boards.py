@@ -4,7 +4,7 @@ FP['L']='tv:AirCoil_39nH'
 SMAFP='Connector_Coaxial:SMA_Amphenol_132289_EdgeMount'
 def bpf(s,x,y):
     res=lambda fx:[('p','C',fx),('w',5),('p','CT','3-10p'),('w',5),('p','L',COIL),('w',5)]
-    return s.row(x,y,[('s','C','8.2p'),('w',2),*res('15p'),('s','C','2.4p'),('w',2),*res('18p'),('s','C','2.4p'),('w',2),*res('15p'),('s','C','8.2p')])
+    return s.row(x,y,[('s','C','8.2p'),('w',2),*res('15p'),('s','C','2.4p'),('w',2),*res('20p'),('s','C','2.4p'),('w',2),*res('15p'),('s','C','8.2p')])
 def amp(s,x,y,rail):
     """DC block, PGA-103+, bias choke with decoupling, DC block"""
     x=s.row(x,y,[('s','C','1n'),('w',1)]); s.add('PGA103',x+4,y,'PGA-103+','Package_TO_SOT_SMD:SOT-89-3'); s.gnd(x+4,y+3); x+=8
@@ -26,15 +26,15 @@ s.by=166
 y=16
 s.txt(4,5,'TRANSMIT: 28 MHz in, 144 MHz up to +17 dBm out',2.4)
 sma(s,8,y,'TX IN (HL2 RF1)',True)
-x=pad(s,8,y,'54.9','562'); s.add('MIX_IFL',x+4,y,'ADE-1+','RF_Mini-Circuits:Mini-Circuits_CD636_H4.11mm'); mixgnd(s,x+4,y+3); s.lab(x+4,y-4,'LO_TX'); x+=8
+x=pad(s,8,y,'51','510'); s.add('MIX_IFL',x+4,y,'ADE-1+','RF_Mini-Circuits:Mini-Circuits_CD636_H4.11mm'); mixgnd(s,x+4,y+3); s.lab(x+4,y-4,'LO_TX'); x+=8
 x=bpf(s,x,y); x=s.row(x,y,[('w',1)]); x=amp(s,x,y,'5V_TX'); s.w((x,y),(x+3,y)); s.lab(x+3,y,'TX_A')
 y=39
-s.w((4,y),(7,y)); s.lab(4,y,'TX_A'); x=bpf(s,7,y); x=pad(s,x,y,'88.7','82.5'); x=amp(s,x,y,'5V_TX'); x=pad(s,x,y,'432','11.5'); s.lab(x,y,'TX_DRV')
+s.w((4,y),(7,y)); s.lab(4,y,'TX_A'); x=bpf(s,7,y); x=pad(s,x,y,'100','100'); x=amp(s,x,y,'5V_TX'); x=pad(s,x,y,'470','10'); s.lab(x,y,'TX_DRV')
 y=62
 s.txt(4,51,'RECEIVE: 144 MHz in from the relays, 28 MHz out',2.4)
 s.lab(8,y,'RX_IN',True); x=s.row(8,y,[('w',1)]); x=amp(s,x,y,'5V_RX'); x=s.row(x,y,[('w',1)]); x=bpf(s,x,y)
 s.add('MIX_RFL',x+4,y,'ADE-1+','RF_Mini-Circuits:Mini-Circuits_CD636_H4.11mm'); mixgnd(s,x+4,y+3); s.lab(x+4,y-4,'LO_RX'); x+=8
-x=s.row(x,y,[('w',2),('p','C','68p'),('w',4),('s','L','330n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','68p'),('w',4)]); x=pad(s,x,y,'300','18'); sma(s,x,y,'RX OUT (HL2 ANT)',False)
+x=s.row(x,y,[('w',2),('p','C','68p'),('w',4),('s','L','330n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','68p'),('w',4)]); x=pad(s,x,y,'300','20'); sma(s,x,y,'RX OUT (HL2 ANT)',False)
 y=86
 s.txt(4,77,'116 MHz OSCILLATOR SPLITTER',2.4)
 sma(s,8,y,'116 MHz (HL2 CL2)',True); x=s.row(8,y,[('w',1),('s','C','10n'),('w',2),('p','C','39p'),('w',5)])
@@ -62,7 +62,7 @@ s.w((10,12),(12,12)); s.add('F_H',14,12,'15A','Fuse:Fuseholder_Blade_ATO_Littelf
 s.add('D_V',20,14,'SMCJ16A','Diode_SMD:D_SMC'); s.gnd(20,16)
 s.add('C_V',28,14,'1000u 25V','Capacitor_THT:CP_Radial_D12.5mm_P5.00mm'); s.gnd(28,16)
 s.add('C_V',34,14,'100n'); s.gnd(34,16); s.lab(53,12,'+12V')
-s.add('L7805',64,12,'L7805 + clip-on heatsink','Package_TO_SOT_THT:TO-220-3_Vertical'); s.gnd(64,15); s.w((68,12),(78,12)); s.add('C_V',72,14,'10u'); s.gnd(72,16); s.lab(78,12,'+5V')
+s.add('L7805',64,12,'L7805CV','tv:TO-220-3_InWindow'); s.gnd(64,15); s.w((68,12),(78,12)); s.add('C_V',72,14,'10u'); s.gnd(72,16); s.lab(78,12,'+5V')
 s.add('C_V',56,14,'10u 25V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(56,16); s.add('PWR_FLAG',47,18); s.gnd(47,18)
 # ---- PTT and the signal board
 s.txt(92,6,'CONTROL CONNECTORS',2.4)
@@ -143,7 +143,7 @@ s.add('LM35',12,y,'LM35DT/NOPB','tv:TO-220-3_InWindow'); s.w((5,y-3),(12,y-3)); 
 s.w((16,y),(20,y)); s.add('R_V',20,y+2,'10k'); s.gnd(20,y+4); s.w((20,y),(22,y)); s.row(22,y,[('s','R','2k')]); s.w((26,y),(37,y)); s.add('C_V',30,y+2,'100n'); s.gnd(30,y+4); s.lab(37,y,'SENSE')
 def div(x,name,ra,rb):
     s.lab(x,y-3,'+5V'); s.add('R_V',x,y-1,ra); s.w((x,y+1),(x,y+2)); s.w((x,y+2),(x+4,y+2)); s.lab(x+4,y+2,name); s.add('R_V',x,y+4,rb); s.gnd(x,y+6)
-div(46,'REF_FAN','10k 1%','976R 1%'); div(70,'REF_HOT','10k 1%','1.58k 1%'); div(82,'REF_MIN','10k 1%','56R 1%')
+div(46,'REF_FAN','10k 1%','1k 1%'); div(70,'REF_HOT','10k 1%','1.58k 1%'); div(82,'REF_MIN','10k 1%','51R 1%')
 # comparators
 cx,cy=48,44
 s.add('LM2901',cx,cy,'LM2901','Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'); s.lab(cx,cy-9,'+12V'); s.gnd(cx,cy+9)
@@ -203,7 +203,7 @@ for k,(gn,dn,q) in enumerate((('INHIBIT','BIAS_EN','2N7002'),('FAN_FORCE','FAN_N
 # its own supply
 s.lab(4,100,'+12V',True); s.row(4,100,[('s','SW','JP','Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'),('s','L','10u 1A','Inductor_SMD:L_1210_3225Metric'),('w',8)])
 s.add('C_V',15,102,'10u 25V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(15,104); s.add('PWR_FLAG',13,100)
-s.add('L7805',24,100,'L7805 + clip-on heatsink','Package_TO_SOT_THT:TO-220-3_Vertical'); s.gnd(24,103); s.w((28,100),(34,100)); s.add('C_V',31,102,'22u 16V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(31,104)
+s.add('L7805',24,100,'L7805CV','tv:TO-220-3_InWindow'); s.gnd(24,103); s.w((28,100),(34,100)); s.add('C_V',31,102,'22u 16V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(31,104)
 s.add('D_H',36,100,'SS14','Diode_SMD:D_SMA'); s.w((38,100),(44,100)); s.lab(44,100,'5V_X'); s.add('PWR_FLAG',40,100)
 s.ox=0
 

@@ -88,12 +88,12 @@ def power15(b):
     trk(b, '/VMOD', [(97.3, 74.2), (97.3, 74.7)], 0.25)
 
 def fence(b):
-    """Shield can: a 1.2 mm ground ring on F.Cu, bare of solder mask, with vias every 3 mm. Nets that
+    """Shield walls: a 4 mm ground ring (blank copper-clad board soldered both sides) on F.Cu, bare of solder mask, with vias every 3 mm. Nets that
     cross it go under on In2."""
     x1, y1, x2, y2 = L.SHIELD
     pts = [(x1, y1), (x2, y1), (x2, y2), (x1, y2), (x1, y1)]
-    trk(b, 'GND', pts, 1.2)
-    L.rrect(b, x1, y1, x2, y2, 0, pcbnew.F_Mask, 1.2)
+    trk(b, 'GND', pts, L.SHIELD_STRIP)
+    L.rrect(b, x1, y1, x2, y2, 0, pcbnew.F_Mask, L.SHIELD_STRIP)
     out = []
     for a, c in zip(pts, pts[1:]):
         n = int(math.hypot(c[0] - a[0], c[1] - a[1]) // 3)
@@ -137,7 +137,7 @@ class Obstacles:
             s.add_track(t)
         W, Lb = L.BOARD['w'], L.BOARD['l']
         s.cut = [(0, 0, W, Lb)]
-        s.holes = [(x - w / 2, y - h / 2, x + w / 2, y + h / 2) for k in ('module_window', 'sensor_window', 'switch_window')
+        s.holes = [(x - w / 2, y - h / 2, x + w / 2, y + h / 2) for k in L.WINDOWS
                    for x, y, w, h in [L.BOARD[k]]]
     def add_track(s, t):
         a, c = t.GetStart(), t.GetEnd()
@@ -243,7 +243,7 @@ def keepouts():
         return f'    (keepout "" (polygon {layer} 0  {D(x1, y1)}  {D(x2, y1)}  {D(x2, y2)}  {D(x1, y2)}  {D(x1, y1)}))\n'
     W, Lb, e = L.BOARD['w'], L.BOARD['l'], 0.6
     out = rect('signal', 0, 0, W, e) + rect('signal', 0, Lb - e, W, Lb) + rect('signal', 0, 0, e, Lb) + rect('signal', W - e, 0, W, Lb)
-    for k in ('module_window', 'sensor_window', 'switch_window'):
+    for k in L.WINDOWS:
         x, y, w, h = L.BOARD[k]; out += rect('signal', x - w / 2 - e, y - h / 2 - e, x + w / 2 + e, y + h / 2 + e)
     x1, y1, x2, y2 = L.XIAO_NOVIA
     out += f'    (via_keepout "" (polygon signal 0  {D(x1, y1)}  {D(x2, y1)}  {D(x2, y2)}  {D(x1, y2)}  {D(x1, y1)}))\n'
@@ -330,7 +330,7 @@ def drop_dangling(pcb):
 def solid_window_pads(b):
     """The LM35's ground pin sits at the window edge, with no room for thermal spokes."""
     for f in b.GetFootprints():
-        if f.GetReference() in ('U9', 'SW2', 'D4', 'D5', 'U12', 'U14'):
+        if f.GetReference() in ('U9', 'SW2', 'D4', 'D5', 'U12', 'U14', 'U6'):
             for p in f.Pads(): p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 if __name__ == '__main__':
