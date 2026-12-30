@@ -1,1 +1,1 @@
-{"title": "Coils down, tracks out from under the antenna wire", "reason": "The output coils now sit straight on their pads, because C67 and C68 moved into the gap between them. The +12 V and fan tracks cross under the antenna wire on an inner layer, below solid ground."}
+{"title": "Only ground under the output coils", "reason": "The +5 V and power switch tracks moved out from under the two output coils. Both now cross the 50 W path on an inner layer, below solid ground."}
