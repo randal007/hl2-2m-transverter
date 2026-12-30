@@ -3,16 +3,16 @@ part "Trimmer capacitor" {
   material "Ceramic" (density: 3000 kg/m3)
   color "#e8e2d2"
   bought
-  designation "3-10 pF ceramic SMD trimmer"
-  // rough: typical 4 mm body; check the chosen part's drawing.
-  sketch body_plan on xy(0.1 mm) { body = rect(4 mm, 3.4 mm, corner: 0.6 mm) }
-  body = extrude(body_plan, 1.6 mm)
-  sketch rotor_plan on body.top { rotor = circle(d: 3 mm) }
-  rotor = extrude(rotor_plan, 0.9 mm)
+  designation "EW Electronics SGC3S100, 3-10 pF ceramic trimmer, 4.5 x 3.2 mm"
+  // rough: overall size from the maker; the details are typical.
+  sketch body_plan on xy(0.1 mm) { body = rect(3.2 mm, 3.6 mm, corner: 0.5 mm) }
+  body = extrude(body_plan, 0.9 mm)
+  sketch rotor_plan on body.top { rotor = circle(d: 2.6 mm) }
+  rotor = extrude(rotor_plan, 0.5 mm)
   color rotor "#d8b45a"
-  sketch slot_plan on rotor.top { slot = rect(2.2 mm, 0.5 mm, turn: 35 deg) }
-  slot = cut(slot_plan, depth: 0.5 mm)
-  sketch tab_plan on xy(0.1 mm) { tabs = repeat(rect(1.4 mm, 1.4 mm), at: [[0, 2 mm], [0, -2 mm]]) }
+  sketch slot_plan on rotor.top { slot = rect(1.9 mm, 0.5 mm, turn: 35 deg) }
+  slot = cut(slot_plan, depth: 0.3 mm)
+  sketch tab_plan on xy(0.1 mm) { tabs = repeat(rect(1.4 mm, 0.8 mm), at: [[0, 1.85 mm], [0, -1.85 mm]]) }
   tabs = extrude(tab_plan, 0.3 mm)
   color tabs "#d2d5d8"
   // Where it sits on the board.

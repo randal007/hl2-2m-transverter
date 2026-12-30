@@ -18,7 +18,7 @@ part "Case half with the module" {
   body = extrude(profile_plan, 150 mm, both: true)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 
-  // Drilled through the flat wall, so the module and sensor bolt to the heatsink, and the fan's screws reach their nuts.
+  // Drilled through the flat wall, so the module, sensor and this case half all bolt to the heatsink.
   module_holes = hole(body.top, at: [[0, -22 mm], [60 mm, -22 mm]], d: 3.4 mm)
   sensor_hole = hole(body.top, at: [[30 mm, -36.5 mm], [50 mm, -36.5 mm]], d: 3.4 mm)
   case_holes = hole(body.top, at: [[-52.5 mm, 52.5 mm], [52.5 mm, 52.5 mm], [-52.5 mm, -52.5 mm], [52.5 mm, -52.5 mm]], d: 3.4 mm)

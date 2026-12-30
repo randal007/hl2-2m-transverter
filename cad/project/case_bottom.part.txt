@@ -3,7 +3,7 @@ part "Case half with the feet" {
   material "6063-T5" (density: 2700 kg/m3)
   color "#30353b"
   bought
-  designation "Half of a split case"
+  designation "Half of a split extruded aluminum PCB enclosure, 145 x 54 x 150 mm, with its end screws"
   // rough: typical inside profile. Sellers don't publish it, so measure the real case before ordering the board.
   param wall = 1.5 mm in 1.2..2.5 mm "Wall thickness"
   param slot_gap = 6 mm in 4..9 mm "Flat wall to the board, in the slot used"

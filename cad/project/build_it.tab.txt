@@ -2,7 +2,7 @@
  "title": "Build it",
  "about": "Solder one board, bolt it to the heatsink and fan, slide the board in and close it",
  "show": "build",
- "format": "4.162",
+ "format": "4.163",
  "before": [
   {
    "title": "Buy and measure the case first",
@@ -51,12 +51,18 @@
    "note": "At least {block.thick as length} thick and 25 mm wide, 100 mm long. File it to suit your case"
   },
   {
-   "name": "{material} sheet, 0.8 to 1 mm",
+   "name": "Solid copper wire, 12 or 14 AWG",
    "parts": [
-    "antenna_strap.part",
-    "ground_bracket.part"
+    "antenna_wire.part"
    ],
-   "note": "A piece about 40 × 50 mm"
+   "note": "50 mm of ordinary house wire, stripped bare. It carries the 50 W to the jack"
+  },
+  {
+   "name": "Tinned copper ground braid, 1/4 inch wide",
+   "parts": [
+    "ground_braid.part"
+   ],
+   "note": "60 mm makes both ground braids, with spare"
   },
   {
    "name": "{material} sheet, {shield_cover.t as length}",
@@ -232,20 +238,20 @@
      }
     },
     {
-     "title": "Drill eight holes",
-     "note": "Clamp the drilled case half to its back as the template.\nDrill the module, sensor and heat switch holes 2.5 mm, and the four fan holes 3.4 mm.\nThe base is thin, so go gently, and check that the fan holes land between fins.",
+     "title": "Drill twelve holes",
+     "note": "Clamp the drilled case half to its back as the template, and drill the module, sensor, heat switch and four case holes 2.5 mm.\nThe four fan holes are only in the heatsink. Mark them from the fan itself, 124.5 mm apart, and drill them 2.5 mm too. They fall close to a fin each, so file a small nick where a screw would touch.\nThe base is thin, so go gently.",
      "do": {
       "tool": "drill_press",
-      "on": "module_taps + sensor_tap + fan_holes",
+      "on": "module_taps + sensor_tap + case_taps + fan_taps",
       "in": "clamps"
      }
     },
     {
-     "title": "Tap four of them",
-     "note": "M3 for the module, sensor and heat switch. Keep the tap square, since the base is only {heatsink.base_t as length} thick.\nUse a drop of oil, and back up half a turn every turn. File every burr flat.",
+     "title": "Tap all twelve",
+     "note": "M3 for the module, sensor, heat switch, case and fan. Keep the tap square, since the base is only {heatsink.base_t as length} thick.\nUse a drop of oil, and back up half a turn every turn. File every burr flat.",
      "do": {
       "tool": "tap",
-      "on": "module_taps + sensor_tap",
+      "on": "module_taps + sensor_tap + case_taps + fan_taps",
       "in": "clamps"
      }
     }
@@ -271,7 +277,7 @@
     },
     {
      "title": "Drill one half",
-     "note": "Lay the bare main board inside, in its slots, and mark the module, sensor, heat switch and fan holes.\nDrill all eight at 3.4 mm, and file both faces flat.\nSand the anodizing off where the two blocks sit, and at the cut ends, so they ground.",
+     "note": "Lay the bare main board inside, in its slots, and mark the module, sensor, heat switch and case screw holes.\nDrill all eight at 3.4 mm, and file both faces flat.\nSand the anodizing off where the two blocks sit, and at the cut ends, so they ground.",
      "do": {
       "tool": "drill_press",
       "on": "module_holes + sensor_hole + case_holes",
@@ -363,53 +369,36 @@
   },
   {
    "parts": [
-    "antenna_strap.part"
+    "antenna_wire.part"
    ],
    "inputs": [
-    "method = Shear and bend"
+    "method = Cut and bend"
    ],
    "steps": [
     {
-     "title": "Cut and bend the antenna strap",
-     "note": "Cut it {antenna_strap.xsize as length} wide, drill 3.3 mm, then bend it to match the picture.",
+     "title": "Cut the antenna wire",
+     "note": "Cut {antenna_wire.d as length} wire about 35 mm long, strip it bare and tin both ends.\nBend it square about 10 mm from one end. Trim it when it's in place: shorter is better.",
      "do": {
       "tool": "wire_cutters",
       "on": "all"
-     }
-    },
-    {
-     "title": "Bend it",
-     "note": "Keep the foot flat, since it carries 50 W to the board.",
-     "do": {
-      "tool": "folding_brake",
-      "does": "bend"
      }
     }
    ]
   },
   {
    "parts": [
-    "ground_bracket.part"
+    "ground_braid.part"
    ],
    "inputs": [
-    "method = Laser and bend"
+    "method = Cut and bend"
    ],
    "steps": [
     {
-     "title": "Cut the ground bracket",
-     "note": "Print the template, or have it laser cut.",
-     "outsourced": true,
+     "title": "Make two ground braids",
+     "note": "Cut two pieces about 22 mm long. Near one end, open the weave with a pointed tool until an M3 screw passes, rather than cutting strands.\nTin that end lightly, so it doesn't fray under the nut.",
      "do": {
-      "tool": "laser_cutter",
+      "tool": "wire_cutters",
       "on": "all"
-     }
-    },
-    {
-     "title": "Bend its foot",
-     "note": "One square bend.",
-     "do": {
-      "tool": "folding_brake",
-      "does": "bend"
      }
     }
    ]
@@ -702,27 +691,6 @@
    }
   },
   {
-   "title": "Solder three nuts behind the board",
-   "note": "They hold the antenna strap and its ground bracket.\nRun a screw in while you solder, to keep the threads clean.",
-   "moves": [
-    {
-     "on": "main_board",
-     "up": "+z"
-    },
-    {
-     "add": "strap_nuts",
-     "on": "main_board",
-     "from": "+z"
-    }
-   ],
-   "solder": {
-    "parts": [
-     "strap_nuts"
-    ],
-    "on": "main_board"
-   }
-  },
-  {
    "title": "Solder the edge connectors",
    "note": "Fit both end plates dry first, so every connector lines up with its hole.\nSolder one pin of each, check again, then solder the rest.\nPin the red and black Powerpole housings together, and glue them to the board so the solder takes no pull. Before power, check with a meter that red is + and mates with your own lead.",
    "moves": [
@@ -797,7 +765,7 @@
   },
   {
    "title": "Bolt the case, heatsink and fan together",
-   "note": "Spread thin thermal paste over the middle of the case wall, and lay the heatsink on it. All the module's heat crosses this joint.\nThe fan's arrow must point down, into the fins. Four M3 × 55 screws go through the guard, fan, heatsink and case, into nuts inside.\nStop when the fan is snug, since its frame can crack. Don't leave the guard off.",
+   "note": "Spread thin thermal paste over the middle of the case wall, and lay the heatsink on it. All the module's heat crosses this joint.\nFour M3 × 4 screws from inside the case hold the two together. Use nothing longer.\nThe fan's arrow must point down, into the fins. Its four long screws go through the guard and fan into the heatsink's base, and must end flush with it, so cut them to length first.\nStop when the fan is snug, since its frame can crack. Don't leave the guard off.",
    "moves": [
     {
      "on": "heatsink",
@@ -809,9 +777,11 @@
      "from": "-z"
     },
     {
-     "add": "fan_nuts",
+     "add": "case_screws",
      "on": "case_top",
-     "from": "-z"
+     "by": "screw",
+     "from": "-z",
+     "with": "screwdriver"
     },
     {
      "add": "fan",
@@ -905,7 +875,7 @@
   },
   {
    "title": "Fit the antenna jack to its plate",
-   "note": "Four M3 × 8 screws. The copper ground bracket goes under the two upper nuts, against bare copper.\nSolder the strap under the jack's cup.",
+   "note": "Four M3 × 8 screws. Put a ground braid under each of the two nuts nearest the circuit board, against the plate's bare copper.\nTighten them well: these two carry the antenna's ground.",
    "moves": [
     {
      "add": "jack_antenna",
@@ -920,7 +890,7 @@
      "with": "screwdriver"
     },
     {
-     "add": "ground_bracket",
+     "add": "ground_braid",
      "on": "rear_plate",
      "from": "-y"
     },
@@ -930,21 +900,12 @@
      "by": "screw",
      "from": "-y",
      "with": "wrench"
-    },
-    {
-     "add": "antenna_strap",
-     "on": "jack_antenna",
-     "from": "-y"
     }
-   ],
-   "do": {
-    "tool": "soldering_iron",
-    "on": "jack_antenna.cup"
-   }
+   ]
   },
   {
    "title": "Fit both end plates",
-   "note": "Fit the Wi-Fi jack to the front plate first: in from the inside, nut outside.\nGuide each over its connectors, and use the two upper end screws only for now.\nThen three M3 × 6 screws hold the strap and bracket to the board.",
+   "note": "Fit the Wi-Fi jack to the front plate first: in from the inside, nut outside.\nGuide each over its connectors, and use the two upper end screws only for now.",
    "moves": [
     {
      "add": "rear_plate",
@@ -981,13 +942,27 @@
      "by": "screw",
      "from": "-y",
      "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Solder the antenna wire and braids",
+   "note": "Put the wire down through its hole in the board, and lay its other end in the jack's cup. Solder both. If your jack's cup is closed all round, solder the wire into it before the plate goes on.\nPress each braid flat on its pad beside the wire, pull it short, and flood it with solder. Use a big iron tip, since the ground copper soaks up heat.\nCheck with a meter that the wire isn't shorted to ground at the cup or the board.",
+   "moves": [
+    {
+     "add": "antenna_wire",
+     "on": "main_board",
+     "from": "-z"
+    }
+   ],
+   "do": [
+    {
+     "tool": "soldering_iron",
+     "on": "antenna_wire"
     },
     {
-     "add": "strap_screws",
-     "on": "main_board",
-     "by": "screw",
-     "from": "-z",
-     "with": "screwdriver"
+     "tool": "soldering_iron",
+     "on": "ground_braid"
     }
    ]
   },
@@ -1129,12 +1104,13 @@
   },
   {
    "title": "To service it later",
-   "note": "Unplug the supply and let it cool. Pull every cable, and the fan's plug.\nTake out the four lower end screws, and lift the lower half off.\nUnclip the Wi-Fi lead from the ESP32. Undo the three strap screws and both end plates.\nUndo the module's two screws, the sensor's one and the heat switch's one. Then slide the board out of the rear, with all three still soldered on.\nUse fresh thermal paste when it goes back.",
+   "note": "Unplug the supply and let it cool. Pull every cable, and the fan's plug.\nTake out the four lower end screws, and lift the lower half off.\nUnclip the Wi-Fi lead from the ESP32. Unsolder the antenna wire at the jack, undo the two nuts that hold the ground braids, then take off both end plates.\nUndo the module's two screws, the sensor's one and the heat switch's one. Then slide the board out of the rear, with all three still soldered on.\nUse fresh thermal paste when it goes back.",
    "show": [
     "main_board",
     "module_screws",
     "sensor_screw",
-    "strap_screws"
+    "antenna_wire",
+    "ground_braid"
    ],
    "do": {
     "tool": "laptop"

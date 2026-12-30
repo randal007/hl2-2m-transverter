@@ -27,12 +27,12 @@ BOARD = dict(
     sensor_window=(99.5, 29.55, 12.6, 17.9),
     switch_window=(113.85, 29.55, 12.6, 17.9),
     reg5x_window=(128.2, 29.55, 12.6, 17.9),
-    # U6 (main 7805) lies on its side at the rear right, tab to the left: the fan's screw and nut at (122, 125.5)
-    # take up the space between the case wall and the board, so the tab and its block must stay below y 128.8.
+    # U6 (main 7805) lies on its side at the rear right, tab to the left: the case screw's head at (122, 125.5)
+    # takes up the space between the case wall and the board, so the tab and its block must stay below y 128.8.
     reg5_window=(121.25, 134.0, 17.9, 12.6),
 )
 WINDOWS = [k for k in BOARD if k.endswith('_window')]
-FAN_NUTS = [(17.0, 20.5), (122.0, 20.5), (17.0, 125.5), (122.0, 125.5)]   # under the board: 120 mm fan, 105 mm hole spacing
+FAN_NUTS = [(17.0, 20.5), (122.0, 20.5), (17.0, 125.5), (122.0, 125.5)]   # under the board: heads of the four screws that hold the case to the heatsink, 105 mm apart (the 140 mm fan's own screws stop in the heatsink)
 ORIGIN = (50.0, 50.0)     # where the board's front-left corner sits on the KiCad sheet
 
 # ---- stackup (JLCPCB JLC04161H-7628, 1.6 mm) and rules ----------------------------------------

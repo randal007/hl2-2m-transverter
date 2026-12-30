@@ -1,5 +1,5 @@
 partdown 3
-assembly "2 m transverter, one board" {
+assembly "2M transverter, one board" {
   // The case stands on its feet, with the heatsink and fan on top.
   frame bench = place(origin: [0, 0, 58 mm], z: [0, 0, 1], x: [1, 0, 0])
   use heatsink = part("heatsink.part")
@@ -16,14 +16,14 @@ assembly "2 m transverter, one board" {
   joint fan_screws_2_on = fixed(guard.screw_2, fan_screws[1].seat, same_way: true)
   joint fan_screws_3_on = fixed(guard.screw_3, fan_screws[2].seat, same_way: true)
   joint fan_screws_4_on = fixed(guard.screw_4, fan_screws[3].seat, same_way: true)
-  // This half of the case sits flat on the heatsink, held by the fan's screws.
+  // This half of the case sits flat on the heatsink, held by four short screws from inside.
   use case_top = part("case_top.part")
   joint case_top_on = fixed(heatsink.foot, case_top.home, same_way: true)
-  use fan_nuts = part("small_nut.part", copies: 4)
-  joint fan_nuts_1_on = fixed(case_top.case_screw_1, fan_nuts[0].seat, same_way: true)
-  joint fan_nuts_2_on = fixed(case_top.case_screw_2, fan_nuts[1].seat, same_way: true)
-  joint fan_nuts_3_on = fixed(case_top.case_screw_3, fan_nuts[2].seat, same_way: true)
-  joint fan_nuts_4_on = fixed(case_top.case_screw_4, fan_nuts[3].seat, same_way: true)
+  use case_screws = part("screw.part", copies: 4, length: 4 mm)
+  joint case_screws_1_on = fixed(case_top.case_screw_1, case_screws[0].seat, same_way: true)
+  joint case_screws_2_on = fixed(case_top.case_screw_2, case_screws[1].seat, same_way: true)
+  joint case_screws_3_on = fixed(case_top.case_screw_3, case_screws[2].seat, same_way: true)
+  joint case_screws_4_on = fixed(case_top.case_screw_4, case_screws[3].seat, same_way: true)
   use module_block = part("block.part")
   joint module_block_on = fixed(case_top.block_home, module_block.home, same_way: true)
   use sensor_block = part("sensor_block.part")
@@ -120,10 +120,12 @@ assembly "2 m transverter, one board" {
   joint jack_supply_on = fixed(main_board.jack_supply_1_at, jack_supply.seat, same_way: true)
   use jack_fan = part("fan_edge.part")
   joint jack_fan_on = fixed(main_board.jack_fan_1_at, jack_fan.seat, same_way: true)
-  use antenna_strap = part("antenna_strap.part")
-  joint antenna_strap_on = fixed(main_board.antenna_strap_1_at, antenna_strap.seat, same_way: true)
-  use ground_bracket = part("ground_bracket.part")
-  joint ground_bracket_on = fixed(main_board.ground_bracket_1_at, ground_bracket.seat, same_way: true)
+  // The antenna jack's own wire and two ground braids, soldered to the board.
+  use antenna_wire = part("antenna_wire.part")
+  joint antenna_wire_on = fixed(main_board.antenna_wire_1_at, antenna_wire.seat, same_way: true)
+  use ground_braid = part("ground_braid.part", copies: 2)
+  joint ground_braid_1_on = fixed(main_board.ground_braid_1_at, ground_braid[0].seat, same_way: true)
+  joint ground_braid_2_on = fixed(main_board.ground_braid_2_at, ground_braid[1].seat, same_way: true)
   use switch = part("switch_edge.part")
   joint switch_on = fixed(main_board.switch_1_at, switch.seat, same_way: true)
   use light_tx = part("led_tx.part")
@@ -193,12 +195,6 @@ assembly "2 m transverter, one board" {
   joint chip_y_7_on = fixed(main_board.chip_y_7_at, chip_y[6].seat, same_way: true)
   joint chip_y_8_on = fixed(main_board.chip_y_8_at, chip_y[7].seat, same_way: true)
   joint chip_y_9_on = fixed(main_board.chip_y_9_at, chip_y[8].seat, same_way: true)
-  use strap_nuts = part("small_nut.part", copies: 3)
-  joint strap_nuts_on = fixed(main_board.strap_nuts, strap_nuts.seat, same_way: true)
-  use strap_screws = part("screw.part", copies: 3, length: 6 mm)
-  joint strap_screws_1_on = fixed(antenna_strap.screw_seat, strap_screws[0].seat, same_way: true)
-  joint strap_screws_2_on = fixed(ground_bracket.screw_1, strap_screws[1].seat, same_way: true)
-  joint strap_screws_3_on = fixed(ground_bracket.screw_2, strap_screws[2].seat, same_way: true)
   // End plates.
   use rear_plate = part("rear_plate.part")
   joint rear_plate_on = fixed(case_top.home, rear_plate.home, same_way: true)
@@ -245,7 +241,8 @@ assembly "2 m transverter, one board" {
   joint fan_lead_on = fixed(heatsink.foot, fan_lead.home, same_way: true)
   pose closed = [bottom_drop: 0 mm]
   pose opened = [bottom_drop: 120 mm]
-  fit t1 = threaded(fan_screws, fan_nuts)
+  fit t1 = threaded(fan_screws, heatsink)
+  fit t9 = threaded(case_screws, heatsink)
   fit t2 = threaded(module_screws, heatsink)
   fit t3 = threaded(sensor_screw, heatsink)
   fit t4 = threaded(heat_switch_screw, heatsink)
@@ -253,6 +250,5 @@ assembly "2 m transverter, one board" {
   fit t6 = threaded(front_screws, case_top)
   fit t7 = threaded(lower_screws, case_bottom)
   fit t8 = threaded(antenna_screws, antenna_nuts)
-  fit t9 = threaded(strap_screws, strap_nuts)
   check no_collisions(sweep: [])
 }

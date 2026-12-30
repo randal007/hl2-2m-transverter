@@ -1,0 +1,11 @@
+partdown 3
+part "Antenna wire" {
+  material "C110 copper" (density: 8940 kg/m3)
+  color "#c77b4a"
+  made by cut then bend
+  // why: the owner's choice, in place of a home-made strap. Solid house wire carries 50 W easily, and stays as short as the jack allows.
+  param d = 2.05 mm in 1.6..2.1 mm "Wire thickness (2.05 is 12 AWG, 1.63 is 14 AWG)"
+  // From the jack's solder cup, down through the board's hole.
+  wire = tube(along: [[0, 6.4 mm, 13.9 mm], [0, 16.5 mm, 13.9 mm], [0, 16.5 mm, -2.8 mm]], d: d, bend: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

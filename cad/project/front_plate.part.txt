@@ -24,7 +24,7 @@ part "Front end plate" {
     w0 = text("POWER", height: 3 mm, font: bold, at: [58.5 mm, -26.5 mm], align: center)
     w1 = text("TX", height: 3 mm, font: bold, at: [46.5 mm, -20.5 mm], align: center)
     w2 = text("ON", height: 3 mm, font: bold, at: [38.5 mm, -20.5 mm], align: center)
-    w3 = text("2 m TRANSVERTER", height: 5 mm, font: bold, at: [-30 mm, -18 mm], align: center)
+    w3 = text("2M TRANSVERTER", height: 5 mm, font: bold, at: [-32 mm, -18 mm], align: center)
     w4 = text("28 MHz IN AND OUT   50 W", height: 2.8 mm, font: bold, at: [-30 mm, -26 mm], align: center)
     w7 = text("USB", height: 2.6 mm, font: bold, at: [8.5 mm, -19.5 mm], align: center)
     w6 = text("WI-FI", height: 2.6 mm, font: bold, at: [8 mm, -45.5 mm], align: center)

@@ -8,20 +8,22 @@
 - Board layout: `hardware/scripts/layout.py` places every part, `hardware/scripts/route.py` routes it (hand-drawn RF and power copper, Freerouting for the rest). See `hardware/README.md` "Board layout". The copper in `cad/project` is only illustrative; `cad/board-view` shows the real board.
 - Added for the layout (owner, 2026-12-30): 300 MHz low-pass in front of the RX amplifier, 100 pF at the XIAO's protection pins, Wi-Fi jack on the front plate.
 - RF rules for the layout: `docs/rf.md`.
-- 3D model of the whole case: `cad/project` (source files for the 3D Builds artifact). It does NOT yet show the regulators on the heatsink, the extra windows, the new shield or the moved fan header.
+- 3D model of the whole case: `cad/project` (source files for the 3D Builds artifact). The published copy and the repo matched on 2026-12-30. It shows the antenna wire and braids, 140 mm fan, and the relay, fuse and supply parts by the jack where the board has them. It does NOT yet show the regulators on the heatsink, the extra windows or the new shield, and most other small parts are only roughly placed.
 - 3D view of the real routed board: `cad/board-view` (run `extract.py`, then serve the folder).
 - ESP32 firmware and app: not started.
 
 ## Owner's decisions
 - One four-layer board in a split extruded aluminum case (145 x 54 x 150 mm), circuit-board end plates, connectors on the board edge, no internal coax except the Wi-Fi lead.
 - Heatsink only, no extra plate: 150 x 150 x 25 mm from AliExpress, base about 3 mm.
-- SO-239 antenna jack, Anderson Powerpole power, plain on/off 12 V fan on a 3-pin PC fan header (any PC fan fits), LM35DT/NOPB bolted to the heatsink.
+- SO-239 antenna jack, Anderson Powerpole power, plain on/off 12 V fan, 140 mm (owner, 2026-12-30), on a 3-pin PC fan header (any PC fan fits), LM35DT/NOPB bolted to the heatsink.
 - Powerpole on the board edge with right-angle PCB contacts, on the 1.6 mm board, even though Anderson rates them for 2.3 to 3.8 mm (owner, 2026-12-30: they don't take much force to unplug). No thicker board.
 - Seeed XIAO ESP32S3 for monitoring, soldered flat at the board's front edge with its USB-C reachable through a front-plate cutout, and a ground strip round it for an optional shield can (owner, 2026-12-30). It may stop transmit or force the fan on. It must never key the amplifier or override a hardware cutoff.
 - Both 7805s bolt to the main heatsink through windows; no clip-on heatsinks (owner, 2026-12-30).
 - Shield can made from blank copper-clad board, 4 mm solder strip (owner, 2026-12-30). JLCPCB fits only its no-fee Basic parts; the owner solders everything else, any package. Keep cost down.
 - Trimmers: EW Electronics SGC3S100 (3-10 pF, active) in place of the discontinued Murata TZB4. Confirmed by the owner 2026-12-30. Same pads, so the choice doesn't affect the routing.
 - SO-239 hookup (owner, 2026-12-30): 12 or 14 AWG wire from the cup to the board, and two 1/4 in tinned ground braids from the lower flange screws. No home-made strap or bracket.
+- 140 mm fan mounting: its screws (124.5 mm spacing) thread into the heatsink's base and end flush. They must NOT go on into the case: the rear-right one would land 1.3 mm from U6's pins. The case half is held to the heatsink by four M3 x 4 screws at the old 105 mm spots, so the board didn't change.
+- Front plate reads "2M TRANSVERTER" (owner, 2026-12-30).
 - No end-of-life parts. Prices in Canadian dollars. Keep it simple and easy to build.
 
 ## Waiting on real parts

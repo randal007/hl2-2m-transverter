@@ -3,13 +3,13 @@ part "Fan screw M3 x 55" {
   material "304 stainless"
   color "#d5d8da"
   bought
-  designation "ISO 7045 M3 x 55, with a washer"
+  designation "ISO 7045 M3 x 55 with a washer, cut to end flush with the heatsink base"
   sketch head_plan on xy { disc = circle(d: 7 mm) }
   head = extrude(head_plan, 2.6 mm)
   crown = fillet(edges(head.top, head.sides), 1.2 mm)
   sketch cross_plan on head.top { cross = rect(4 mm, 0.9 mm) + rect(0.9 mm, 4 mm) }
   cross = cut(cross_plan, depth: 1.4 mm)
   sketch shank_plan on head.bottom { rod = circle(d: 3 mm) }
-  shank = extrude(shank_plan, 55 mm)
+  shank = extrude(shank_plan, 51.5 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
 }
