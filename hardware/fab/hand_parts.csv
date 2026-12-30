@@ -1,0 +1,30 @@
+Value,References,Footprint,Qty
+3-10p,C3 C6 C9 C18 C21 C24 C38 C41 C44,C_Trimmer_Murata_TZB4-A,9
+1000u 25V,C54,CP_Radial_D12.5mm_P5.00mm,1
+22u 35V,C63,CP_Radial_D6.3mm_P2.50mm,1
+15p HQ,C64 C65 C66 C67 C69 C70,C_1111_HighQ,6
+18p HQ,C68,C_1111_HighQ,1
+2.2p tune,C73 C74,C_1111_HighQ,2
+47u 25V,C82,CP_Radial_D6.3mm_P2.50mm,1
+ON green,D4,LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,1
+TX red,D5,LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,1
+15A,F1,Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin,1
+TX IN (HL2 RF1),J1,SMA_Amphenol_132289_EdgeMount,1
+RX OUT (HL2 ANT),J2,SMA_Amphenol_132289_EdgeMount,1
+116 MHz (HL2 CL2),J3,SMA_Amphenol_132289_EdgeMount,1
+13.8V Powerpole PP15-45 red + black -,J4,Powerpole_PP15-45_1336G1_2pole_PROVISIONAL,1
+PTT RCA jack (HL2 EXTTR),J5,RCA_SameSky_RCJ-01_Horizontal,1
+TEST: FWD / REF / 5V / GND,J6,PinHeader_1x04_P2.54mm_Vertical,1
+ANTENNA SO-239,J7,SO239_Strap_Bracket,1
+3-pin PC fan header,J8,Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical,1
+G2RL-2 DC12,K1,Relay_DPDT_Omron_G2RL-2,1
+39 nH air,L1 L2 L3 L5 L6 L7 L10 L11 L12,AirCoil_39nH,9
+68 nH air,L16 L17,AirCoil_68nH,2
+1k,RV1,Potentiometer_Bourns_3296W_Vertical,1
+10k,RV2,Potentiometer_Bourns_3296W_Vertical,1
+POWER 3A,SW1,SW_Toggle_NKK_M2012_RightAnglePC,1
+85C NC switch,SW2,TO-220-2_InWindow,1
+JP,SW3,PinHeader_1x02_P2.54mm_Vertical,1
+L7805CV,U6 U14,TO-220-3_InWindow,2
+LM35DT/NOPB,U9,TO-220-3_InWindow,1
+Seeed XIAO ESP32S3,U12,XIAO_ESP32S3_SMD,1

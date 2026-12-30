@@ -314,6 +314,26 @@
       {
         "netclass": "Power",
         "pattern": "/FAN_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(F2-Pad2)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(D11-K)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(D12-A)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(L19-Pad1)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(U14-IN)"
       }
     ]
   },
