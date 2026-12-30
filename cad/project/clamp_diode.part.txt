@@ -1,5 +1,5 @@
 partdown 3
-part "Supply clamp diode D1" {
+part "Supply clamp diode D3" {
   material "Epoxy" (density: 2000 kg/m3)
   color "#26282c"
   bought
@@ -9,5 +9,10 @@ part "Supply clamp diode D1" {
   sketch lead_plan on xy(0.1 mm) { leads = rect(7.9 mm, 3 mm) }
   leads = extrude(lead_plan, 0.3 mm)
   color leads "#d2d5d8"
+  // The stripe marks the cathode.
+  sketch stripe_plan on body.top { stripe = rect(0.69 mm, 5.31 mm, center: [-2.484 mm, 0]) }
+  stripe = extrude(stripe_plan, 0.03 mm)
+  color stripe "#d9d9d2"
+  // Where it sits on the board.
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

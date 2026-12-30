@@ -21,8 +21,8 @@ part "Rear end plate" {
   color copper "#dcb13c"
   sketch words_plan on plate.end {
     w0 = text("TX IF", height: 2.6 mm, font: bold, at: [60 mm, -17.5 mm], align: center)
-    w1 = text("116 MHz", height: 2.6 mm, font: bold, at: [46 mm, -17.5 mm], align: center)
-    w2 = text("RX IF", height: 2.6 mm, font: bold, at: [32 mm, -17.5 mm], align: center)
+    w1 = text("RX IF", height: 2.6 mm, font: bold, at: [46 mm, -17.5 mm], align: center)
+    w2 = text("116 MHz", height: 2.6 mm, font: bold, at: [32 mm, -17.5 mm], align: center)
     w3 = text("PTT", height: 2.8 mm, font: bold, at: [17.5 mm, -26 mm], align: center)
     w5 = text("+", height: 3 mm, font: bold, at: [1.45 mm, -21.5 mm], align: center)
     w6 = text("-", height: 3 mm, font: bold, at: [-6.45 mm, -21.5 mm], align: center)

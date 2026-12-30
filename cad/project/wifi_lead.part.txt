@@ -5,6 +5,6 @@ part "Wi-Fi antenna lead" {
   bought
   designation "U.FL to SMA bulkhead lead, 100 mm"
   // rough: one short path from the XIAO's U.FL to the front-plate jack, all at the front, away from the RF.
-  run = tube(along: [[12.5 mm, -55 mm, -11.3 mm], [12.5 mm, -55 mm, -22 mm], [8 mm, -60 mm, -39 mm], [8 mm, -66 mm, -39 mm]], d: 1.4 mm, bend: 4 mm)
+  run = tube(along: [[3.65 mm, -53.64 mm, -11.4 mm], [3.65 mm, -53.64 mm, -22 mm], [8 mm, -60 mm, -39 mm], [8 mm, -66 mm, -39 mm]], d: 1.4 mm, bend: 4 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

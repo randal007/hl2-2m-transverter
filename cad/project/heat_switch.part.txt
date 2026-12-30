@@ -4,19 +4,19 @@ part "Backup heat switch" {
   color "#2e3136"
   bought
   designation "Thermal switch, TO-220 style, opens at 85 °C, normally closed"
-  // rough: typical body. why: it opens the module's bias line by itself, with no other electronics. The origin is at the screw hole.
+  // why: it opens the module's bias line by itself, with no other electronics. rough: typical body. The origin is at the screw hole.
   sketch tab_plan on xy { tab = rect(10.16 mm, 14.99 mm, center: [0, 4.69 mm]) - circle(d: 3.8 mm) }
   tab = extrude(tab_plan, 1.3 mm)
   color tab "#d2d5d8"
   sketch body_plan on tab.top { body = rect(10 mm, 8.7 mm, center: [0, 7.8 mm]) }
   body = extrude(body_plan, 3.2 mm)
-  sketch mark_plan on body.top { name = text("85 °C", height: 2 mm, font: bold, at: [0, 7.2 mm], align: center) }
+  sketch mark_plan on body.top { name = text("85 °C", height: 1.7 mm, font: bold, at: [0, 7.2 mm], align: center) }
   mark = extrude(mark_plan, 0.05 mm)
   color mark "#e9ebe6"
-  // rough: leads formed up a little and trimmed to 7 mm.
-  sketch lead_plan on yz(-2.94 mm) { lead = stroke([[12 mm, 2.6 mm], [14 mm, 2.6 mm], [15.2 mm, 3.5 mm], [19 mm, 3.5 mm]], width: 0.5 mm) }
-  lead = extrude(lead_plan, 0.8 mm)
-  leads = repeat(lead, at: [[-2.54 mm, 0, 0], [2.54 mm, 0, 0]])
+  // The leads step up over the window's edge, then down into their holes.
+  sketch lead_plan on yz(-2.89 mm) { lead = stroke([[12 mm, 2.6 mm], [13.2 mm, 2.6 mm], [14 mm, 4 mm], [16.7 mm, 4 mm], [16.7 mm, 0.5 mm]], width: 0.5 mm) }
+  lead = extrude(lead_plan, 0.7 mm)
+  leads = repeat(lead, at: [[0 mm, 0, 0], [5.08 mm, 0, 0]])
   color lead + leads "#dfe2e4"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_seat = place(origin: [0, 0, 1.3 mm], z: [0, 0, 1])

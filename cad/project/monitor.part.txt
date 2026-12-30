@@ -14,7 +14,7 @@ part "ESP32 monitor module" {
   sketch usb_plan on xy(1.2 mm) { usb = rect(8.94 mm, 7.35 mm, center: [0, 8.375 mm], corner: 1 mm) }
   usb = extrude(usb_plan, 3.26 mm)
   color usb "#b8bcc0"
-  sketch plug_plan on xy(1.2 mm) { ufl = circle(d: 2.6 mm, center: [4 mm, -7.5 mm]) }
+  sketch plug_plan on xy(1.2 mm) { ufl = circle(d: 2.6 mm, center: [-4.85 mm, -8.86 mm]) }
   ufl = extrude(plug_plan, 1 mm)
   color ufl "#dcb13c"
   sketch mark_plan on can.top { name = text("ESP32-S3", height: 1.7 mm, font: bold, at: [0, 2 mm], align: center) }

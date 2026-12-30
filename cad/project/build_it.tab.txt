@@ -6,14 +6,14 @@
  "before": [
   {
    "title": "Buy and measure the case first",
-   "note": "The inside of this case is my guess at a typical one. Measure its slot height, its inside width and its screw channels.\nThe board's width, the blocks' thickness and the end plates' screw holes all depend on them.",
+   "note": "The inside of this case is my guess at a typical one. Measure its slot height, its inside width and its screw channels.\nThe board's width, the blocks' thickness and the end plates' screw holes all depend on them.\nThe rails that hold the board may cover no more than 2.2 mm of its edge, because two small parts sit just inside that.",
    "do": {
     "tool": "laptop"
    }
   },
   {
-   "title": "Draw the real circuit board",
-   "note": "This model shows where parts go. Its copper lines aren't a finished circuit.\nUse each maker's drawing for its pads, since most connectors here are typical sizes.\nHave another builder check it before you pay for boards.",
+   "title": "Get the board files checked",
+   "note": "The main board is drawn, and this model copies its parts, holes and top tracks. Order from the board files, not from this model.\nThe Powerpole's holes are a best guess, and the switch's hole sizes too, so check both against real parts.\nHave someone with RF power experience review it before you pay for boards.",
    "do": {
     "tool": "laptop"
    }
@@ -48,7 +48,7 @@
     "block.part",
     "sensor_block.part"
    ],
-   "note": "At least {block.thick as length} thick and 25 mm wide, 100 mm long. File it to suit your case"
+   "note": "At least {block.thick as length} thick and 25 mm wide, 150 mm long. File it to suit your case"
   },
   {
    "name": "Solid copper wire, 12 or 14 AWG",
@@ -65,11 +65,12 @@
    "note": "60 mm makes both ground braids, with spare"
   },
   {
-   "name": "{material} sheet, {shield_cover.t as length}",
+   "name": "Blank copper-clad board, double-sided, 1.6 mm",
    "parts": [
+    "shield_walls.part",
     "shield_cover.part"
    ],
-   "note": "A piece about 95 × 150 mm. Tinplate solders easily"
+   "note": "One piece of 150 × 150 mm makes the shield's four walls and its lid"
   },
   {
    "name": "Enamelled copper wire, 0.8 mm",
@@ -81,7 +82,7 @@
   },
   {
    "name": "Bandpass capacitors, C0G",
-   "note": "For three filters: 6 × 15 pF, 3 × 18 pF, 6 × 2.4 pF, 6 × 8.2 pF"
+   "note": "For three filters: 6 × 15 pF, 6 × 2.4 pF, 6 × 8.2 pF. The three 20 pF come fitted"
   },
   {
    "name": "Output filter capacitors, high-Q RF, 500 V",
@@ -89,7 +90,7 @@
   },
   {
    "name": "Other chips, transistors and diodes",
-   "note": "Take values and counts from the schematic"
+   "note": "Take values and counts from the hand-soldering list in the board files"
   },
   {
    "name": "Supply lead with Powerpole ends",
@@ -127,7 +128,6 @@
   "2.5 and 3.4 mm drill bits",
   "M3 tap",
   "Hacksaw, file and vise",
-  "Tin snips and a straight bending edge",
   "Calipers",
   "Screwdriver for M3 and M4 cross-head screws",
   "5.5 mm wrench",
@@ -210,7 +210,7 @@
    "steps": [
     {
      "title": "Order the three circuit boards",
-     "note": "Send the shop your finished board files, not this model. Have them fit the small chips too, which saves most of the fine soldering.\nFor the main board, ask for two layers, {main_board.thick as length} FR-4 and 2 oz copper, since it carries 10 A.\nFor the end plates, ask for bare ground copper on the inside, and their labels in silkscreen.",
+     "note": "Send the shop the finished board files, not this model.\nFor the main board, ask for four layers, {main_board.thick as length} FR-4, with 1 oz copper outside and 0.5 oz inside. Have them fit only the parts that cost no extra fee.\nFor the end plates, ask for bare ground copper on the inside, and their labels in silkscreen.",
      "outsourced": true,
      "do": {
       "tool": "laptop",
@@ -238,20 +238,20 @@
      }
     },
     {
-     "title": "Drill twelve holes",
-     "note": "Clamp the drilled case half to its back as the template, and drill the module, sensor, heat switch and four case holes 2.5 mm.\nThe four fan holes are only in the heatsink. Mark them from the fan itself, 124.5 mm apart, and drill them 2.5 mm too. They fall close to a fin each, so file a small nick where a screw would touch.\nThe base is thin, so go gently.",
+     "title": "Drill fourteen holes",
+     "note": "Clamp the drilled case half to its back as the template, and drill the module, sensor, heat switch, both regulator and four case holes 2.5 mm.\nThe four fan holes are only in the heatsink. Mark them from the fan itself, 124.5 mm apart, and drill them 2.5 mm too. They fall close to a fin each, so file a small nick where a screw would touch.\nThe base is thin, so go gently.",
      "do": {
       "tool": "drill_press",
-      "on": "module_taps + sensor_tap + case_taps + fan_taps",
+      "on": "module_taps + sensor_tap + regulator_taps + case_taps + fan_taps",
       "in": "clamps"
      }
     },
     {
-     "title": "Tap all twelve",
-     "note": "M3 for the module, sensor, heat switch, case and fan. Keep the tap square, since the base is only {heatsink.base_t as length} thick.\nUse a drop of oil, and back up half a turn every turn. File every burr flat.",
+     "title": "Tap all fourteen",
+     "note": "M3 for all of them. Keep the tap square, since the base is only {heatsink.base_t as length} thick.\nUse a drop of oil, and back up half a turn every turn. File every burr flat.",
      "do": {
       "tool": "tap",
-      "on": "module_taps + sensor_tap + case_taps + fan_taps",
+      "on": "module_taps + sensor_tap + regulator_taps + case_taps + fan_taps",
       "in": "clamps"
      }
     }
@@ -277,10 +277,10 @@
     },
     {
      "title": "Drill one half",
-     "note": "Lay the bare main board inside, in its slots, and mark the module, sensor, heat switch and case screw holes.\nDrill all eight at 3.4 mm, and file both faces flat.\nSand the anodizing off where the two blocks sit, and at the cut ends, so they ground.",
+     "note": "Lay the bare main board inside, in its slots, and mark the module, sensor, heat switch, regulator and case screw holes.\nDrill all ten at 3.4 mm, and file both faces flat.\nSand the anodizing off where the five blocks sit, and at the cut ends, so they ground.",
      "do": {
       "tool": "drill_press",
-      "on": "module_holes + sensor_hole + case_holes",
+      "on": "module_holes + sensor_hole + regulator_holes + case_holes",
       "in": "clamps"
      }
     }
@@ -304,8 +304,8 @@
      }
     },
     {
-     "title": "Saw and drill the three blocks",
-     "note": "Drill at 3.4 mm, using the module's slots and the sensor's hole as templates.",
+     "title": "Saw and drill the five blocks",
+     "note": "One long block for the module, and four small ones, all alike.\nDrill at 3.4 mm, using the module's slots and the sensor's hole as templates.",
      "do": [
       {
        "tool": "hacksaw",
@@ -405,37 +405,56 @@
   },
   {
    "parts": [
-    "shield_cover.part"
+    "shield_walls.part"
    ],
    "inputs": [
-    "method = Laser and bend"
+    "method = Saw"
    ],
    "steps": [
     {
-     "title": "Cut the shield cover",
-     "note": "Print the template, or have it laser cut. The nine holes are for tuning.\nCut tin is sharp, so wear gloves.",
-     "outsourced": true,
-     "do": {
-      "tool": "laser_cutter",
-      "on": "all"
-     }
-    },
+     "title": "Make the shield's frame",
+     "note": "Saw four strips {shield_walls.tall as length} wide: two 114.6 mm long, and two 55.8 mm long to go between them.\nThe dust is bad for your lungs, so saw it wet and wear a mask.\nTape them square around a wooden block, and solder the inside corners.",
+     "do": [
+      {
+       "tool": "hacksaw",
+       "on": "all",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "shield_cover.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
     {
-     "title": "Have its walls folded",
-     "note": "Solder the corners yourself.",
-     "outsourced": true,
-     "do": {
-      "tool": "bending_machine",
-      "does": "bend"
-     }
+     "title": "Cut and drill the shield's lid",
+     "note": "59 × 114.6 mm, with a 5 mm hole over each of the nine trimmers. Use the printed template.\nSaw it wet, and wear a mask.",
+     "do": [
+      {
+       "tool": "hacksaw",
+       "on": "outline",
+       "in": "vise"
+      },
+      {
+       "tool": "drill_press",
+       "on": "holes",
+       "in": "clamps"
+      }
+     ]
     }
    ]
   }
  ],
  "steps": [
   {
-   "title": "Solder the filter chips",
-   "note": "Build the three filters first, while nothing else connects to them.\nEach outer spot takes 15 pF, and the middle one 18 pF. Join the coils with 2.4 pF, and use 8.2 pF at both ends.\nThe model shows fewer chips than you'll fit, so follow your schematic.",
+   "title": "Check the board as it arrives",
+   "note": "The board shop has already soldered 121 of its common small parts. They cost nothing extra to have fitted.\nEverything from here on is yours. Work from the hand-soldering list, and tick off each part.\nLook for bridges and missing parts before you add anything.",
    "moves": [
     {
      "on": "main_board",
@@ -443,12 +462,46 @@
     },
     {
      "add": [
-      "chip_x[0]",
-      "chip_x[1]",
-      "chip_x[2]",
-      "chip_x[3]",
-      "chip_x[4]",
-      "chip_x[5]"
+      "fitted_cap",
+      "fitted_big_cap",
+      "fitted_diode",
+      "fitted_sot",
+      "fitted_resistor",
+      "fitted_ic"
+     ],
+     "on": "main_board",
+     "from": "-z"
+    }
+   ],
+   "do": {
+    "tool": "magnifier",
+    "on": "main_board.board.top"
+   }
+  },
+  {
+   "title": "Solder the filter chips",
+   "note": "Build the three filters first, while no mixer or amplifier connects to them.\nEach outer spot takes 15 pF. The middle one's 20 pF came fitted. Join the coils with 2.4 pF, and use 8.2 pF at both ends.",
+   "moves": [
+    {
+     "add": [
+      "hand_cap[0]",
+      "hand_cap[1]",
+      "hand_cap[2]",
+      "hand_cap[3]",
+      "hand_cap[4]",
+      "hand_cap[5]",
+      "hand_cap[6]",
+      "hand_cap[7]",
+      "hand_cap[8]",
+      "hand_cap[9]",
+      "hand_cap[10]",
+      "hand_cap[11]",
+      "hand_cap[12]",
+      "hand_cap[13]",
+      "hand_cap[14]",
+      "hand_cap[15]",
+      "hand_cap[16]",
+      "hand_cap[17]"
      ],
      "on": "main_board",
      "from": "-z"
@@ -456,19 +509,31 @@
    ],
    "solder": {
     "parts": [
-     "chip_x[0]",
-     "chip_x[1]",
-     "chip_x[2]",
-     "chip_x[3]",
-     "chip_x[4]",
-     "chip_x[5]"
+     "hand_cap[0]",
+     "hand_cap[1]",
+     "hand_cap[2]",
+     "hand_cap[3]",
+     "hand_cap[4]",
+     "hand_cap[5]",
+     "hand_cap[6]",
+     "hand_cap[7]",
+     "hand_cap[8]",
+     "hand_cap[9]",
+     "hand_cap[10]",
+     "hand_cap[11]",
+     "hand_cap[12]",
+     "hand_cap[13]",
+     "hand_cap[14]",
+     "hand_cap[15]",
+     "hand_cap[16]",
+     "hand_cap[17]"
     ],
     "on": "main_board"
    }
   },
   {
    "title": "Add filter coils and trimmers",
-   "note": "Three coils and three trimmers to each filter.\nKeep the coils' legs short.",
+   "note": "Three coils and three trimmers to each filter.\nKeep the coils' legs short.\nEach trimmer's chamfered end goes on pad 1, the signal side. Heat the pad, not the part, and keep flux out of it.",
    "moves": [
     {
      "add": "trimmer",
@@ -502,57 +567,25 @@
    }
   },
   {
-   "title": "Solder the other chips",
-   "note": "Tack one end, straighten it, then do the other.\nCheck each value against your schematic as you go.\nFit the output filter's capacitors flat, with plenty of solder.",
+   "title": "Solder the other small parts",
+   "note": "Tack one end, straighten it, then do the other.\nCheck each value against the hand-soldering list as you go, and each diode's stripe.\nFit the seven white output-filter capacitors flat, with plenty of solder.\nLeave the two pads marked C73 and C74 empty. They're for tuning, after you've measured.",
    "moves": [
     {
      "add": [
-      "chip_x[6]",
-      "chip_x[7]",
-      "chip_x[8]",
-      "chip_x[9]",
-      "chip_x[10]",
-      "chip_x[11]",
-      "chip_x[12]",
-      "chip_x[13]",
-      "chip_x[14]",
-      "chip_x[15]",
-      "chip_x[16]",
-      "chip_x[17]",
-      "chip_x[18]",
-      "chip_x[19]",
-      "chip_x[20]",
-      "chip_x[21]",
-      "chip_x[22]",
-      "chip_x[23]",
-      "chip_x[24]",
-      "chip_x[25]",
-      "chip_x[26]",
-      "chip_x[27]",
-      "chip_x[28]",
-      "chip_x[29]",
-      "chip_x[30]",
-      "chip_x[31]",
-      "chip_x[32]",
-      "chip_x[33]",
-      "chip_x[34]",
-      "chip_x[35]",
-      "chip_x[36]",
-      "chip_x[37]",
-      "chip_x[38]",
-      "chip_x[39]",
-      "chip_x[40]",
-      "chip_x[41]",
-      "chip_x[42]",
-      "chip_x[43]",
-      "chip_x[44]",
-      "chip_x[45]",
-      "chip_x[46]",
-      "chip_x[47]",
-      "chip_x[48]",
-      "chip_x[49]",
-      "chip_y",
-      "sot"
+      "hand_cap[18]",
+      "hand_cap[19]",
+      "hand_cap[20]",
+      "hand_cap[21]",
+      "hand_cap[22]",
+      "hand_resistor",
+      "choke",
+      "power_choke",
+      "shunt",
+      "small_fuse",
+      "bleed_resistor",
+      "detector",
+      "sot",
+      "output_cap"
      ],
      "on": "main_board",
      "from": "-z"
@@ -560,65 +593,35 @@
    ],
    "solder": {
     "parts": [
-     "chip_x[6]",
-     "chip_x[7]",
-     "chip_x[8]",
-     "chip_x[9]",
-     "chip_x[10]",
-     "chip_x[11]",
-     "chip_x[12]",
-     "chip_x[13]",
-     "chip_x[14]",
-     "chip_x[15]",
-     "chip_x[16]",
-     "chip_x[17]",
-     "chip_x[18]",
-     "chip_x[19]",
-     "chip_x[20]",
-     "chip_x[21]",
-     "chip_x[22]",
-     "chip_x[23]",
-     "chip_x[24]",
-     "chip_x[25]",
-     "chip_x[26]",
-     "chip_x[27]",
-     "chip_x[28]",
-     "chip_x[29]",
-     "chip_x[30]",
-     "chip_x[31]",
-     "chip_x[32]",
-     "chip_x[33]",
-     "chip_x[34]",
-     "chip_x[35]",
-     "chip_x[36]",
-     "chip_x[37]",
-     "chip_x[38]",
-     "chip_x[39]",
-     "chip_x[40]",
-     "chip_x[41]",
-     "chip_x[42]",
-     "chip_x[43]",
-     "chip_x[44]",
-     "chip_x[45]",
-     "chip_x[46]",
-     "chip_x[47]",
-     "chip_x[48]",
-     "chip_x[49]",
-     "chip_y",
-     "sot"
+     "hand_cap[18]",
+     "hand_cap[19]",
+     "hand_cap[20]",
+     "hand_cap[21]",
+     "hand_cap[22]",
+     "hand_resistor",
+     "choke",
+     "power_choke",
+     "shunt",
+     "small_fuse",
+     "bleed_resistor",
+     "detector",
+     "sot",
+     "output_cap"
     ],
     "on": "main_board"
    }
   },
   {
-   "title": "Solder mixers, amplifiers and D1",
-   "note": "Touch grounded metal first, since static can kill the amplifiers.\nMatch each pin 1 mark to the board.\nFlood each amplifier's tab with solder, as it carries the heat.\nD1 protects the supply, so check its stripe.",
+   "title": "Solder mixers, amplifiers and chips",
+   "note": "Touch grounded metal first, since static can kill the amplifiers.\nMatch each pin 1 mark to the board.\nFlood each amplifier's tab with solder, as it carries the heat.\nD3, the big black diode, protects the supply, so check its stripe.",
    "moves": [
     {
      "add": [
       "mixer",
       "amp",
       "ic",
+      "buffer_ic",
+      "meter_ic",
       "clamp"
      ],
      "on": "main_board",
@@ -633,10 +636,20 @@
     ],
     "on": "main_board"
    },
-   "do": {
-    "tool": "soldering_iron",
-    "on": "ic.leads"
-   }
+   "do": [
+    {
+     "tool": "soldering_iron",
+     "on": "ic.leads"
+    },
+    {
+     "tool": "soldering_iron",
+     "on": "buffer_ic.leads"
+    },
+    {
+     "tool": "soldering_iron",
+     "on": "meter_ic.leads"
+    }
+   ]
   },
   {
    "title": "Solder the low, wide parts",
@@ -646,7 +659,9 @@
      "add": [
       "trim_pot",
       "small_cap",
-      "preamp_relay"
+      "preamp_relay",
+      "test_header",
+      "jumper"
      ],
      "on": "main_board",
      "from": "-z"
@@ -656,14 +671,16 @@
     "parts": [
      "trim_pot",
      "small_cap",
-     "preamp_relay"
+     "preamp_relay",
+     "test_header",
+     "jumper"
     ],
     "on": "main_board"
    }
   },
   {
    "title": "Solder the tall parts",
-   "note": "Solder the ESP32 flat by its edge pads, its USB end flush with the board edge: tack two corners, check it, then the rest. Its firmware loads over USB-C, through the front plate once it's built.\nCheck the big capacitor's stripe.\nTrim every joint on the back to 2 mm or less, and wear glasses while you do.",
+   "note": "Stand both output coils about 1.3 mm off the board. One white capacitor sits partly under the second coil, and they mustn't touch.\nSolder the ESP32 flat by its edge pads, its USB end flush with the board edge: tack two corners, check it, then the rest. Its firmware loads over USB-C, through the front plate once it's built.\nCheck the big capacitor's stripe.\nTrim every joint on the back to 2 mm or less, and wear glasses while you do.",
    "moves": [
     {
      "add": [
@@ -671,7 +688,6 @@
       "fuse",
       "big_cap",
       "antenna_relay",
-      "regulator",
       "monitor"
      ],
      "on": "main_board",
@@ -684,7 +700,6 @@
      "fuse",
      "big_cap",
      "antenna_relay",
-     "regulator",
      "monitor"
     ],
     "on": "main_board"
@@ -692,7 +707,7 @@
   },
   {
    "title": "Solder the edge connectors",
-   "note": "Fit both end plates dry first, so every connector lines up with its hole.\nSolder one pin of each, check again, then solder the rest.\nPin the red and black Powerpole housings together, and glue them to the board so the solder takes no pull. Before power, check with a meter that red is + and mates with your own lead.",
+   "note": "Fit both end plates dry first, so every connector lines up with its hole.\nBend the lights' legs square, so they sit 3.5 mm above the board.\nSolder one pin of each, check again, then solder the rest.\nPin the red and black Powerpole housings together, and glue them to the board so the solder takes no pull. Before power, check with a meter that red is + and mates with your own lead.",
    "moves": [
     {
      "on": "main_board",
@@ -736,31 +751,19 @@
    }
   },
   {
-   "title": "Test the milliwatt side",
-   "note": "The module isn't fitted yet. Limit the supply to 0.5 A, and expect 5 V on the +5V rail.\nFeed 116 MHz in, connect RX IF, and listen on 2 m.\nThen ground PTT, and measure the drive at the module's empty pad into 50 Ω. Expect about +17 dBm. The module's limit is +20 dBm, so fix anything higher now.",
-   "show": [
-    "amp",
-    "sma"
-   ],
-   "do": {
-    "tool": "laptop"
-   }
-  },
-  {
-   "title": "Tack on the shield cover",
-   "note": "Eight small solder tacks to the ground track. The tuning holes sit over the trimmers.\nCheck the filters again, since the cover shifts them a little.",
+   "title": "Solder the shield walls",
+   "note": "Stand the frame on the bare 4 mm ground track, and run solder along it inside and out. It needs no gaps, since every line that crosses goes underneath.\nLeave the lid off until the milliwatt side works.",
    "moves": [
     {
-     "add": "shield_cover",
+     "add": "shield_walls",
      "on": "main_board",
      "from": "-z"
     }
    ],
-   "solder": {
-    "parts": [
-     "shield_cover"
-    ],
-    "on": "main_board"
+   "do": {
+    "tool": "soldering_iron",
+    "on": "shield_walls.walls.sides",
+    "from": "-z"
    }
   },
   {
@@ -808,8 +811,8 @@
    ]
   },
   {
-   "title": "Place the three blocks",
-   "note": "Thin thermal paste goes under each block. Line them up with the holes.",
+   "title": "Place the five blocks",
+   "note": "The long one is for the module. The four small ones are alike: three at the front, and one lying sideways at the rear.\nThin thermal paste goes under each. Line them up with the holes.",
    "moves": [
     {
      "add": "module_block",
@@ -823,6 +826,11 @@
     },
     {
      "add": "switch_block",
+     "on": "case_top",
+     "from": "-z"
+    },
+    {
+     "add": "regulator_blocks",
      "on": "case_top",
      "from": "-z"
     }
@@ -840,8 +848,8 @@
    ]
   },
   {
-   "title": "Bolt down the sensor and heat switch",
-   "note": "Each gets a dab of thermal paste under its tab and an M3 × 10 screw. The sensor's tab is ground. Check with a meter that the heat switch's tab doesn't touch its legs.\nTrim and solder the legs after the screws are tight.",
+   "title": "Bolt down the sensor, switch and regulators",
+   "note": "From left to right at the front: temperature sensor, heat switch, and the ESP32's 5 V regulator. The main 5 V regulator lies sideways at the rear.\nStep each one's legs up and down into their holes first. Then a dab of thermal paste under the tab, and an M3 × 10 screw.\nThe sensor's and regulators' tabs are ground. Check with a meter that the heat switch's tab doesn't touch its legs.\nTrim and solder the legs after the screws are tight. Cut the ESP32 regulator's legs flush.",
    "moves": [
     {
      "add": "sensor",
@@ -866,12 +874,34 @@
      "by": "screw",
      "from": "-z",
      "with": "screwdriver"
+    },
+    {
+     "add": "regulator",
+     "on": "regulator_blocks",
+     "from": "-z"
+    },
+    {
+     "add": "regulator_screws",
+     "on": "regulator",
+     "by": "screw",
+     "from": "-z",
+     "with": "screwdriver"
     }
    ],
-   "do": {
-    "tool": "soldering_iron",
-    "on": "sensor.leads"
-   }
+   "do": [
+    {
+     "tool": "soldering_iron",
+     "on": "sensor.leads"
+    },
+    {
+     "tool": "soldering_iron",
+     "on": "heat_switch.leads"
+    },
+    {
+     "tool": "soldering_iron",
+     "on": "regulator.leads"
+    }
+   ]
   },
   {
    "title": "Fit the antenna jack to its plate",
@@ -978,6 +1008,17 @@
    ]
   },
   {
+   "title": "Test the milliwatt side",
+   "note": "The module isn't fitted yet. Limit the supply to 1 A, and check for 5 V on both regulators' output legs before anything else.\nFeed 116 MHz in, connect RX IF, and listen on 2 m.\nThen ground PTT, and measure the drive at the module's empty pad into 50 Ω. Expect about +17 dBm. The module's limit is +20 dBm, so fix anything higher now.",
+   "show": [
+    "amp",
+    "sma"
+   ],
+   "do": {
+    "tool": "laptop"
+   }
+  },
+  {
    "title": "Test the fan and heat cutoff",
    "note": "Do this before you fit the module, since the cutoff is meant to save it.\nStand the box on its side, so the fan can breathe. Keep hands off the live parts.\nWarm the sensor with a hair dryer, with your meter's probe beside it. The fan should start near 45 °C and stop near 36 °C. Near 75 °C, the bias should drop to 0.\nThe heat switch is a separate backup that opens near 85 °C. Before you fit it, check with a meter that it's closed when cool and opens when heated.",
    "show": [
@@ -989,6 +1030,21 @@
     "tool": "heat_gun",
     "does": "nothing",
     "on": "sensor"
+   }
+  },
+  {
+   "title": "Tack on the shield lid",
+   "note": "A few small solder tacks to the walls, so it can come off again. The tuning holes sit over the trimmers.\nCheck the filters again, since the lid shifts them a little.",
+   "moves": [
+    {
+     "add": "shield_cover",
+     "on": "shield_walls",
+     "from": "-z"
+    }
+   ],
+   "do": {
+    "tool": "soldering_iron",
+    "on": "shield_cover.lid.sides"
    }
   },
   {
@@ -1027,7 +1083,7 @@
   },
   {
    "title": "Set the high-SWR cutoff",
-   "note": "This cuts transmit if the antenna or cable fails. Its pickup still has to be designed into the board, so don't skip this once the board is final.\nWith PTT released, set the SWR trimmer's wiper to about 0.8 V. That's a calculated starting point for 3:1 SWR at 50 W.\nTo test it, leave the drive off, key PTT, and feed 1 V DC through 1 kΩ into the VREF test pin. The module's gate voltage should drop to 0.\nThen run 50 W into the dummy load and read the VFWD test pin. Expect very roughly 1.9 V, which shows the pickup works. Don't connect an antenna until both pass.",
+   "note": "This cuts transmit if the antenna or cable fails. Its pickup is printed into the board beside the antenna relay.\nWith PTT released, set the SWR trimmer's wiper to about 0.8 V. That's a calculated starting point for 3:1 SWR at 50 W.\nTo test it, leave the drive off, key PTT, and feed 1 V DC through 1 kΩ into the REF pin of the test header. The module's gate voltage should drop to 0.\nThen run 50 W into the dummy load and read its FWD pin. Expect very roughly 1.9 V, which shows the pickup works. Don't connect an antenna until both pass.",
    "show": [
     "trim_pot[1]"
    ],
@@ -1104,11 +1160,13 @@
   },
   {
    "title": "To service it later",
-   "note": "Unplug the supply and let it cool. Pull every cable, and the fan's plug.\nTake out the four lower end screws, and lift the lower half off.\nUnclip the Wi-Fi lead from the ESP32. Unsolder the antenna wire at the jack, undo the two nuts that hold the ground braids, then take off both end plates.\nUndo the module's two screws, the sensor's one and the heat switch's one. Then slide the board out of the rear, with all three still soldered on.\nUse fresh thermal paste when it goes back.",
+   "note": "Unplug the supply and let it cool. Pull every cable, and the fan's plug.\nTake out the four lower end screws, and lift the lower half off.\nUnclip the Wi-Fi lead from the ESP32. Unsolder the antenna wire at the jack, undo the two nuts that hold the ground braids, then take off both end plates.\nUndo the module's two screws, and one each for the sensor, the heat switch and both regulators. Then slide the board out of the rear, with them all still soldered on.\nUse fresh thermal paste when it goes back.",
    "show": [
     "main_board",
     "module_screws",
     "sensor_screw",
+    "heat_switch_screw",
+    "regulator_screws",
     "antenna_wire",
     "ground_braid"
    ],

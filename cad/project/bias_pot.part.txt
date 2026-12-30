@@ -6,10 +6,10 @@ part "Trimmer" {
   designation "Bourns 3296W, multi-turn: 1 kohm for bias, 10 kohm for SWR"
   sketch body_plan on xy(0.1 mm) { body = rect(9.5 mm, 4.8 mm) }
   body = extrude(body_plan, 10 mm)
-  sketch screw_plan on body.top { screw = circle(d: 2.2 mm, center: [3.4 mm, 1 mm]) }
+  sketch screw_plan on body.top { screw = circle(d: 2.2 mm, center: [3.54 mm, -1 mm]) }
   screw = extrude(screw_plan, 1.5 mm)
   color screw "#d8b45a"
-  sketch slot_plan on screw.top { slot = rect(2 mm, 0.5 mm, center: [3.4 mm, 1 mm]) }
+  sketch slot_plan on screw.top { slot = rect(2 mm, 0.5 mm, center: [3.54 mm, -1 mm]) }
   slot = cut(slot_plan, depth: 0.6 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

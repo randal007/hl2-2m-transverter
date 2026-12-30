@@ -1,0 +1,12 @@
+partdown 3
+part "Small round capacitor" {
+  material "Aluminum can" (density: 1700 kg/m3)
+  color "#2b3a55"
+  bought
+  designation "Radial electrolytic, 6.3 x 11 mm: 22 uF 35 V and 47 uF 25 V"
+  sketch can_plan on xy(0.1 mm) { can = circle(d: 6.3 mm) }
+  can = extrude(can_plan, 11.2 mm)
+  color can.top "#d2d5d8"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

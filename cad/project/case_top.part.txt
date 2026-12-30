@@ -7,10 +7,11 @@ part "Case half with the module" {
   // rough: typical inside profile. Sellers don't publish it, so measure the real case before ordering the board.
   param wall = 1.5 mm in 1.2..2.5 mm "Wall thickness"
   param slot_gap = 6 mm in 4..9 mm "Flat wall to the board, in the slot used"
+  // why: the rails may cover no more than about 2.2 mm of the board's edge, since two resistors sit just inside that. Measure the real rails.
   sketch profile_plan on xz {
     outer = rect(145 mm, 27 mm, center: [0, -13.5 mm], corner: [0.2 mm, 0.2 mm, 2 mm, 2 mm])
     inner = rect(145 mm - 2 * wall, 27 mm, center: [0, 0 mm - wall - 13.5 mm])
-    ribs = rect(4.5 mm, 1.2 mm, center: [-68.75 mm, 0 mm - wall - slot_gap + 0.8 mm]) + rect(4.5 mm, 1.2 mm, center: [-68.75 mm, 0 mm - wall - slot_gap - 2.4 mm]) + rect(4.5 mm, 1.2 mm, center: [68.75 mm, 0 mm - wall - slot_gap + 0.8 mm]) + rect(4.5 mm, 1.2 mm, center: [68.75 mm, 0 mm - wall - slot_gap - 2.4 mm])
+    ribs = rect(3.6 mm, 1.2 mm, center: [-69.2 mm, 0 mm - wall - slot_gap + 0.8 mm]) + rect(3.6 mm, 1.2 mm, center: [-69.2 mm, 0 mm - wall - slot_gap - 2.4 mm]) + rect(3.6 mm, 1.2 mm, center: [69.2 mm, 0 mm - wall - slot_gap + 0.8 mm]) + rect(3.6 mm, 1.2 mm, center: [69.2 mm, 0 mm - wall - slot_gap - 2.4 mm])
     channels = circle(d: 6 mm, center: [-67.8 mm, -4.3 mm]) + circle(d: 6 mm, center: [67.8 mm, -4.3 mm])
     bores = circle(d: 2.6 mm, center: [-67.8 mm, -4.3 mm]) + circle(d: 2.6 mm, center: [67.8 mm, -4.3 mm])
     profile = outer - inner + ribs + channels - bores
@@ -18,13 +19,17 @@ part "Case half with the module" {
   body = extrude(profile_plan, 150 mm, both: true)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 
-  // Drilled through the flat wall, so the module, sensor and this case half all bolt to the heatsink.
-  module_holes = hole(body.top, at: [[0, -22 mm], [60 mm, -22 mm]], d: 3.4 mm)
-  sensor_hole = hole(body.top, at: [[30 mm, -36.5 mm], [50 mm, -36.5 mm]], d: 3.4 mm)
+  // Drilled through the flat wall, so the module, sensor, heat switch, regulators and this case half all bolt to the heatsink.
+  module_holes = hole(body.top, at: [[0, -21.4 mm], [60 mm, -21.4 mm]], d: 3.4 mm)
+  sensor_hole = hole(body.top, at: [[30 mm, -37.7 mm], [44.35 mm, -37.7 mm]], d: 3.4 mm)
+  regulator_holes = hole(body.top, at: [[58.7 mm, -37.7 mm], [46 mm, 61 mm]], d: 3.4 mm)
   case_holes = hole(body.top, at: [[-52.5 mm, 52.5 mm], [52.5 mm, 52.5 mm], [-52.5 mm, -52.5 mm], [52.5 mm, -52.5 mm]], d: 3.4 mm)
-  frame block_home = place(origin: [30 mm, -22 mm, -wall], z: [0, 0, -1], x: [1, 0, 0])
-  frame sensor_block_home = place(origin: [30 mm, -36.5 mm, -wall], z: [0, 0, -1], x: [1, 0, 0])
-  frame switch_block_home = place(origin: [50 mm, -36.5 mm, -wall], z: [0, 0, -1], x: [1, 0, 0])
+  frame block_home = place(origin: [30 mm, -21.4 mm, -wall], z: [0, 0, -1], x: [1, 0, 0])
+  frame sensor_block_home = place(origin: [30 mm, -37.7 mm, -wall], z: [0, 0, -1], x: [1, 0, 0])
+  frame switch_block_home = place(origin: [44.35 mm, -37.7 mm, -wall], z: [0, 0, -1], x: [1, 0, 0])
+  // The main regulator lies on its side at the rear; the ESP32's is at the front.
+  frame regulator_block_1_home = place(origin: [46 mm, 61 mm, -wall], z: [0, 0, -1], x: [0, 1, 0])
+  frame regulator_block_2_home = place(origin: [58.7 mm, -37.7 mm, -wall], z: [0, 0, -1], x: [1, 0, 0])
   frame board_home = place(origin: [0, 0, -wall - slot_gap], z: [0, 0, -1], x: [1, 0, 0])
   frame case_screw_1 = place(origin: [-52.5 mm, 52.5 mm, -wall], z: [0, 0, -1])
   frame case_screw_2 = place(origin: [52.5 mm, 52.5 mm, -wall], z: [0, 0, -1])

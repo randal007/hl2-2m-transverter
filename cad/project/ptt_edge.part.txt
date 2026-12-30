@@ -3,14 +3,14 @@ part "PTT jack" {
   material "PBT" (density: 1500 kg/m3)
   color "#26282c"
   bought
-  designation "RCA phono jack, right angle, board mount"
-  // rough: typical body; check the chosen part's drawing before you order the end plates.
-  sketch body_plan on xy(0.1 mm) { body = rect(10 mm, 13.8 mm, center: [0, 5 mm]) }
+  designation "Same Sky RCJ-011, RCA jack, right angle, board mount"
+  // From the maker's drawing. The origin is at the center contact's hole.
+  sketch body_plan on xy(0.1 mm) { body = rect(11 mm, 6.4 mm, center: [0, 2.6 mm]) }
   body = extrude(body_plan, 11.5 mm)
-  sketch barrel_plan on xz(1.9 mm) { barrel = circle(d: 8.3 mm, center: [0, 6.5 mm]) }
-  barrel = extrude(barrel_plan, 10.5 mm)
+  sketch barrel_plan on xz(0.6 mm) { barrel = circle(d: 8.3 mm, center: [0, 6.6 mm]) }
+  barrel = extrude(barrel_plan, 8.1 mm)
   color barrel "#e8e9e4"
-  socket = hole(barrel.end, at: [0, 6.5 mm], d: 3.4 mm, depth: 8 mm)
+  socket = hole(barrel.end, at: [0, 6.6 mm], d: 3.4 mm, depth: 7 mm)
   // Where it sits on the board.
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,14 @@
+partdown 3
+part "Shield walls" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#c98a5a"
+  made by saw
+  or made by mill
+  designation "Four strips of blank double-sided copper-clad board, 1.6 mm"
+  param tall = 15 mm in 12..20 mm "Height"
+  // why: keeps the 50 W side out of the receiver. The strips stand on a bare 4 mm ground track and solder to it all along, with no gaps, since every line that crosses goes underneath.
+  sketch plan on xy(0.1 mm) { walls = rect(59 mm, 114.6 mm) - rect(55.8 mm, 111.4 mm) }
+  walls = extrude(plan, tall)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0, 0, tall + 0.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

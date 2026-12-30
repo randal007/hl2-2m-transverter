@@ -21,8 +21,9 @@ part "Finned heatsink" {
   // Four short screws from inside the case hold it to the heatsink.
   case_taps = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [105 mm, 105 mm]), thread: "M3")
   // why: threaded right through, since 3 mm gives M3 enough thread for the module.
-  module_taps = hole(plate.bottom, at: [[0, 22 mm], [60 mm, 22 mm]], thread: "M3")
-  sensor_tap = hole(plate.bottom, at: [[30 mm, 36.5 mm], [50 mm, 36.5 mm]], thread: "M3")
+  module_taps = hole(plate.bottom, at: [[0, 21.4 mm], [60 mm, 21.4 mm]], thread: "M3")
+  sensor_tap = hole(plate.bottom, at: [[30 mm, 37.7 mm], [44.35 mm, 37.7 mm]], thread: "M3")
+  regulator_taps = hole(plate.bottom, at: [[58.7 mm, 37.7 mm], [46 mm, -61 mm]], thread: "M3")
   frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame below = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame fan_home = place(origin: [0, 0, base_t + fin], z: [0, 0, 1], x: [1, 0, 0])

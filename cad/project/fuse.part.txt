@@ -5,10 +5,10 @@ part "15 A blade fuse" {
   bought
   designation "ATO 15 A fuse in a board-mount holder"
   // rough: typical holder; check the chosen part's drawing.
-  sketch holder_plan on xy(0.1 mm) { holder = rect(21 mm, 7.6 mm, corner: 0.6 mm) }
+  sketch holder_plan on xy(0.1 mm) { holder = rect(19.9 mm, 5.9 mm, corner: 0.4 mm) }
   holder = extrude(holder_plan, 9 mm)
   // The fuse body, blue for 15 A.
-  sketch blade_plan on holder.top { blade = rect(19 mm, 4.6 mm, corner: 0.8 mm) }
+  sketch blade_plan on holder.top { blade = rect(18 mm, 4.2 mm, corner: 0.6 mm) }
   blade = extrude(blade_plan, 8 mm)
   color blade "#2d7fc4"
   sketch mark_plan on blade.top { amps = text("15", height: 3 mm, font: bold, at: [0, -1.5 mm], align: center) }

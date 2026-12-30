@@ -9,7 +9,7 @@ part "Front end plate" {
   // why: the Wi-Fi antenna is here, not beside the SO-239, so 2.4 GHz stays away from the RX amplifier and the lead stays short.
   sketch plan on xz(75 mm) {
     slab = rect(145 mm, 54 mm, center: [0, -27 mm], corner: 2 mm) - repeat(circle(d: 3.3 mm), at: [[-67.8 mm, -4.3 mm], [67.8 mm, -4.3 mm], [-67.8 mm, -49.7 mm], [67.8 mm, -49.7 mm]])
-    controls = circle(d: 6.8 mm, center: [58.5 mm, -14.9 mm]) + repeat(circle(d: 3.4 mm), at: [[46.5 mm, -13.1 mm], [38.5 mm, -13.1 mm]])
+    controls = circle(d: 6.8 mm, center: [58.5 mm, -14.9 mm]) + repeat(circle(d: 3.4 mm), at: [[45.23 mm, -12.6 mm], [37.23 mm, -12.6 mm]])
     // why: the plug's moulding has to pass the plate to seat; 13 x 7.5 mm clears a standard USB-C overmould.
     usb = rect(13 mm, 7.5 mm, center: [8.5 mm, -11.9 mm], corner: 2.5 mm)
     wifi = circle(d: 6.6 mm, center: [8 mm, -39 mm])
@@ -22,8 +22,8 @@ part "Front end plate" {
   color copper "#dcb13c"
   sketch words_plan on plate.end {
     w0 = text("POWER", height: 3 mm, font: bold, at: [58.5 mm, -26.5 mm], align: center)
-    w1 = text("TX", height: 3 mm, font: bold, at: [46.5 mm, -20.5 mm], align: center)
-    w2 = text("ON", height: 3 mm, font: bold, at: [38.5 mm, -20.5 mm], align: center)
+    w1 = text("TX", height: 3 mm, font: bold, at: [45.23 mm, -20.5 mm], align: center)
+    w2 = text("ON", height: 3 mm, font: bold, at: [37.23 mm, -20.5 mm], align: center)
     w3 = text("2M TRANSVERTER", height: 5 mm, font: bold, at: [-32 mm, -18 mm], align: center)
     w4 = text("28 MHz IN AND OUT   50 W", height: 2.8 mm, font: bold, at: [-30 mm, -26 mm], align: center)
     w7 = text("USB", height: 2.6 mm, font: bold, at: [8.5 mm, -19.5 mm], align: center)

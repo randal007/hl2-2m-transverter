@@ -1,0 +1,15 @@
+partdown 3
+part "Pin header" {
+  material "PBT" (density: 1500 kg/m3)
+  color "#1c1d1f"
+  bought
+  designation "2.54 mm pin header, straight"
+  param pins: count = 4 in 2..6 "Pins"
+  sketch base_plan on xy(0.1 mm) { base = rect(2.5 mm, pins * 2.54 mm - 0.04 mm, center: [0, (1 - pins) * 1.27 mm]) }
+  base = extrude(base_plan, 2.5 mm)
+  sketch post_plan on xy(0.1 mm) { posts = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [0, 0], to: [0, (1 - pins) * 2.54 mm], count: pins)) }
+  posts = extrude(post_plan, 8.5 mm)
+  color posts "#d9b64a"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

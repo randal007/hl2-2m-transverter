@@ -23,7 +23,7 @@ part "RA80H1415M1 power module" {
   color mark "#2c2f34"
   // Leads 3.1 mm above the base, lying on the board.
   // rough: they come 15 mm long and are shown trimmed to 7 mm.
-  sketch lead_plan on yz(-21.3 mm) { lead = stroke([[-9 mm, 3.2 mm], [-11.2 mm, 3.2 mm], [-12.4 mm, 3.35 mm], [-17.7 mm, 3.35 mm]], width: 0.25 mm) }
+  sketch lead_plan on yz(-21.3 mm) { lead = stroke([[-9 mm, 3.2 mm], [-9.6 mm, 3.2 mm], [-10.7 mm, 3.35 mm], [-17.7 mm, 3.35 mm]], width: 0.25 mm) }
   lead = extrude(lead_plan, 0.6 mm)
   leads = repeat(lead, at: [[-21 mm, 0, 0], [-16.5 mm, 0, 0], [10.5 mm, 0, 0], [22.5 mm, 0, 0]])
   color lead + leads "#dfe2e4"

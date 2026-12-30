@@ -4,14 +4,15 @@ part "LM2901 comparator" {
   color "#2e3136"
   bought
   designation "LM2901, SOIC-14"
-  sketch body_plan on xy(0.2 mm) { body = rect(3.9 mm, 8.7 mm, corner: 0.4 mm) }
+  sketch body_plan on xy(0.2 mm) { body = rect(3.9 mm, 8.7 mm, corner: 0.3 mm) }
   body = extrude(body_plan, 1.45 mm)
   // Gull-wing leads.
   sketch lead_plan on xy(0.1 mm) { leads = repeat(rect(6 mm, 0.42 mm), at: row(from: [0, -3.81 mm], to: [0, 3.81 mm], count: 7)) }
   leads = extrude(lead_plan, 0.25 mm)
   color leads "#d2d5d8"
   sketch mark_plan on body.top {
-    m0 = turn(text("LM2901", height: 1.1 mm, font: bold, at: [0 mm, -0.5 mm], align: center), 90 deg)
+    name = turn(text("LM2901", height: 1.1 mm, font: bold, at: [0 mm, -0.55 mm], align: center), 90 deg)
+    pin_1 = circle(d: 0.5 mm, center: [-1.35 mm, 3.75 mm])
   }
   mark = extrude(mark_plan, 0.05 mm)
   color mark "#e9ebe6"

@@ -1,17 +1,12 @@
 partdown 3
-part "Tin shield cover" {
-  material "Tinned steel" (density: 7850 kg/m3)
-  color "#c9ced2"
-  made by laser then bend
-  or made by shear then drill then bend
-  param t = 0.3 mm in 0.2..0.5 mm "Sheet thickness"
-  // why: keeps the 50 W side out of the receiver. Tacked to the ground track at eight points, so it can come off again.
-  sketch lid_plan on xy(15 mm) { lid = rect(58 mm, 112 mm) - repeat(circle(d: 5 mm), at: [[-10.92 mm, 39.2 mm], [-2.52 mm, 39.2 mm], [5.88 mm, 39.2 mm], [0, 17.2 mm], [8.4 mm, 17.2 mm], [16.8 mm, 17.2 mm], [-5.04 mm, -24.8 mm], [3.36 mm, -24.8 mm], [11.76 mm, -24.8 mm]]) }
-  lid = extrude(lid_plan, t)
-  sketch wall_plan on xy(0.1 mm) { walls = rect(58 mm, 112 mm) - rect(58 mm - 2 * t, 112 mm - 2 * t) }
-  walls = extrude(wall_plan, 14.9 mm)
-  // Gaps where the signal tracks pass under.
-  sketch gap_plan on xy(-1 mm) { gaps = repeat(rect(3.4 mm, 3 mm), at: [[-21 mm, -56 mm], [-12.6 mm, -56 mm], [-4.2 mm, -56 mm]]) + rect(3 mm, 6 mm, center: [29.0 mm, -47.4 mm]) }
-  gaps = cut(gap_plan, both: true, depth: 6 mm)
+part "Shield lid" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#d79a68"
+  made by saw then drill
+  or made by mill then drill
+  designation "Blank double-sided copper-clad board, 1.6 mm"
+  // The nine holes are over the filter trimmers. Tack it to the walls at a few points, so it can come off again.
+  sketch lid_plan on xy { lid = rect(59 mm, 114.6 mm) - repeat(circle(d: 5 mm), at: [[-9.4 mm, 39.6 mm], [-0.4 mm, 47.8 mm], [8.6 mm, 39.6 mm], [-17.9 mm, 13.6 mm], [-8.9 mm, 21.8 mm], [0.1 mm, 13.6 mm], [14.1 mm, -26.2 mm], [5.1 mm, -34.4 mm], [-3.9 mm, -26.2 mm]]) }
+  lid = extrude(lid_plan, 1.6 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

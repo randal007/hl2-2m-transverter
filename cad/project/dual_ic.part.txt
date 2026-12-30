@@ -1,0 +1,21 @@
+partdown 3
+part "LM393 comparator" {
+  material "Epoxy" (density: 1900 kg/m3)
+  color "#2e3136"
+  bought
+  designation "LM393, SOIC-8"
+  sketch body_plan on xy(0.2 mm) { body = rect(3.9 mm, 4.9 mm, corner: 0.3 mm) }
+  body = extrude(body_plan, 1.45 mm)
+  // Gull-wing leads.
+  sketch lead_plan on xy(0.1 mm) { leads = repeat(rect(6 mm, 0.42 mm), at: row(from: [0, -1.905 mm], to: [0, 1.905 mm], count: 4)) }
+  leads = extrude(lead_plan, 0.25 mm)
+  color leads "#d2d5d8"
+  sketch mark_plan on body.top {
+    name = turn(text("LM393", height: 0.9 mm, font: bold, at: [0 mm, -0.45 mm], align: center), 90 deg)
+    pin_1 = circle(d: 0.5 mm, center: [-1.35 mm, 1.85 mm])
+  }
+  mark = extrude(mark_plan, 0.05 mm)
+  color mark "#e9ebe6"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
