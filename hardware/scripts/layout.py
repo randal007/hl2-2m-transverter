@@ -210,12 +210,13 @@ put('R25', 117.0, 101.0, 0); put('C72', 117.0, 103.5, 0)       # forward detecto
 put('U9', 102.04, 18.6, 180); put('SW2', 116.39, 18.6, 180)
 # Front strip, ahead of the shield. Sequencer and TX/RX switching (left), SWR trip, buffers, INA226 (right).
 grid(['R28', 'Q4', 'R29', 'D8', 'C75', 'R30', 'Q5', 'D10', 'R31', 'C76'], 3.0, 3.5)
+# The left parts start 3.5 mm in: the case's slot rails rub on the outer 3.4 mm of both side edges.
 for r, x in zip(['R28', 'Q4', 'R29', 'D8', 'C75', 'R30', 'Q5', 'D10', 'R31', 'C76'],
-                [3.0, 6.6, 10.2, 13.8, 17.4, 20.2, 23.8, 27.8, 31.4, 34.2]):
+                [4.5, 7.45, 10.4, 13.8, 17.4, 20.2, 23.8, 27.8, 31.4, 34.2]):
     put(r, x, 3.5, 90 if r[0] in 'RC' else 0)
-for r, x in zip(['Q1', 'R14', 'D1', 'C52', 'R15', 'Q2'], [4.0, 7.6, 11.2, 14.8, 17.6, 21.2]):
+for r, x in zip(['Q1', 'R14', 'D1', 'C52', 'R15', 'Q2'], [5.45, 8.43, 11.41, 14.8, 17.6, 21.2]):
     put(r, x, 9.5, 90 if r[0] in 'RC' else 0)
-for r, x in zip(['R16', 'R17', 'D2', 'C53', 'Q3'], [3.0, 5.8, 9.4, 13.0, 16.6]):
+for r, x in zip(['R16', 'R17', 'D2', 'C53', 'Q3'], [4.5, 6.5, 9.45, 13.0, 16.6]):
     put(r, x, 15.5, 90 if r[0] in 'RC' else 0)
 put('U8', 30.0, 10.5, 0); put('R33', 36.0, 10.5, 90); put('C78', 39.0, 10.5, 90)
 put('RV2', 38.0, 16.5, 0)
@@ -243,7 +244,7 @@ put('Q6', 108.6, 15.2, 0); put('Q8', 112.8, 15.2, 0)
 put('SW3', 102.75, 8.95, 0); put('L19', 98.45, 9.4, 0); put('U14', 130.74, 18.6, 180)
 put('C90', 116.6, 15.0, 90); put('C89', 119.35, 15.0, 90); put('D12', 99.5, 3.0, 0)
 # Rear right: main 7805 U6 on the heatsink through its window (leads at the right, tab to the left), and the fan driver.
-put('U6', 132.2, 136.54, 90); put('C57', 134.9, 136.0, 90); put('C56', 132.2, 127.7, 0)
+put('U6', 132.2, 136.54, 90); put('C57', 134.65, 135.97, 90); put('C56', 132.2, 127.7, 0)
 put('C82', 130.2, 122.8, 0); put('L18', 125.0, 119.2, 0); put('C83', 125.0, 122.2, 0); put('D11', 124.0, 125.3, 0)
 put('Q14', 113.0, 119.6, 0); put('Q9', 118.0, 119.6, 0); put('R57', 113.0, 123.2, 0)
 # PTT input filter beside the RCA jack
@@ -395,6 +396,17 @@ def keepouts(b):
         z.SetDoNotAllowFootprints(False)
         o = z.Outline(); o.NewOutline()
         for px, py in ((x1, y1), (x2, y1), (x2, y2), (x1, y2)): o.Append(V(px, py))
+        b.Add(z)
+
+    # The case's slot rails rub on both side edges. The .kicad_dru rule 'case rails' allows only ground there, on both faces.
+    for z in list(b.Zones()):
+        if z.GetIsRuleArea() and z.GetZoneName().startswith('case rail'): b.Delete(z)
+    for name, x1, x2 in (('case rail left', 0, 3.4), ('case rail right', BOARD['w'] - 3.4, BOARD['w'])):
+        z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetZoneName(name)
+        ls = pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu); z.SetLayerSet(ls)
+        for allow in (z.SetDoNotAllowZoneFills, z.SetDoNotAllowTracks, z.SetDoNotAllowVias, z.SetDoNotAllowPads, z.SetDoNotAllowFootprints): allow(False)
+        o = z.Outline(); o.NewOutline()
+        for px, py in ((x1, 0), (x2, 0), (x2, BOARD['l']), (x1, BOARD['l'])): o.Append(V(px, py))
         b.Add(z)
 
     # the XIAO's underside pads sit on the board: no vias under it (tracks are fine, they're under solder mask)

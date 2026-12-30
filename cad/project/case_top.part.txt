@@ -7,7 +7,7 @@ part "Case half with the module" {
   // rough: typical inside profile. Sellers don't publish it, so measure the real case before ordering the board.
   param wall = 1.5 mm in 1.2..2.5 mm "Wall thickness"
   param slot_gap = 6 mm in 4..9 mm "Flat wall to the board, in the slot used"
-  // why: the rails may cover no more than about 2.2 mm of the board's edge, since two resistors sit just inside that. Measure the real rails.
+  // why: the outer 3.4 mm of both board edges has only ground copper, so the rails may rub there. The fan plug starts 2.7 mm in, at one rear corner. Measure the real rails.
   sketch profile_plan on xz {
     outer = rect(145 mm, 27 mm, center: [0, -13.5 mm], corner: [0.2 mm, 0.2 mm, 2 mm, 2 mm])
     inner = rect(145 mm - 2 * wall, 27 mm, center: [0, 0 mm - wall - 13.5 mm])

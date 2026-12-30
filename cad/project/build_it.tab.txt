@@ -6,7 +6,7 @@
  "before": [
   {
    "title": "Buy and measure the case first",
-   "note": "The inside of this case is my guess at a typical one. Measure its slot height, its inside width and its screw channels.\nThe board's width, the blocks' thickness and the end plates' screw holes all depend on them.\nThe rails that hold the board may cover no more than 2.2 mm of its edge, because two small parts sit just inside that.",
+   "note": "The inside of this case is my guess at a typical one. Measure its slot height, its inside width and its screw channels.\nThe board's width, the blocks' thickness and the end plates' screw holes all depend on them.\nThe rails that hold the board should cover no more than 2.7 mm of its edge. The fan plug's body starts there, at one rear corner.",
    "do": {
     "tool": "laptop"
    }

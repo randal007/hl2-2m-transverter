@@ -1,1 +1,1 @@
-{"title": "Only ground under the output coils", "reason": "The +5 V and power switch tracks moved out from under the two output coils. Both now cross the 50 W path on an inner layer, below solid ground."}
+{"title": "Side edges clear for the case rails", "reason": "The outer 3.4 mm of both board edges now has only ground on its faces, so the case's slot rails can't rub through to a supply or signal track. A few small parts moved in to make room."}

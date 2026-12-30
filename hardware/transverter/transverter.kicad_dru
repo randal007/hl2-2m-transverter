@@ -8,3 +8,12 @@
 (rule "INA226 pin spacing"
   (constraint clearance (min 0.15mm))
   (condition "A.memberOfFootprint('U11') && B.memberOfFootprint('U11')"))
+
+# The case's slot rails rub on the outer 3.4 mm of both side edges: only ground there, on both faces.
+(rule "case rails: ground only"
+  (layer outer)
+  (constraint disallow track pad)
+  (condition "A.intersectsArea('case rail *') && A.NetName != 'GND'"))
+(rule "case rails: ground vias only"
+  (constraint disallow via)
+  (condition "A.intersectsArea('case rail *') && A.NetName != 'GND'"))
