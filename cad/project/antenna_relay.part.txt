@@ -1,0 +1,18 @@
+partdown 3
+part "Antenna relay" {
+  material "Plastic and copper" (density: 2000 kg/m3)
+  color "#e9b83a"
+  bought
+  designation "Omron G2RL-2 DC12, 12 V two-pole"
+  // rough: typical body size; check the chosen part's drawing.
+  sketch body_plan on xy(0.3 mm) { body = rect(12.7 mm, 29 mm, corner: 0.4 mm) }
+  body = extrude(body_plan, 15.7 mm)
+  sketch mark_plan on body.top {
+    m0 = turn(text("G2RL-2", height: 2.6 mm, font: bold, at: [0 mm, 1.6 mm], align: center), 90 deg)
+    m1 = turn(text("12 V DC", height: 2 mm, font: bold, at: [0 mm, -3.4 mm], align: center), 90 deg)
+  }
+  mark = extrude(mark_plan, 0.05 mm)
+  color mark "#22262b"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

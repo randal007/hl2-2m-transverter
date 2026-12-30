@@ -1,0 +1,23 @@
+partdown 3
+part "ESP32 monitor module" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#22262b"
+  bought
+  designation "Seeed Studio XIAO ESP32S3, on two 7-pin sockets"
+  // rough: typical body. It unplugs, so the small parts under it stay reachable.
+  sketch socket_plan on xy(0.1 mm) { sockets = repeat(rect(2.5 mm, 17.8 mm), at: [[-7.62 mm, 0], [7.62 mm, 0]]) }
+  sockets = extrude(socket_plan, 10.9 mm)
+  color sockets "#17191b"
+  sketch board_plan on xy(11 mm) { board = rect(17.8 mm, 21 mm, corner: 1.5 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  sketch can_plan on xy(12.2 mm) { can = rect(12 mm, 10.5 mm, center: [0, 2.6 mm], corner: 0.5 mm) }
+  can = extrude(can_plan, 2 mm)
+  color can "#c9ced2"
+  sketch plug_plan on xy(12.2 mm) { ufl = circle(d: 2.6 mm, center: [4 mm, -7.5 mm]) }
+  ufl = extrude(plug_plan, 1 mm)
+  color ufl "#dcb13c"
+  sketch mark_plan on can.top { name = text("ESP32-S3", height: 1.7 mm, font: bold, at: [0, 2 mm], align: center) }
+  mark = extrude(mark_plan, 0.05 mm)
+  color mark "#1b1d20"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

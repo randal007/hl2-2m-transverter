@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "tv")(type "KiCad")(uri "${KIPRJMOD}/../tv.pretty")(options "")(descr "Transverter parts"))
+)

@@ -1,0 +1,34 @@
+name: KiCad checks
+on: { push: { paths: ['hardware/**', '.github/workflows/kicad.yml'] }, pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run KiCad
+        run: |
+          mkdir -p out && chmod 777 out
+          cat > run.sh <<'S'
+          set -u; cd /w/hardware/transverter; O=/w/out
+          kicad-cli version | tee $O/version.txt
+          kicad-cli sch erc --severity-all --format json -o $O/erc.json transverter.kicad_sch
+          kicad-cli sch erc --severity-all -o $O/erc.rpt transverter.kicad_sch
+          kicad-cli sch export netlist -o $O/transverter.net transverter.kicad_sch
+          kicad-cli sch export pdf -o $O/schematic.pdf transverter.kicad_sch
+          kicad-cli fp export svg -o $O /w/hardware/tv.pretty || true
+          if [ -f transverter.kicad_pcb ]; then
+            kicad-cli pcb drc --severity-all --schematic-parity --format json -o $O/drc.json transverter.kicad_pcb
+            kicad-cli pcb export gerbers -o $O/gerbers/ transverter.kicad_pcb
+            kicad-cli pcb export drill -o $O/gerbers/ transverter.kicad_pcb
+          fi
+          S
+          docker run --rm --user root -v "$PWD:/w" kicad/kicad:10.0 bash /w/run.sh
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat out/version.txt; tail -n 200 out/erc.rpt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat out/erc.rpt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kicad-output, path: out }

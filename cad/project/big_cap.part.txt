@@ -1,0 +1,15 @@
+partdown 3
+part "1000 uF supply capacitor" {
+  material "Aluminum can" (density: 1700 kg/m3)
+  color "#2b3a55"
+  bought
+  designation "1000 uF 25 V radial, 12.5 x 20 mm"
+  sketch can_plan on xy(0.1 mm) { can = circle(d: 12.5 mm) }
+  can = extrude(can_plan, 20 mm)
+  rim = fillet(edges(can.top, can.sides), 0.8 mm)
+  sketch vent_plan on can.top { vent = rect(6 mm, 0.4 mm) + rect(0.4 mm, 6 mm) }
+  vent = cut(vent_plan, depth: 0.2 mm)
+  color can.top "#d2d5d8"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Finger guard" {
+  material "Chromed steel" (density: 7850 kg/m3)
+  color "#d9dcdf"
+  bought
+  designation "120 mm wire finger guard, 105 mm hole spacing"
+  // Gaps between the rings are under 6 mm, to keep fingers out of the blades.
+  sketch wire_plan on xy {
+    rings = (circle(d: 114 mm) - circle(d: 110.8 mm)) + (circle(d: 99 mm) - circle(d: 95.8 mm)) + (circle(d: 84 mm) - circle(d: 80.8 mm)) + (circle(d: 69 mm) - circle(d: 65.8 mm)) + (circle(d: 54 mm) - circle(d: 50.8 mm)) + (circle(d: 39 mm) - circle(d: 35.8 mm)) + (circle(d: 24 mm) - circle(d: 20.8 mm))
+    arms = stroke([[-52.5 mm, -52.5 mm], [52.5 mm, 52.5 mm]], width: 2 mm) + stroke([[-52.5 mm, 52.5 mm], [52.5 mm, -52.5 mm]], width: 2 mm)
+    eyes = repeat(circle(d: 8 mm), at: grid(center: [0, 0], count: [2, 2], step: [105.0 mm, 105.0 mm]))
+    guard = rings + arms + eyes - repeat(circle(d: 4.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [105.0 mm, 105.0 mm]))
+  }
+  guard = extrude(wire_plan, 1.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-52.5 mm, -52.5 mm, 1.6 mm], z: [0, 0, 1])
+  frame screw_2 = place(origin: [52.5 mm, -52.5 mm, 1.6 mm], z: [0, 0, 1])
+  frame screw_3 = place(origin: [-52.5 mm, 52.5 mm, 1.6 mm], z: [0, 0, 1])
+  frame screw_4 = place(origin: [52.5 mm, 52.5 mm, 1.6 mm], z: [0, 0, 1])
+}

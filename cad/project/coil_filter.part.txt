@@ -1,0 +1,21 @@
+partdown 3
+part "Bandpass coil, 39 nH" {
+  material "Enamelled copper" (density: 8900 kg/m3)
+  color "#c0662c"
+  made by "hand winding"
+  designation "3 turns 0.8 mm wire, 5 mm inside, 5 mm long"
+  param inside = 5 mm in 4..6 mm "Inside diameter"
+  param long = 5 mm in 4..10 mm "Length"
+  let wire = 0.8 mm
+  let rise = inside / 2 + wire * 1.5 + 0.1 mm
+  // Air-wound turns; stretch them to tune.
+  winding = tube(along: helix(d: inside + wire, pitch: (long - wire) / 3, turns: 3, about: place(origin: [0, -(long - wire) / 2, rise], z: [0, 1, 0], x: [0, 0, -1])), d: wire)
+  // Legs drop from each end to its pad.
+  sketch leg_plan on xy(0.1 mm) { legs = repeat(circle(d: wire), at: [[0, -(long - wire) / 2 - 0.1 mm], [0, (long - wire) / 2 + 0.1 mm]]) }
+  legs = extrude(leg_plan, wire)
+  // Feet lie on the pads.
+  sketch foot_plan on xy(0.1 mm) { feet = slot(from: [0, (long - wire) / 2], to: [0, (long - wire) / 2 + 1 mm], width: wire) + slot(from: [0, -(long - wire) / 2], to: [0, -(long - wire) / 2 - 1 mm], width: wire) }
+  feet = extrude(foot_plan, wire)
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Module block" {
+  material "6061-T6" (density: 2700 kg/m3)
+  color "#b9c4cf"
+  made by saw then drill
+  or made by machine
+  param thick = 4.5 mm in 2.5..8 mm "Thickness"
+  // why: it lifts the module so its leads lie flat on the board, and carries its heat to the case wall. Its thickness is the board slot's height plus the board, less 3.1 mm.
+  sketch plan on xy { plate = rect(68 mm, 21 mm) }
+  plate = extrude(plan, thick)
+  screws = hole(plate.top, at: [[-30 mm, 0], [30 mm, 0]], d: 3.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

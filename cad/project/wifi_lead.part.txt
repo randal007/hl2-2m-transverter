@@ -1,0 +1,10 @@
+partdown 3
+part "Wi-Fi antenna lead" {
+  material "PVC and copper" (density: 2500 kg/m3)
+  color "#2a2d31"
+  bought
+  designation "U.FL to SMA bulkhead lead, 150 mm"
+  // rough: one tidy path. Tie it clear of the coils.
+  run = tube(along: [[11.5 mm, -52.5 mm, -22.5 mm], [11.5 mm, -52.5 mm, -39 mm], [-10 mm, -20 mm, -39 mm], [-10 mm, 66.8 mm, -39 mm]], d: 1.4 mm, bend: 4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

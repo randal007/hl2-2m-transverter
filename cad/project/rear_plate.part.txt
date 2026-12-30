@@ -1,0 +1,50 @@
+partdown 3
+part "Rear end plate" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#17191c"
+  made by "PCB fabrication"
+  or made by mill then drill
+  param t = 1.6 mm in 1.2..2 mm "Board thickness"
+  // Every cable goes in here. All but the antenna jack are soldered to the main board and poke through.
+  sketch plan on xz(-75 mm) {
+    slab = rect(145 mm, 54 mm, center: [0, -27 mm], corner: 2 mm) - repeat(circle(d: 3.3 mm), at: [[-67.8 mm, -4.3 mm], [67.8 mm, -4.3 mm], [-67.8 mm, -49.7 mm], [67.8 mm, -49.7 mm]])
+    signals = repeat(circle(d: 6.8 mm), at: [[-60 mm, -8.3 mm], [-46 mm, -8.3 mm], [-32 mm, -8.3 mm]]) + circle(d: 8.9 mm, center: [-14 mm, -15.6 mm])
+    power = rect(16.4 mm, 8.5 mm, center: [10 mm, -13.65 mm]) + rect(8 mm, 6.4 mm, center: [30 mm, -12.2 mm])
+    antenna = circle(d: 16 mm, center: [50 mm, -23 mm]) + repeat(circle(d: 3.3 mm), at: [[59.1 mm, -13.9 mm], [40.9 mm, -13.9 mm], [59.1 mm, -32.1 mm], [40.9 mm, -32.1 mm]])
+    wifi = circle(d: 6.6 mm, center: [-10 mm, -39 mm])
+    outline = slab - signals - power - antenna - wifi
+  }
+  plate = extrude(plan, t, down: true)
+  // why: the inside is one sheet of bare ground copper, so it touches the case's cut ends and closes the shield.
+  sketch copper_plan on plate.end { rings = repeat(circle(d: 7.6 mm) - circle(d: 3.3 mm), at: [[67.8 mm, -4.3 mm], [-67.8 mm, -4.3 mm], [67.8 mm, -49.7 mm], [-67.8 mm, -49.7 mm]]) }
+  copper = extrude(copper_plan, 0.05 mm)
+  color copper "#dcb13c"
+  sketch words_plan on plate.end {
+    w0 = text("TX IF", height: 2.6 mm, font: bold, at: [60 mm, -17.5 mm], align: center)
+    w1 = text("116 MHz", height: 2.6 mm, font: bold, at: [46 mm, -17.5 mm], align: center)
+    w2 = text("RX IF", height: 2.6 mm, font: bold, at: [32 mm, -17.5 mm], align: center)
+    w3 = text("PTT", height: 2.8 mm, font: bold, at: [14 mm, -26 mm], align: center)
+    w4 = text("WI-FI", height: 2.6 mm, font: bold, at: [10 mm, -49 mm], align: center)
+    w5 = text("+", height: 3 mm, font: bold, at: [-6.05 mm, -21.5 mm], align: center)
+    w6 = text("-", height: 3 mm, font: bold, at: [-13.95 mm, -21.5 mm], align: center)
+    w7 = text("13.8 V", height: 3 mm, font: bold, at: [-10 mm, -26 mm], align: center)
+    w8 = text("15 A FUSE", height: 2.2 mm, font: bold, at: [-10 mm, -30.5 mm], align: center)
+    w9 = text("FAN", height: 2.4 mm, font: bold, at: [-30 mm, -21 mm], align: center)
+    w10 = text("ANT", height: 3.6 mm, font: bold, at: [-50 mm, -41 mm], align: center)
+    w11 = text("50 W MAX", height: 2.4 mm, font: bold, at: [-50 mm, -46.5 mm], align: center)
+  }
+  words = extrude(words_plan, 0.05 mm)
+  color words "#f1f2ee"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-67.8 mm, 75 mm + t + 0.05 mm, -4.3 mm], z: [0, 1, 0])
+  frame screw_2 = place(origin: [67.8 mm, 75 mm + t + 0.05 mm, -4.3 mm], z: [0, 1, 0])
+  frame screw_3 = place(origin: [-67.8 mm, 75 mm + t + 0.05 mm, -49.7 mm], z: [0, 1, 0])
+  frame screw_4 = place(origin: [67.8 mm, 75 mm + t + 0.05 mm, -49.7 mm], z: [0, 1, 0])
+  frame antenna = place(origin: [50 mm, 75 mm + t, -23 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame nut_1 = place(origin: [59.1 mm, 74 mm, -13.9 mm], z: [0, -1, 0])
+  frame nut_2 = place(origin: [40.9 mm, 74 mm, -13.9 mm], z: [0, -1, 0])
+  frame nut_3 = place(origin: [59.1 mm, 75 mm, -32.1 mm], z: [0, -1, 0])
+  frame nut_4 = place(origin: [40.9 mm, 75 mm, -32.1 mm], z: [0, -1, 0])
+  frame wifi = place(origin: [-10 mm, 75 mm + t - 0.1 mm, -39 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame wifi_nut = place(origin: [-10 mm, 75 mm + t + 0.05 mm, -39 mm], z: [0, 1, 0], x: [-1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "13.8 V Powerpole connector" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#26282c"
+  bought
+  designation "Anderson Powerpole PP15-45, one red and one black housing, on 25 A right-angle PCB contacts"
+  // rough: typical body; check the chosen part's drawing before you order the end plates.
+  // rough: catalog size is about 7.9 x 7.9 x 24.6 mm each. Check the contact's drawing for its legs before you order the board.
+  // why: ham standard. With the board flat and the tongues down, red is on the left as you look into the contacts.
+  sketch red_plan on xz(-11 mm) { red = rect(7.8 mm, 7.9 mm, center: [-3.95 mm, 4.55 mm]) }
+  red = extrude(red_plan, 24.6 mm)
+  color red "#c62f2a"
+  sketch black_plan on xz(-11 mm) { black = rect(7.8 mm, 7.9 mm, center: [3.95 mm, 4.55 mm]) }
+  black = extrude(black_plan, 24.6 mm)
+  // Open mouths, with the contacts set back inside.
+  sketch mouth_1_plan on red.end { mouth_1 = rect(5.6 mm, 5.4 mm, center: [-3.95 mm, 4.9 mm]) }
+  mouth_1 = cut(mouth_1_plan, depth: 9 mm)
+  sketch mouth_2_plan on black.end { mouth_2 = rect(5.6 mm, 5.4 mm, center: [3.95 mm, 4.9 mm]) }
+  mouth_2 = cut(mouth_2_plan, depth: 9 mm)
+  sketch blade_plan on xz(6 mm) { blades = repeat(rect(4.6 mm, 1.4 mm), at: [[-3.95 mm, 3.4 mm], [3.95 mm, 3.4 mm]]) }
+  blades = extrude(blade_plan, 5 mm)
+  color blades "#c9ccd0"
+  sketch leg_plan on xy(0.1 mm) { legs = repeat(rect(4 mm, 3 mm), at: [[-3.95 mm, 11.5 mm], [3.95 mm, 11.5 mm]]) }
+  legs = extrude(leg_plan, 3 mm)
+  color legs "#c9ccd0"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

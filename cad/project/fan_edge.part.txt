@@ -1,0 +1,15 @@
+partdown 3
+part "Fan socket" {
+  material "PA66" (density: 1300 kg/m3)
+  color "#f1f1ec"
+  bought
+  designation "2-way shrouded locking header, right angle, 2.5 mm pitch"
+  // rough: typical body; check the chosen part's drawing before you order the end plates.
+  sketch body_plan on xz(-6 mm) { body = rect(7.4 mm, 5.8 mm, center: [0, 3.1 mm]) }
+  body = extrude(body_plan, 9.2 mm)
+  // Its pins sit back inside the shroud.
+  sketch mouth_plan on body.end { mouth = rect(5.8 mm, 4.2 mm, center: [0, 3.1 mm]) }
+  mouth = cut(mouth_plan, depth: 7 mm)
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

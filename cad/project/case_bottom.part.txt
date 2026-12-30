@@ -1,0 +1,30 @@
+partdown 3
+part "Case half with the feet" {
+  material "6063-T5" (density: 2700 kg/m3)
+  color "#30353b"
+  bought
+  designation "Half of a split case"
+  // rough: typical inside profile. Sellers don't publish it, so measure the real case before ordering the board.
+  param wall = 1.5 mm in 1.2..2.5 mm "Wall thickness"
+  param slot_gap = 6 mm in 4..9 mm "Flat wall to the board, in the slot used"
+  sketch profile_plan on xz {
+    outer = rect(145 mm, 27 mm, center: [0, -40.5 mm], corner: [2 mm, 2 mm, 0.2 mm, 0.2 mm])
+    inner = rect(145 mm - 2 * wall, 27 mm, center: [0, -54 mm + wall + 13.5 mm])
+    ribs = rect(4.5 mm, 1.2 mm, center: [-68.75 mm, -54 mm + wall + slot_gap - 0.8 mm]) + rect(4.5 mm, 1.2 mm, center: [-68.75 mm, -54 mm + wall + slot_gap + 2.4 mm]) + rect(4.5 mm, 1.2 mm, center: [68.75 mm, -54 mm + wall + slot_gap - 0.8 mm]) + rect(4.5 mm, 1.2 mm, center: [68.75 mm, -54 mm + wall + slot_gap + 2.4 mm])
+    channels = circle(d: 6 mm, center: [-67.8 mm, -49.7 mm]) + circle(d: 6 mm, center: [67.8 mm, -49.7 mm])
+    tongues = rect(1.1 mm, 4 mm, center: [-70.45 mm, -27 mm]) + rect(1.1 mm, 4 mm, center: [70.45 mm, -27 mm])
+    bores = circle(d: 2.6 mm, center: [-67.8 mm, -49.7 mm]) + circle(d: 2.6 mm, center: [67.8 mm, -49.7 mm])
+    profile = outer - inner + ribs + channels + tongues - bores
+  }
+  body = extrude(profile_plan, 150 mm, both: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+
+  frame foot_1 = place(origin: [-58 mm, -60 mm, -54 mm], z: [0, 0, -1])
+  frame foot_2 = place(origin: [58 mm, -60 mm, -54 mm], z: [0, 0, -1])
+  frame foot_3 = place(origin: [-58 mm, 60 mm, -54 mm], z: [0, 0, -1])
+  frame foot_4 = place(origin: [58 mm, 60 mm, -54 mm], z: [0, 0, -1])
+  frame end_1 = place(origin: [-67.8 mm, 76.65 mm, -49.7 mm], z: [0, 1, 0])
+  frame end_2 = place(origin: [67.8 mm, 76.65 mm, -49.7 mm], z: [0, 1, 0])
+  frame end_3 = place(origin: [-67.8 mm, -76.65 mm, -49.7 mm], z: [0, -1, 0])
+  frame end_4 = place(origin: [67.8 mm, -76.65 mm, -49.7 mm], z: [0, -1, 0])
+}

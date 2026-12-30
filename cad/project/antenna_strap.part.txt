@@ -1,0 +1,14 @@
+partdown 3
+part "Antenna strap" {
+  material "C110 copper" (density: 8940 kg/m3)
+  color "#c77b4a"
+  made by shear then drill then bend
+  or made by laser then bend
+  // Soldered under the jack's cup, and held to the board by one screw, so it unscrews for service.
+  sketch side_plan on yz(-2.5 mm) { strap = stroke([[4 mm, 11.5 mm], [9.6 mm, 11.5 mm], [11.6 mm, 0.5 mm], [20 mm, 0.5 mm]], width: 0.8 mm) }
+  strap = extrude(side_plan, 5 mm)
+  sketch hole_plan on xy { hole = circle(d: 3.3 mm, center: [0, 16.5 mm]) }
+  screw_hole = cut(hole_plan, both: true, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [0, 16.5 mm, 0.9 mm], z: [0, 0, 1])
+}

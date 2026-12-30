@@ -1,0 +1,17 @@
+partdown 3
+part "SMA panel jack" {
+  material "360 brass"
+  color "#d9b64a"
+  bought
+  designation "SMA female bulkhead jack for RG-316 cable"
+  // rough: typical body; check the chosen part's drawing for its hole.
+  sketch barrel_plan on xy(-9.5 mm) { barrel = circle(d: 6.2 mm) }
+  barrel = extrude(barrel_plan, 20.5 mm)
+  sketch flange_plan on xy(-1.5 mm) { flange = ngon(6, across: 8 mm) }
+  flange = extrude(flange_plan, 2 mm, down: true)
+  socket = hole(barrel.end, at: [0, 0], d: 4.6 mm, depth: 6 mm)
+  sketch core_plan on socket.floor { ptfe = circle(d: 4.1 mm) - circle(d: 1.3 mm) }
+  ptfe = extrude(core_plan, 4 mm)
+  color ptfe "#f3f1ea"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

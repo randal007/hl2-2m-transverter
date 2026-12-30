@@ -1,0 +1,13 @@
+partdown 3
+part "Sensor block" {
+  material "6061-T6" (density: 2700 kg/m3)
+  color "#b9c4cf"
+  made by saw then drill
+  or made by machine
+  param thick = 4.5 mm in 2.5..8 mm "Thickness"
+  // why: it lifts the sensor to the same height as the module. Its thickness is the board slot's height plus the board, less 3.1 mm.
+  sketch plan on xy { plate = rect(11.6 mm, 15 mm, center: [0, 4.3 mm]) }
+  plate = extrude(plan, thick)
+  screws = hole(plate.top, at: [[0, 0]], d: 3.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

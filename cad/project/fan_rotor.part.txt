@@ -1,0 +1,14 @@
+partdown 3
+part "Fan rotor" {
+  material "PBT" (density: 900 kg/m3)
+  color "#4a5058"
+  bought
+  designation ""
+  // Comes inside the fan.
+  sketch hub_plan on xy(0.5 mm) { hub = circle(d: 38 mm) }
+  hub = extrude(hub_plan, 20 mm)
+  // rough: seven curved blades drawn straight along the shaft, without their twist.
+  sketch blade_plan on xy(2 mm) { blade = spin(stroke([[14 mm, 0], [34 mm, 5 mm], [55 mm, 16 mm]], width: 2 mm), count: 7) }
+  blades = extrude(blade_plan, 17 mm)
+  frame spindle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

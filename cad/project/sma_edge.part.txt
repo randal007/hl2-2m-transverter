@@ -1,0 +1,19 @@
+partdown 3
+part "SMA board-edge jack" {
+  material "360 brass" (density: 8500 kg/m3)
+  color "#d9b64a"
+  bought
+  designation "Amphenol RF 132289, SMA jack, edge mount, 1.6 mm board"
+  // rough: typical body; check the chosen part's drawing before you order the end plates.
+  sketch flange_plan on xz(0) { flange = rect(9.5 mm, 7.9 mm, center: [0, -0.8 mm]) }
+  flange = extrude(flange_plan, 1.7 mm)
+  sketch barrel_plan on xz(1.7 mm) { barrel = circle(d: 6.2 mm, center: [0, -0.8 mm]) }
+  barrel = extrude(barrel_plan, 9.7 mm)
+  sketch socket_plan on barrel.end { bore = circle(d: 4.6 mm, center: [0, -0.8 mm]) - circle(d: 1.3 mm, center: [0, -0.8 mm]) }
+  socket = cut(socket_plan, depth: 4 mm)
+  // Legs grip both faces of the board.
+  sketch leg_plan on xz(0) { legs = repeat(rect(1.2 mm, 0.9 mm), at: [[-4.1 mm, 0.6 mm], [4.1 mm, 0.6 mm], [-4.1 mm, -2.1 mm], [4.1 mm, -2.1 mm]]) + rect(0.9 mm, 0.4 mm, center: [0, 0.35 mm]) }
+  legs = extrude(leg_plan, 4 mm, down: true)
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

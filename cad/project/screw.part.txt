@@ -1,0 +1,17 @@
+partdown 3
+part "M3 pan screw" {
+  material "304 stainless"
+  color "#d5d8da"
+  bought
+  designation "ISO 7045 M3 x {length:mm}"
+  param length = 8 mm in 4..16 mm "Length"
+  sketch head_plan on xy { disc = circle(d: 5.6 mm) }
+  head = extrude(head_plan, 2.2 mm)
+  crown = fillet(edges(head.top, head.sides), 1 mm)
+  sketch shank_plan on head.bottom { rod = circle(d: 3 mm) }
+  shank = extrude(shank_plan, length)
+  // Cross recess for the driver.
+  sketch cross_plan on head.top { cross = rect(3 mm, 0.7 mm) + rect(0.7 mm, 3 mm) }
+  cross = cut(cross_plan, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,33 @@
+partdown 3
+part "RA80H1415M1 power module" {
+  material "Copper and epoxy" (density: 3600 kg/m3)
+  color "#c9a27a"
+  bought
+  designation "Mitsubishi RA80H1415M1"
+  // Sizes from the maker's outline drawing. The origin is midway between the two slots.
+  sketch fin_plan on xy {
+    plate = rect(67 mm, 18 mm)
+    slots = repeat(circle(d: 4 mm), at: [[-30 mm, 0], [30 mm, 0]]) + rect(5 mm, 4 mm, center: [-32.5 mm, 0]) + rect(5 mm, 4 mm, center: [32.5 mm, 0])
+    fin = plate - slots
+  }
+  fin = extrude(fin_plan, 2.6 mm)
+  // Metal lid; its lead edge is 10.7 mm in front of the slots.
+  sketch lid_plan on fin.top { lid = rect(49.8 mm, 19.4 mm, center: [0, -1 mm], corner: 0.8 mm) }
+  lid = extrude(lid_plan, 7.3 mm)
+  color lid "#d3d7da"
+  sketch mark_plan on lid.top {
+    maker = text("RA80H1415M1", height: 3.2 mm, font: bold, at: [0, 0.4 mm], align: center)
+    band = text("144-148 MHz  80 W", height: 2 mm, font: bold, at: [0, -4.6 mm], align: center)
+  }
+  mark = extrude(mark_plan, 0.05 mm)
+  color mark "#2c2f34"
+  // Leads 3.1 mm above the base, lying on the board.
+  // rough: they come 15 mm long and are shown trimmed to 7 mm.
+  sketch lead_plan on yz(-21.3 mm) { lead = stroke([[-9 mm, 3.2 mm], [-11.2 mm, 3.2 mm], [-12.4 mm, 3.35 mm], [-17.7 mm, 3.35 mm]], width: 0.25 mm) }
+  lead = extrude(lead_plan, 0.6 mm)
+  leads = repeat(lead, at: [[-21 mm, 0, 0], [-16.5 mm, 0, 0], [10.5 mm, 0, 0], [22.5 mm, 0, 0]])
+  color lead + leads "#dfe2e4"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_left = place(origin: [-30 mm, 0, 2.6 mm], z: [0, 0, 1])
+  frame screw_right = place(origin: [30 mm, 0, 2.6 mm], z: [0, 0, 1])
+}

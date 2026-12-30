@@ -1,0 +1,11 @@
+partdown 3
+part "SMA nut" {
+  material "Nickel-plated brass" (density: 8300 kg/m3)
+  color "#d9b64a"
+  bought
+  designation ""
+  // Comes with the connector or switch that it holds.
+  sketch plan on xy { ring = ngon(6, across: 8 mm) - circle(d: 6.2 mm) }
+  ring = extrude(plan, 2.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

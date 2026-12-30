@@ -1,0 +1,13 @@
+partdown 3
+part "Supply clamp diode D1" {
+  material "Epoxy" (density: 2000 kg/m3)
+  color "#26282c"
+  bought
+  designation "SMCJ16A, SMC"
+  sketch body_plan on xy(0.1 mm) { body = rect(6.9 mm, 5.9 mm) }
+  body = extrude(body_plan, 2.3 mm)
+  sketch lead_plan on xy(0.1 mm) { leads = rect(7.9 mm, 3 mm) }
+  leads = extrude(lead_plan, 0.3 mm)
+  color leads "#d2d5d8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Power light" {
+  material "Plastic" (density: 1300 kg/m3)
+  color "#26282c"
+  bought
+  designation "3 mm green LED in a right-angle board-mount holder"
+  // rough: typical body; check the chosen part's drawing before you order the end plates.
+  sketch body_plan on xy(0.1 mm) { body = rect(4.6 mm, 6 mm, center: [0, 1.4 mm]) }
+  body = extrude(body_plan, 6.6 mm)
+  sketch lens_plan on xz(1.6 mm) { lens = circle(d: 3 mm, center: [0, 4 mm]) }
+  lens = extrude(lens_plan, 6 mm)
+  color lens "#38c172"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

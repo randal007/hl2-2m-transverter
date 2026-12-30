@@ -1,0 +1,21 @@
+partdown 3
+part "ADE-1+ mixer" {
+  material "Ceramic and epoxy" (density: 2200 kg/m3)
+  color "#e6e2d6"
+  bought
+  designation "Mini-Circuits ADE-1+"
+  // Base and lid of the surface-mount package.
+  sketch base_plan on xy(0.1 mm) { base = rect(7.87 mm, 5.59 mm) }
+  base = extrude(base_plan, 1.2 mm)
+  sketch lid_plan on base.top { lid = rect(7.5 mm, 5.2 mm, corner: 0.6 mm) }
+  lid = extrude(lid_plan, 2.8 mm)
+  color lid "#3b3f45"
+  sketch mark_plan on lid.top { name = text("ADE-1+", height: 1.2 mm, font: bold, at: [0, -0.6 mm], align: center) }
+  mark = extrude(mark_plan, 0.05 mm)
+  color mark "#f4f4ef"
+  sketch pad_plan on base.bottom { pads = repeat(rect(0.8 mm, 5.9 mm), at: [[-2.54 mm, 0], [0, 0], [2.54 mm, 0]]) }
+  pads = extrude(pad_plan, 0.1 mm, down: true)
+  color pads "#dcb13c"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

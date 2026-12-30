@@ -1,0 +1,19 @@
+partdown 3
+part "Preamp guard relay" {
+  material "Plastic and copper" (density: 2300 kg/m3)
+  color "#f1f1ec"
+  bought
+  designation "12 V two-pole signal relay, surface mount, Omron G6K class"
+  // rough: 10 x 6.5 x 5.2 mm body; check the chosen part's drawing and its RF rating.
+  sketch body_plan on xy(0.3 mm) { body = rect(6.5 mm, 10 mm, corner: 0.3 mm) }
+  body = extrude(body_plan, 5 mm)
+  soft_top = chamfer(edges(body.top, body.sides), 0.3 mm)
+  sketch lead_plan on xy(0.1 mm) { leads = repeat(rect(8.6 mm, 0.5 mm), at: row(from: [0, -3.3 mm], to: [0, 3.3 mm], count: 4)) }
+  leads = extrude(lead_plan, 0.4 mm)
+  color leads "#d2d5d8"
+  sketch mark_plan on body.top { name = turn(text("12 V RELAY", height: 1.1 mm, font: bold, at: [0, -0.5 mm], align: center), 90 deg) }
+  mark = extrude(mark_plan, 0.05 mm)
+  color mark "#22262b"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
