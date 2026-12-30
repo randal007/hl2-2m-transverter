@@ -18,9 +18,10 @@ This version replaces the two separate boards of revision A.
 - SW2 is a backup 85 C thermal switch (normally closed) in the bias line. It works without the 5 V rail or the comparators.
 - R25 drains static from the antenna.
 - Antenna jack is an SO-239.
+- Added for the layout: a 300 MHz low-pass (C91, L20 56 nH, C92) in front of the RX amplifier U4, which works to 4 GHz, to keep 2.4 GHz Wi-Fi out of it; and 100 pF (C93 to C97) at the XIAO pins that reach the protection circuits.
 
 ## Monitor
-- U12 is a plug-in Seeed XIAO ESP32S3. Its lead goes to a Wi-Fi antenna on the rear plate. Power it down by pulling jumper SW3.
+- U12 is a plug-in Seeed XIAO ESP32S3. Its lead goes to a Wi-Fi antenna on the front plate, away from the SO-239 and the RX amplifier. Power it down by pulling jumper SW3.
 - It reads forward and reflected power, temperature, supply voltage and current (INA226 on R18, a 2 milliohm shunt), and whether transmit, the sequencer or the bias is on.
 - Buffers U13 and the 2N7002 gates keep it from loading the protection circuits, even when it has no power.
 - It can only stop transmit (INHIBIT) or force the fan on (FAN_FORCE). It can't key the amplifier, turn the fan off or override a cutoff.
@@ -32,8 +33,12 @@ Fan circuit, simulated: fan on at 45 C, off at 36. Bias cut 75 C, back on 66. Th
 Below about 3 C at the heatsink the circuit reads the sensor as failed and won't transmit.
 
 ## Board layout
-`scripts/layout.py` makes the board from the schematic. Change `BOARD` (size, windows, plate gap) at the top once the case is measured, then run `python3 scripts/layout.py --outline`: it redraws the outline and windows and moves the edge parts, and keeps everything else. `--force` starts the board again from nothing and loses any routing.
+`scripts/layout.py` places the parts; `scripts/route.py` routes the board (run it after `layout.py --force`). Change `BOARD` (size, windows, plate gap) at the top once the case is measured, then run `python3 scripts/layout.py --outline`: it redraws the outline and windows and moves the edge parts, and keeps everything else. `--force` starts the board again from nothing and loses any routing.
 - Design rules and net classes are in `transverter.kicad_pro`. `transverter.kicad_dru` lets the edge-mount SMA pads reach the board edge, and the INA226 pins sit 0.195 mm apart.
+- Routing: the 50 W path, the 15 A path, the INA226 Kelvin lines, the shield-can fence and a ground via at every surface-mount ground pad are drawn by `route.py` and locked. Freerouting (https://github.com/freerouting/freerouting, CLI 2.6.0, point `FREEROUTING` at it) routes the rest on F.Cu and In2 only; In1 and B.Cu stay solid ground. RF nets that stay on one side of the fence may use F.Cu only. Then ground pours on F.Cu and In2 and stitching vias (every 4 mm, every 2 mm beside the 50 W line).
+- The LM35 and the 85 C switch use KiCad's TO-220 TabDown footprints without the screw hole (`tv:TO-220-*_InWindow`), since the hole would fall over the window. Each tab is bolted to the heatsink through its window.
+- The clip-on heatsinks on the two 7805s are drawn on Dwgs.User at a typical 19 x 12.7 mm. No part has been chosen yet; check the real one clears its neighbours.
+- The autorouted slow-signal tracks work but aren't pretty. Tidy them in KiCad before ordering if you like; keep the locked copper as it is.
 - CI fails on any ERC error, missing footprint, DRC error or schematic/board mismatch (`scripts/gate.py`). Unrouted connections are allowed until the board is routed. Silkscreen warnings are counted, not failed.
 
 ### Footprints drawn for the edge parts

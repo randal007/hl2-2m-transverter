@@ -12,7 +12,7 @@ Qty,Value,References,Footprint
 7,1n,C11 C15 C26 C30 C31 C35 C59,Capacitor_SMD:C_0805_2012Metric
 3,PGA-103+,U2 U3 U4,Package_TO_SOT_SMD:SOT-89-3
 3,470n,L4 L8 L9,Inductor_SMD:L_0805_2012Metric
-3,100p,C12 C27 C32,Capacitor_SMD:C_0805_2012Metric
+8,100p,C12 C27 C32 C93 C94 C95 C96 C97,Capacitor_SMD:C_0805_2012Metric
 10,10n,C13 C28 C33 C48 C58 C71 C72 C85 C86 C87,Capacitor_SMD:C_0805_2012Metric
 7,1u,C14 C29 C34 C52 C53 C75 C76,Capacitor_SMD:C_0805_2012Metric
 2,88.7,R4 R6,Resistor_SMD:R_0805_2012Metric
@@ -71,13 +71,13 @@ Qty,Value,References,Footprint
 3,AO3400A,Q5 Q9 Q14,Package_TO_SOT_SMD:SOT-23
 3,SS14,D9 D11 D12,Diode_SMD:D_SMA
 1,68k,R31,Resistor_SMD:R_0805_2012Metric
-1,85C NC switch,SW2,Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown
+1,85C NC switch,SW2,tv:TO-220-2_InWindow
 1,1k,RV1,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical
 2,22u 16V,C77 C90,Capacitor_SMD:C_1206_3216Metric
 1,LM393,U8,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
 1,27k,R33,Resistor_SMD:R_0805_2012Metric
 1,10k,RV2,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical
-1,LM35DT/NOPB,U9,Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown
+1,LM35DT/NOPB,U9,tv:TO-220-3_InWindow
 1,2k,R35,Resistor_SMD:R_0805_2012Metric
 5,10k 1%,R36 R38 R40 R42 R44,Resistor_SMD:R_0805_2012Metric
 1,976R 1%,R37,Resistor_SMD:R_0805_2012Metric
@@ -93,3 +93,5 @@ Qty,Value,References,Footprint
 1,Seeed XIAO ESP32S3,U12,tv:XIAO_ESP32S3_Socketed
 1,MCP6004,U13,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm
 1,JP,SW3,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+2,10p,C91 C92,Capacitor_SMD:C_0805_2012Metric
+1,56n,L20,Inductor_SMD:L_0805_2012Metric

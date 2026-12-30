@@ -39,7 +39,7 @@ NETCLASSES = {
     'Power':   (1.5, 0.2, 0.8, 0.4),
     'Power15A':(5.0, 0.2, 1.0, 0.5),     # 0.2 clearance so the INA226 (MSOP, 0.5 mm pitch) can sit on it     # supply to the module: also poured on outer layers
 }
-RF_mW = ['/LO_TX', '/LO_RX', '/RX_IN', '/TX_A', '/TX_DRV', 'Net-(C1-Pad2)', 'Net-(C4-Pad2)', 'Net-(C10-Pad1)',
+RF_mW = ['/LO_TX', '/LO_RX', '/RX_IN', '/RX_K2', '/TX_A', '/TX_DRV', 'Net-(C1-Pad2)', 'Net-(C4-Pad2)', 'Net-(C10-Pad1)',
          'Net-(C10-Pad2)', 'Net-(C16-Pad2)', 'Net-(C22-Pad2)', 'Net-(C25-Pad2)', 'Net-(C26-Pad1)', 'Net-(C30-Pad2)',
          'Net-(C35-Pad2)', 'Net-(C36-Pad2)', 'Net-(C42-Pad2)', 'Net-(C47-Pad1)', 'Net-(C48-Pad2)', 'Net-(J1-In)',
          'Net-(J2-In)', 'Net-(J3-In)', 'Net-(K2-NO_A)', 'Net-(U1-IF)', 'Net-(U1-RF)', 'Net-(U2-IN)', 'Net-(U3-IN)',
@@ -60,7 +60,7 @@ EDGE = [
     ('J5', 'rear', 52.0, 2.6, 180),    # PTT RCA
     ('J4', 'rear', 72.0, None, 180),   # Powerpole: mating face at the outside of the plate (set below)
     ('J7', 'rear', None, 16.5, 180),   # SO-239 strap and bracket, right under relay K1's antenna contact
-    ('J8', 'rear', 125.0, 6.0, 0),     # fan header
+    ('J8', 'rear', 134.0, 6.0, 0),     # fan header
     ('SW1', 'front', 128.0, 14.6, 0),  # flange 0.8 mm inside the edge; use the 8.9 mm bushing
     ('D4', 'front', 108.0, 4.9, 180),  # ON (green): lens tip at the edge
     ('D5', 'front', 116.0, 4.9, 180),  # TX (red)
@@ -140,15 +140,17 @@ put('R13', 37.5, 123.0, 0)
 # stays clear of the 2.8 mm line, and its output pad lands on relay K1's NO contact. The antenna contact
 # drops straight to the SO-239 strap.
 put('U7', 99.5, BOARD['l'] / 2 - 11.3, 0)  # lead edge of the module; body in the window toward the front
-XO, YC = 126.0, 114.0
+XO, YC = 127.5, 114.0
 DCX = XO - 14.3                            # coupler centre: IN pad at XO-4, OUT pad at XO-24.6
 K1X = DCX - 10.3 - 25.0                    # K1 rotated 90: NO A at K1X+25, COM A at K1X+20, NC A at K1X+15
 ANTX = K1X + 20.0
-put('C64', XO - 4.0, 74.0, 180); put('C65', XO + 4.0, 74.0, 0)
-put('L16', XO, 81.5, 270)
-put('C66', XO - 4.0, 90.0, 180); put('C67', XO + 4.0, 90.0, 0); put('C68', XO + 4.0, 93.5, 0)
-put('L17', XO, 98.5, 270)
-put('C69', XO + 4.0, 105.5, 0); put('C70', XO + 4.0, 109.0, 0)
+# The line drops straight off the module's output lead (ground leads 1.4 mm either side), then turns 45
+# degrees into the column. The inner shunt capacitors sit 5 mm off the column so the turn clears them.
+put('C64', XO - 5.0, 78.0, 180); put('C65', XO + 4.0, 78.0, 0)
+put('L16', XO, 86.0, 270)
+put('C66', XO - 5.0, 94.5, 180); put('C67', XO + 4.0, 94.5, 0); put('C68', XO + 4.0, 98.0, 0)
+put('L17', XO, 103.0, 270)
+put('C69', XO + 4.0, 110.5, 0); put('C70', XO + 4.0, 114.0, 0)
 put('DC1', DCX, YC, 180)                   # IN at the right end, sense line 3 mm toward the front
 put('K1', K1X, YC, 90)
 put('C73', DCX - 5.7, YC + 4.6, 270)       # tune pads: fit only after measuring
@@ -164,6 +166,75 @@ put('U12', 78.0, 15.0, 0)
 # module supply decoupling at the VDD (x=110) and VGG (x=83) leads
 put('C61', 108.6, 73.0, 270); put('C62', 111.4, 73.0, 270); put('C63', 108.8, 80.0, 0)
 put('C60', 83.0, 73.5, 270)
+
+# ---- Power, control and monitor ----------------------------------------------------------------
+# The module window splits the board into a front half and a rear half. Slow signals cross on In2 under
+# the right-hand side of the shield can (x 55 to 63). The region behind the module (x 64 to 118, y 74 to
+# 104) is boxed in by the module, the 50 W column, the coupler and K1, so it holds only the 15 A path and
+# the parts that must sit on it. Everything else is at the front, away from the 50 W path.
+def grid(refs, x0, y0, dx=0.0, dy=0.0, rot=0):
+    for k, r in enumerate(refs): put(r, x0 + dx * k, y0 + dy * k, rot)
+
+# RX input: K2 lies with its contacts toward K1; the 300 MHz low-pass sits inside the shield before U4.
+put('K2', 84.0, 97.0, 90)                  # bottom row: A1, NO A (49.9 ohm), COM A (to the low-pass), NC A (RX_RF)
+put('R27', 90.6, 101.4, 90); put('D9', 76.8, 97.0, 90)        # 49.9 ohm load; coil flyback diode
+put('C31', 56.0, 89.9, 270)                # DC block into U4
+put('C92', 57.4, 86.9, 0); put('L20', 59.5, 89.2, 0); put('C91', 61.0, 86.5, 90)
+# 15 A path: Powerpole J4 -> fuse F1 (in the gap between the shield and K1) -> VIN_F along y 77 to 84 ->
+# shunt R18 -> VMOD -> module VDD lead (x 110). The INA226 reads the shunt over two thin Kelvin lines.
+put('F1', 68.5, 111.8, 90)
+put('D3', 84.0, 88.2, 0); put('C55', 91.0, 88.2, 270); put('C54', 96.5, 92.5, 0)
+put('R18', 100.0, 80.5, 0)
+put('U11', 100.0, 74.2, 180); put('C84', 95.0, 72.4, 180)   # INA226 right at the shunt: Kelvin lines a few mm long
+put('C61', 115.5, 71.9, 0); put('C62', 115.5, 74.2, 0); put('C63', 115.0, 79.6, 0)
+put('F2', 110.0, 87.2, 270)                # 2 A to the power switch at the front
+put('J6', 114.0, 89.0, 0)                  # test header: FWD, REF, 5V, GND
+put('R24', 106.5, 101.0, 0); put('C71', 106.5, 103.5, 0)       # reflected detector load
+put('R25', 117.0, 101.0, 0); put('C72', 117.0, 103.5, 0)       # forward detector load
+# Heatsink windows: the LM35 and the 85 C switch lie in them, tab down on the heatsink, leads at the front edge.
+put('U9', 102.04, 18.6, 180); put('SW2', 122.04, 18.6, 180)
+# Front strip, ahead of the shield. Sequencer and TX/RX switching (left), SWR trip, buffers, INA226 (right).
+grid(['R28', 'Q4', 'R29', 'D8', 'C75', 'R30', 'Q5', 'D10', 'R31', 'C76'], 3.0, 3.5)
+for r, x in zip(['R28', 'Q4', 'R29', 'D8', 'C75', 'R30', 'Q5', 'D10', 'R31', 'C76'],
+                [3.0, 6.6, 10.2, 13.8, 17.4, 20.2, 23.8, 27.8, 31.4, 34.2]):
+    put(r, x, 3.5, 90 if r[0] in 'RC' else 0)
+for r, x in zip(['Q1', 'R14', 'D1', 'C52', 'R15', 'Q2'], [4.0, 7.6, 11.2, 14.8, 17.6, 21.2]):
+    put(r, x, 9.5, 90 if r[0] in 'RC' else 0)
+for r, x in zip(['R16', 'R17', 'D2', 'C53', 'Q3'], [3.0, 5.8, 9.4, 13.0, 16.6]):
+    put(r, x, 15.5, 90 if r[0] in 'RC' else 0)
+put('U8', 30.0, 10.5, 0); put('R33', 36.0, 10.5, 90); put('C78', 39.0, 10.5, 90)
+put('RV2', 38.0, 16.5, 0)
+put('U13', 51.0, 10.0, 0); put('C88', 51.0, 3.5, 0)
+grid(['R50', 'R51', 'R52'], 61.5, 4.0, dy=2.5)
+grid(['C85', 'C86', 'C87', 'C94', 'R48', 'R49'], 66.0, 4.0, dy=2.5); put('C94', 66.0, 12.4); put('R48', 66.0, 15.6); put('R49', 66.0, 18.2)
+# Beside the XIAO's right-hand pins: status inputs and the INHIBIT gate, 100 pF at each pin.
+grid(['Q10', 'R53', 'Q11', 'R54'], 90.3, 2.4, dy=3.05)
+grid(['C95', 'C96', 'C93', 'C97'], 89.4, 15.0, dy=2.6)        # MON_TX, MON_SEQ, INHIBIT, MON_BIAS
+grid(['Q12', 'R55', 'Q13', 'R56'], 90.3, 28.5, dy=3.05)
+# Between the XIAO and the sensor window: fan and over-temperature comparators.
+put('U10', 75.0, 33.0, 0)
+grid(['R36', 'R37', 'R38', 'R39', 'R40'], 65.4, 27.6, dy=2.4)
+grid(['R41', 'R42', 'R43', 'R44', 'R45'], 69.0, 27.6, dy=2.4)
+grid(['R46', 'R47', 'C81'], 80.4, 27.6, dy=2.4)
+# LM35 support and front lights
+put('R34', 97.0, 15.3, 0); put('R35', 100.6, 15.3, 0); put('C80', 104.2, 15.3, 0); put('C79', 95.0, 12.4, 0)
+put('R20', 106.5, 9.0, 0); put('R21', 114.5, 9.0, 0)
+# Between the windows: bias enable and RV1 (gate voltage), reachable from above.
+put('Q6', 108.2, 16.0, 0); put('Q7', 112.4, 15.4, 0)          # the column between the windows is 7.4 mm
+put('Q8', 109.5, 21.0, 0); put('R32', 109.5, 25.0, 90); put('RV1', 109.5, 29.3, 90); put('C77', 109.5, 38.2, 0)
+# XIAO supply: jumper, filter and its own 7805, right of the switch window; diode near the XIAO.
+put('SW3', 128.5, 20.0, 0); put('L19', 133.5, 19.5, 0); put('C89', 134.5, 23.2, 0)
+put('U14', 136.0, 27.5, 180); put('C90', 127.6, 34.5, 90); put('D12', 98.0, 3.0, 0)
+# Rear right: main 7805 and the fan driver.
+put('U6', 121.0, 121.0, 180); put('C57', 111.5, 121.0, 90); put('C56', 125.5, 121.0, 90)
+put('C82', 128.5, 128.0, 0); put('L18', 136.0, 121.0, 90); put('C83', 128.5, 121.0, 90); put('D11', 136.0, 129.0, 90)
+put('Q9', 122.0, 137.0, 0); put('Q14', 116.5, 137.0, 0); put('R57', 116.5, 141.0, 0)
+# PTT input filter beside the RCA jack
+put('R19', 60.5, 136.5, 90); put('C58', 60.5, 141.0, 90)
+# Clip-on heatsinks on the two 7805s, drawn on Dwgs.User only. Size is a typical 19 x 12.7 mm clip-on (a guess: no part
+# chosen yet). In the TO-220 footprint the tab faces -y; the heatsink sits on the tab and reaches 12.7 mm behind the body.
+HEATSINKS = {'U6': 'U6 clip-on heatsink', 'U14': 'U14 clip-on heatsink'}
+HS_W, HS_D = 19.0, 12.7
 
 STAGE = (BOARD['w'] + 15, 0)               # parts not placed yet wait to the right of the board
 
@@ -325,6 +396,17 @@ def ground_planes(b, gnd, fill=True):
         b.Add(z)
     if fill: pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 
+def heatsinks(b):
+    import math
+    for ref, label in HEATSINKS.items():
+        x, y, rot = P[ref]; a = math.radians(rot)
+        loc = [(2.54 - HS_W / 2, 1.25), (2.54 + HS_W / 2, 1.25), (2.54 + HS_W / 2, 1.25 - HS_D - 4.4), (2.54 - HS_W / 2, 1.25 - HS_D - 4.4)]
+        g = [(x + u * math.cos(a) + v * math.sin(a), y - u * math.sin(a) + v * math.cos(a)) for u, v in loc]
+        xs, ys = [p[0] for p in g], [p[1] for p in g]
+        rrect(b, min(xs), min(ys), max(xs), max(ys), 0, pcbnew.Dwgs_User, 0.15)
+        t = pcbnew.PCB_TEXT(b); t.SetText(label); t.SetLayer(pcbnew.Dwgs_User); t.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+        t.SetPosition(V(sum(xs) / 4, max(ys) - 1)); b.Add(t)
+
 def new_board(pcb, sch, pro):
     comps, nets = netlist(sch)
     b = pcbnew.BOARD()
@@ -349,9 +431,10 @@ def new_board(pcb, sch, pro):
             x, y, rot = P[ref]; fp.SetOrientationDegrees(rot); fp.SetPosition(V(x, y))
         else:
             fp.SetPosition(V(STAGE[0] + 24 * (stage % 8), STAGE[1] + 25 * (stage // 8))); stage += 1
-    outline(b); place_edges(b); keepouts(b); ground_planes(b, netinfo['GND'], fill=False)
-    t = pcbnew.PCB_TEXT(b); t.SetText('Parts to the right of the board are not placed yet'); t.SetLayer(pcbnew.Cmts_User)
-    t.SetPosition(V(STAGE[0], -6)); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); b.Add(t)
+    outline(b); place_edges(b); keepouts(b); heatsinks(b); ground_planes(b, netinfo['GND'], fill=False)
+    if stage:
+        t = pcbnew.PCB_TEXT(b); t.SetText('Parts to the right of the board are not placed yet'); t.SetLayer(pcbnew.Cmts_User)
+        t.SetPosition(V(STAGE[0], -6)); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); b.Add(t)
     pcbnew.SaveBoard(pcb, b)
     project_settings(pro); refill(pcb)
 

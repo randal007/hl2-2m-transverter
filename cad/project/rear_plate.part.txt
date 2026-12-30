@@ -11,8 +11,7 @@ part "Rear end plate" {
     signals = repeat(circle(d: 6.8 mm), at: [[-60 mm, -8.3 mm], [-46 mm, -8.3 mm], [-32 mm, -8.3 mm]]) + circle(d: 8.9 mm, center: [-14 mm, -15.6 mm])
     power = rect(16.4 mm, 8.5 mm, center: [10 mm, -13.65 mm]) + rect(8 mm, 6.4 mm, center: [30 mm, -12.2 mm])
     antenna = circle(d: 16 mm, center: [50 mm, -23 mm]) + repeat(circle(d: 3.3 mm), at: [[59.1 mm, -13.9 mm], [40.9 mm, -13.9 mm], [59.1 mm, -32.1 mm], [40.9 mm, -32.1 mm]])
-    wifi = circle(d: 6.6 mm, center: [-10 mm, -39 mm])
-    outline = slab - signals - power - antenna - wifi
+    outline = slab - signals - power - antenna
   }
   plate = extrude(plan, t, down: true)
   // why: the inside is one sheet of bare ground copper, so it touches the case's cut ends and closes the shield.
@@ -24,7 +23,6 @@ part "Rear end plate" {
     w1 = text("116 MHz", height: 2.6 mm, font: bold, at: [46 mm, -17.5 mm], align: center)
     w2 = text("RX IF", height: 2.6 mm, font: bold, at: [32 mm, -17.5 mm], align: center)
     w3 = text("PTT", height: 2.8 mm, font: bold, at: [14 mm, -26 mm], align: center)
-    w4 = text("WI-FI", height: 2.6 mm, font: bold, at: [10 mm, -49 mm], align: center)
     w5 = text("+", height: 3 mm, font: bold, at: [-6.05 mm, -21.5 mm], align: center)
     w6 = text("-", height: 3 mm, font: bold, at: [-13.95 mm, -21.5 mm], align: center)
     w7 = text("13.8 V", height: 3 mm, font: bold, at: [-10 mm, -26 mm], align: center)
@@ -45,6 +43,4 @@ part "Rear end plate" {
   frame nut_2 = place(origin: [40.9 mm, 74 mm, -13.9 mm], z: [0, -1, 0])
   frame nut_3 = place(origin: [59.1 mm, 75 mm, -32.1 mm], z: [0, -1, 0])
   frame nut_4 = place(origin: [40.9 mm, 75 mm, -32.1 mm], z: [0, -1, 0])
-  frame wifi = place(origin: [-10 mm, 75 mm + t - 0.1 mm, -39 mm], z: [0, 1, 0], x: [-1, 0, 0])
-  frame wifi_nut = place(origin: [-10 mm, 75 mm + t + 0.05 mm, -39 mm], z: [0, 1, 0], x: [-1, 0, 0])
 }

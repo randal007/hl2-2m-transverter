@@ -121,6 +121,10 @@
       },
       {
         "netclass": "RF_mW",
+        "pattern": "/RX_K2"
+      },
+      {
+        "netclass": "RF_mW",
         "pattern": "/TX_A"
       },
       {

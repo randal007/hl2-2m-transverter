@@ -905,7 +905,7 @@
   },
   {
    "title": "Fit the antenna jack to its plate",
-   "note": "Four M3 × 8 screws. The copper ground bracket goes under the two upper nuts, against bare copper.\nSolder the strap under the jack's cup.\nThe Wi-Fi jack goes in from the inside, with its nut outside.",
+   "note": "Four M3 × 8 screws. The copper ground bracket goes under the two upper nuts, against bare copper.\nSolder the strap under the jack's cup.",
    "moves": [
     {
      "add": "jack_antenna",
@@ -935,18 +935,6 @@
      "add": "antenna_strap",
      "on": "jack_antenna",
      "from": "-y"
-    },
-    {
-     "add": "jack_wifi",
-     "on": "rear_plate",
-     "from": "-y"
-    },
-    {
-     "add": "wifi_nut",
-     "on": "rear_plate",
-     "by": "screw",
-     "from": "+y",
-     "with": "wrench"
     }
    ],
    "do": {
@@ -956,7 +944,7 @@
   },
   {
    "title": "Fit both end plates",
-   "note": "Guide each over its connectors, and use the two upper end screws only for now.\nThen three M3 × 6 screws hold the strap and bracket to the board.",
+   "note": "Fit the Wi-Fi jack to the front plate first: in from the inside, nut outside.\nGuide each over its connectors, and use the two upper end screws only for now.\nThen three M3 × 6 screws hold the strap and bracket to the board.",
    "moves": [
     {
      "add": "rear_plate",
@@ -969,6 +957,18 @@
      "by": "screw",
      "from": "+y",
      "with": "screwdriver"
+    },
+    {
+     "add": "jack_wifi",
+     "on": "front_plate",
+     "from": "+y"
+    },
+    {
+     "add": "wifi_nut",
+     "on": "front_plate",
+     "by": "screw",
+     "from": "-y",
+     "with": "wrench"
     },
     {
      "add": "front_plate",
@@ -1063,7 +1063,7 @@
   },
   {
    "title": "Close the case",
-   "note": "Unplug the supply and let it cool first.\nPress the Wi-Fi lead onto the ESP32, and tie it clear of the output coils.\nStick the feet on the lower half, then press it on and add the last four end screws.\nCheck with a meter for under 1 Ω from both case halves to the antenna jack's shell.\nDon't transmit with it open after this.",
+   "note": "Unplug the supply and let it cool first.\nPress the Wi-Fi lead onto the ESP32. It runs straight to the front plate.\nStick the feet on the lower half, then press it on and add the last four end screws.\nCheck with a meter for under 1 Ω from both case halves to the antenna jack's shell.\nDon't transmit with it open after this.",
    "moves": [
     {
      "add": "wifi_lead",

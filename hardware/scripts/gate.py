@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Pass or fail the KiCad checks from their JSON reports: gate.py OUT_DIR
 Fails on any ERC error, any missing footprint, any board DRC error, and any schematic/board mismatch.
-Unrouted connections are counted but allowed until the board is routed (set ROUTED = True then).
+Fails on unrouted connections too, now that the board is routed.
 Warnings (mostly silkscreen) are counted, not failed."""
 import json, os, sys, collections
-ROUTED = False
+ROUTED = True
 out = sys.argv[1]; bad = []
 erc = json.load(open(f'{out}/erc.json'))
 ev = [v for s in erc.get('sheets', []) for v in s.get('violations', [])]

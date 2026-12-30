@@ -105,7 +105,7 @@ qx,qy=kx,ky+27
 s.add('RELAY',qx,qy,'G6K-2F-Y DC12','Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y')
 s.w((qx-7,qy-3),(qx-20,qy-3)); s.add('R_V',qx-20,qy-1,'49.9'); s.gnd(qx-20,qy+1)
 s.w((qx-7,qy-1),(qx-9,qy-1)); s.lab(qx-9,qy-1,'RX_RF',True)
-s.w((qx+7,qy-2),(qx+13,qy-2)); s.lab(qx+13,qy-2,'RX_IN')
+s.w((qx+7,qy-2),(qx+13,qy-2)); s.lab(qx+13,qy-2,'RX_K2')
 for dy in(1,3): s.w((qx-7,qy+dy),(qx-8.5,qy+dy)); 
 s.w((qx-8.5,qy+1),(qx-8.5,qy+3)); s.w((qx-8.5,qy+3),(qx-8.5,qy+4)); s.gnd(qx-8.5,qy+4)
 s.w((qx+7,qy+2),(qx+9,qy+2)); s.gnd(qx+9,qy+2)
@@ -123,7 +123,7 @@ s.lab(54,y,'TX_ON',True); s.w((54,y),(56,y)); s.row(56,y,[('s','R','68k')]); s.w
 # series pair: sequence AND thermal ok
 s.lab(80,y-2,'SEQ',True); s.w((80,y-2),(82,y-2)); s.add('NMOS',85,y-2,'2N7002',SOT); s.w((85,y+1),(85,y+3)); s.add('NMOS',85,y+6,'2N7002',SOT); s.gnd(85,y+9); s.w((82,y+6),(80,y+6)); s.lab(80,y+6,'BIAS_EN',True)
 s.w((85,y-5),(85,y-7)); s.w((85,y-7),(90,y-7)); s.add('R_V',90,y-9,'10k'); s.lab(90,y-11,'+5V'); s.w((90,y-7),(94,y-7)); s.add('PMOS',97,y-7,'AO3401A',SOT); s.lab(97,y-10,'+5V')
-s.add('SW_V',97,y-2,'85C NC switch','Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown'); s.w((97,y),(97,y+2)); s.add('POT',97,y+4,'1k','Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'); s.gnd(97,y+6); s.w((99,y+4),(110,y+4)); s.add('C_V',103,y+6,'22u 16V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(103,y+8); s.lab(110,y+4,'VGG')
+s.add('SW_V',97,y-2,'85C NC switch','tv:TO-220-2_InWindow'); s.w((97,y),(97,y+2)); s.add('POT',97,y+4,'1k','Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'); s.gnd(97,y+6); s.w((99,y+4),(110,y+4)); s.add('C_V',103,y+6,'22u 16V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(103,y+8); s.lab(110,y+4,'VGG')
 s.ox=0
 # ---- reflected power trip
 s.txt(134,92,'HIGH-SWR TRIP: pulls SEQ low, retries about 35 ms later',2.4)
@@ -139,7 +139,7 @@ s.ox,s.oy=4,95
 s.txt(4,5,'FAN AND OVER-TEMPERATURE: fan on at 45 C, off at 36 C.  MODULE BIAS CUT: 75 C, or sensor lead open or shorted',2.2)
 y=14
 # sensor
-s.add('LM35',12,y,'LM35DT/NOPB','Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown'); s.w((5,y-3),(12,y-3)); s.lab(5,y-3,'+5V',True); s.add('C_V',7,y-1,'100n'); s.gnd(7,y+1); s.gnd(12,y+3)
+s.add('LM35',12,y,'LM35DT/NOPB','tv:TO-220-3_InWindow'); s.w((5,y-3),(12,y-3)); s.lab(5,y-3,'+5V',True); s.add('C_V',7,y-1,'100n'); s.gnd(7,y+1); s.gnd(12,y+3)
 s.w((16,y),(20,y)); s.add('R_V',20,y+2,'10k'); s.gnd(20,y+4); s.w((20,y),(22,y)); s.row(22,y,[('s','R','2k')]); s.w((26,y),(37,y)); s.add('C_V',30,y+2,'100n'); s.gnd(30,y+4); s.lab(37,y,'SENSE')
 def div(x,name,ra,rb):
     s.lab(x,y-3,'+5V'); s.add('R_V',x,y-1,ra); s.w((x,y+1),(x,y+2)); s.w((x,y+2),(x+4,y+2)); s.lab(x+4,y+2,name); s.add('R_V',x,y+4,rb); s.gnd(x,y+6)
@@ -204,6 +204,17 @@ s.lab(4,100,'+12V',True); s.row(4,100,[('s','SW','JP','Connector_PinHeader_2.54m
 s.add('C_V',15,102,'10u 25V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(15,104); s.add('PWR_FLAG',13,100)
 s.add('L7805',24,100,'L7805 + clip-on heatsink','Package_TO_SOT_THT:TO-220-3_Vertical'); s.gnd(24,103); s.w((28,100),(34,100)); s.add('C_V',31,102,'22u 16V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(31,104)
 s.add('D_H',36,100,'SS14','Diode_SMD:D_SMA'); s.w((38,100),(44,100)); s.lab(44,100,'5V_X'); s.add('PWR_FLAG',40,100)
+s.ox=0
+
+# ---- added for the layout (kept at the end so earlier reference numbers don't move)
+s.ox=200
+# RX input low-pass, 300 MHz Butterworth: keeps 2.4 GHz Wi-Fi out of the wideband RX amplifier U4
+s.txt(84,6,'RX INPUT LOW-PASS: 300 MHz, keeps Wi-Fi out of U4',2.0)
+s.lab(84,14,'RX_K2',True); x=s.row(84,14,[('w',2),('p','C','10p'),('w',3),('s','L','56n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','10p'),('w',3)]); s.lab(x,14,'RX_IN')
+# RF bypass at the monitor's pins that reach the protection circuits
+s.txt(84,26,'RF BYPASS AT THE XIAO PINS',2.0)
+for k,n in enumerate(('INHIBIT','FAN_FORCE','MON_TX','MON_SEQ','MON_BIAS')):
+    x0=86+8*k; s.lab(x0,32,n); s.add('C_V',x0,34,'100p'); s.gnd(x0,36)
 s.ox=0
 
 

@@ -5,11 +5,13 @@ part "Front end plate" {
   made by "PCB fabrication"
   or made by mill then drill
   param t = 1.6 mm in 1.2..2 mm "Board thickness"
-  // Switch and two lights, soldered to the main board. The circuit has no power meter, so neither has the plate.
+  // Switch and two lights, soldered to the main board, and the Wi-Fi jack. The circuit has no power meter, so neither has the plate.
+  // why: the Wi-Fi antenna is here, not beside the SO-239, so 2.4 GHz stays away from the RX amplifier and the lead stays short.
   sketch plan on xz(75 mm) {
     slab = rect(145 mm, 54 mm, center: [0, -27 mm], corner: 2 mm) - repeat(circle(d: 3.3 mm), at: [[-67.8 mm, -4.3 mm], [67.8 mm, -4.3 mm], [-67.8 mm, -49.7 mm], [67.8 mm, -49.7 mm]])
     controls = circle(d: 6.8 mm, center: [55 mm, -14.9 mm]) + repeat(circle(d: 3.4 mm), at: [[20 mm, -13.1 mm], [34 mm, -13.1 mm]])
-    outline = slab - controls
+    wifi = circle(d: 6.6 mm, center: [8 mm, -39 mm])
+    outline = slab - controls - wifi
   }
   plate = extrude(plan, t)
   // why: the inside is one sheet of bare ground copper, so it touches the case's cut ends and closes the shield.
@@ -22,6 +24,7 @@ part "Front end plate" {
     w2 = text("ON", height: 3 mm, font: bold, at: [34 mm, -20.5 mm], align: center)
     w3 = text("2 m TRANSVERTER", height: 5 mm, font: bold, at: [-30 mm, -18 mm], align: center)
     w4 = text("28 MHz IN AND OUT   50 W", height: 2.8 mm, font: bold, at: [-30 mm, -26 mm], align: center)
+    w6 = text("WI-FI", height: 2.6 mm, font: bold, at: [8 mm, -45.5 mm], align: center)
     w5 = text("CAUTION: HOT FINS", height: 4 mm, font: bold, at: [-30 mm, -38 mm], align: center)
   }
   words = extrude(words_plan, 0.05 mm)
@@ -31,4 +34,6 @@ part "Front end plate" {
   frame screw_2 = place(origin: [67.8 mm, -75 mm - t - 0.05 mm, -4.3 mm], z: [0, -1, 0])
   frame screw_3 = place(origin: [-67.8 mm, -75 mm - t - 0.05 mm, -49.7 mm], z: [0, -1, 0])
   frame screw_4 = place(origin: [67.8 mm, -75 mm - t - 0.05 mm, -49.7 mm], z: [0, -1, 0])
+  frame wifi = place(origin: [8 mm, -75 mm - t + 0.1 mm, -39 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame wifi_nut = place(origin: [8 mm, -75 mm - t - 0.05 mm, -39 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

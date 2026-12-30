@@ -35,14 +35,23 @@ Made by `hardware/scripts/layout.py`. Coordinates are mm from the left edge (x) 
 - The 50 W path: module output, low-pass column at the right edge (x 126), coupler DC1, K1's NO contact. Inner layers are cleared under all of it (rule areas `rf-clear ...`) and under the three bandpass filters.
 - TX_DRV reaches module pin 1 from the rear side: there are ground pins on both sides of it.
 - The sensor and switch windows are 2.5 mm shorter than in the 3D model, which ran them into the module window.
-- Not placed yet: the power, protection and monitor circuits. They wait to the right of the board.
+- The module window splits the board in two. Slow signals cross on In2 under the right side of the shield can. Behind the module (x 64 to 118) is only the 15 A path and what sits on it: fuse F1 between the shield and K1, TVS D3, C54, shunt R18 with the INA226 right beside it, and the 2 A fuse F2 to the power switch.
+- The rest is at the front, ahead of the shield: sequencer, TX/RX switching and the SWR trip at the left, buffers U13 next to the XIAO, the comparators U10 between the XIAO and the sensor window, the bias circuit and RV1 between the two windows, and the XIAO's own 7805 right of the switch window. The main 7805 and the fan driver are at the rear right.
+- The output low-pass column is at x 127.5. The 50 W line drops straight off the module lead (ground leads 1.4 mm either side), then turns 45 degrees into the column.
+- K2 lies with its contacts toward K1. The new RX low-pass sits inside the shield, just ahead of U4.
+
+## Routing (`hardware/scripts/route.py`)
+- Shield can: a 1.2 mm ground ring on F.Cu with no solder mask, vias every 3 mm. Every line that crosses it goes under on In2, so the can needs no notches.
+- 50 W path 2.8 mm on F.Cu. The 15 A path is 7 mm (about 10 A for a 20 C rise on 1 oz), on F.Cu only. The wide runs stop short of the shunt so the Kelvin pick-offs are at the pads.
+- A ground via beside every surface-mount ground pad; stitching vias every 4 mm, and every 2 mm along both sides of the 50 W line (the via fence).
+- Freerouting does the rest on F.Cu and In2 only. Its output is correct but untidy, and it doesn't know RF. Check the RF lines inside the shield before ordering: they should be short and straight between the parts.
 
 ## ESP32 near the RF (research notes)
 - The XIAO ESP32S3 makes its 3.3 V with an SGM6029 buck running near 4 MHz (1.5 MHz in power-save). Its 7th harmonic is about 28 MHz, right on the IF. It is placed at the front centre (U12 at x 78, y 15), outside the shield and about 40 mm from the 50 W column. Keep its supply and signal lines away from the IF and LO lines, and filter them where they leave it.
-- The RX amplifier U4 (PGA-103+) works up to 4 GHz and has no filter in front of it. A Wi-Fi antenna on the rear plate, next to the SO-239, could feed 2.4 GHz into it. Suggest putting the Wi-Fi antenna on the front plate, and adding a small low-pass (about 300 MHz) in front of U4. These are schematic changes for the owner to decide.
-- Suggest 100 pF to ground at each XIAO pin that runs to the protection circuits, to keep RF out of them.
+- The RX amplifier U4 (PGA-103+) works up to 4 GHz and had no filter in front of it. A Wi-Fi antenna on the rear plate, next to the SO-239, could have fed 2.4 GHz into it. Done (owner, 2026-12-30): the Wi-Fi jack is on the front plate, and a 300 MHz Butterworth low-pass (10 pF, 56 nH, 10 pF) sits in front of U4. Simulated with ideal parts: 0.25 dB loss at 146 MHz, 54 dB down at 2.44 GHz; real parts will give less, perhaps 30 to 40 dB.
+- 100 pF to ground at each XIAO pin that runs to the protection circuits (INHIBIT, FAN_FORCE, MON_TX, MON_SEQ, MON_BIAS), right at the pins. Done.
 - Espressif's ESP32-S3 layout guide: keep every layer clear of copper under the antenna connector. The XIAO's U.FL is near the board's bottom-left corner. Route its lead away from the coils.
 - A via fence every 1/20 wavelength is about 55 mm at 144 MHz, so it is loose there. Space the vias about 5 mm along the 50 W line anyway, for the harmonics.
 
 ## Still to do
-Place the remaining circuits, route, fence the 50 W line, and a review by someone with RF experience.
+Tidy the autorouted tracks if wanted, set the outline from the real case, and a review by someone with RF experience.

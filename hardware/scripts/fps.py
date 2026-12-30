@@ -1,4 +1,4 @@
-import os,uuid
+import os,re,uuid
 os.makedirs('tv.pretty',exist_ok=True)
 U=lambda s:uuid.uuid5(uuid.NAMESPACE_DNS,s)
 def fp(name,descr,pads,lines,attr,ry,vy):
@@ -81,6 +81,20 @@ fp2('Powerpole_PP15-45_1336G1_2pole_PROVISIONAL','PROVISIONAL Anderson PP15/45 2
 fp2('SO239_Strap_Bracket','SO-239 on the rear plate: M3 strap stud to the centre contact (pad 1) and two M3 ground-bracket studs (pad 2). Nuts soldered underneath. Board edge at y=-16.5',
    [('1',0,0,'circle',6.5,6.5,3.2),('2',-9.6,-11.5,'circle',7.5,7.5,3.2),('2',9.6,-11.5,'circle',7.5,7.5,3.2),('2',0,-11.5,'rect',12,4,None)],
    [('c',0,0,3.6,'F.SilkS')]+panel(-16.5,13)+G(-12.7,-16.5,12.7,-8,'F.Fab'),'through_hole',(-13.5,-16.5,13.5,3.8),ref=(0,5),val=(0,-6),texts=(('BOARD EDGE',0,-15.6,'Dwgs.User',.8),('ANT',5.5,0,'F.SilkS',1.2)))
+
+# TO-220 lying in a heatsink window (LM35, 85 C switch): KiCad's TabDown footprint without the screw hole,
+# which would fall over the window. The tab is bolted to the heatsink through the window.
+def strip_pad(t, start):
+    i = t.index(start); depth = 0
+    for j in range(i, len(t)):
+        depth += {'(': 1, ')': -1}.get(t[j], 0)
+        if depth == 0: return t[:i] + t[j + 1:]
+LIB = os.environ.get('KICAD10_FOOTPRINT_DIR', '/usr/share/kicad/footprints')
+for n, new in (('TO-220-3_Horizontal_TabDown', 'TO-220-3_InWindow'), ('TO-220-2_Horizontal_TabDown', 'TO-220-2_InWindow')):
+    t = open(f'{LIB}/Package_TO_SOT_THT.pretty/{n}.kicad_mod').read()
+    t = strip_pad(t, '(pad "" np_thru_hole').replace(f'(footprint "{n}"', f'(footprint "{new}"', 1)
+    t = re.sub(r'\(descr "[^"]*"\)', f'(descr "{n} from the KiCad library without its screw hole: the part lies in a heatsink window, tab bolted to the heatsink")', t, 1)
+    open(f'tv.pretty/{new}.kicad_mod', 'w').write(t)
 
 T='(fp_lib_table\n  (version 7)\n  (lib (name "tv")(type "KiCad")(uri "${KIPRJMOD}/../tv.pretty")(options "")(descr "Transverter parts"))\n)\n'
 for d in('transverter',):open(d+'/fp-lib-table','w').write(T)
