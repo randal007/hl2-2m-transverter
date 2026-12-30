@@ -18,6 +18,14 @@ fp('AirCoil_39nH','3 turns, 0.8 mm wire, 5 mm inside, 5 mm long',[('1',-2.5,0,2.
 fp('AirCoil_68nH','4 turns, 1.2 mm wire, 6 mm inside, 9 mm long',[('1',-4.5,0,3.4,3.4,1.6),('2',4.5,0,3.4,3.4,1.6)],rect(-6.4,-4.3,6.4,4.3,'F.SilkS'),'through_hole',-5.5,5.5)
 fp('C_1111_HighQ','High-Q RF capacitor, 1111 case (2.8 x 2.8 mm)',[('1',-1.4,0,1.2,2.8,0),('2',1.4,0,1.2,2.8,0)],rect(-2.3,-1.7,2.3,1.7,'F.CrtYd'),'smd',-2.6,2.6)
 fp('PowerPads_2','Two M3 ring-lug or heavy wire pads for 15 A',[('1',-6,0,9,9,3.4),('2',6,0,9,9,3.4)],rect(-10.8,-4.9,10.8,4.9,'F.SilkS'),'through_hole',-6,6)
+# Bandpass trimmers: EW Electronics SGC3S100 (3-10 pF, 4.5 x 3.2 x 1.5 mm). Knowles JZ100 (2-10 pF) has the same outline.
+# Pads are the discontinued Murata TZB4's, longer than either maker's land pattern (1.3 mm). Terminals sit 1.55 to 2.25 mm out, so they
+# land on the pads, and 1.25 mm of pad sticks out to heat: the SGC3S datasheet says not to touch the part with the iron.
+# Pad 1 = chamfered end = fixed plate (signal), pad 2 = square end = rotor and screw (ground).
+o=[(-2.25,-1,-1.65,-1.6),(-1.65,-1.6,2.25,-1.6),(2.25,-1.6,2.25,1.6),(2.25,1.6,-1.65,1.6),(-1.65,1.6,-2.25,1),(-2.25,1,-2.25,-1)]
+sk=[(-1.1,-1.75,2.25,-1.75),(-1.1,1.75,2.25,1.75)]
+fp('C_Trimmer_SGC3S','3-10 pF ceramic trimmer: EW Electronics SGC3S100, or Knowles JZ100. Pad 1 chamfered end (signal), pad 2 rotor (ground). Long pads for hand soldering',
+   [('1',-2.35,0,2.3,1.6,0),('2',2.35,0,2.3,1.6,0)],[(*q,'F.Fab') for q in o]+[(*q,'F.SilkS') for q in sk]+[(*q[:4],'F.CrtYd') for q in rect(-3.75,-2.0,3.75,2.0,'')],'smd',-3.25,3.25)
 # DC1: printed coupler. Main line 2.8 mm, gap 1.2, sense line 0.8, 22 mm long. Inner layers must be cleared under it.
 def poly(x1,y1,x2,y2,k):return f'(fp_poly (pts (xy {x1} {y1}) (xy {x2} {y1}) (xy {x2} {y2}) (xy {x1} {y2})) (stroke (width 0) (type solid)) (fill solid) (layer "F.Cu") (uuid "{U(k)}"))'
 n='Coupler_30dB';o=[f'(footprint "{n}" (version 20240108) (generator "tv_gen") (layer "F.Cu") (descr "Printed -30 dB coupler at 146 MHz for FR-4 with ground 1.5 mm below. Terminate pads 3 and 4 with 137 ohm. No copper on inner layers here") (attr exclude_from_pos_files) (net_tie_pad_groups "1,2" "3,4")']

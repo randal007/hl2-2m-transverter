@@ -1,9 +1,8 @@
 Value,References,Footprint,Mounting,LCSC # if known,Qty
 8.2p,C1 C10 C16 C25 C36 C45,C_0805_2012Metric,surface-mount,,6
 15p,C2 C8 C17 C23 C37 C43,C_0805_2012Metric,surface-mount,C107110,6
-3-10p,C3 C6 C9 C18 C21 C24 C38 C41 C44,C_Trimmer_Murata_TZB4-A,surface-mount,,9
+3-10p,C3 C6 C9 C18 C21 C24 C38 C41 C44,C_Trimmer_SGC3S,surface-mount,,9
 2.4p,C4 C7 C19 C22 C39 C42,C_0805_2012Metric,surface-mount,,6
-1n,C11 C15 C26 C30 C31 C35 C59,C_0805_2012Metric,surface-mount,,7
 68p,C46 C47,C_0805_2012Metric,surface-mount,,2
 39p,C49,C_0805_2012Metric,surface-mount,,1
 1000u 25V,C54,CP_Radial_D12.5mm_P5.00mm,through-hole,,1

@@ -73,7 +73,7 @@ S['LM393']=box('U',4,4,pinset(('3','1IN+',-6,-3,'input'),('2','1IN-',-6,-1,'inpu
 S['LM393']['ref']=(-3,-4.6);S['LM393']['val']=(-3,4.9)
 S['POT']=box('RV',.5,1.2,pinset(('1','1',0,-2,'passive'),('3','3',0,2,'passive'),('2','W',2,0,'passive')))
 S['POT']['ref']=(-.9,-.5);S['POT']['val']=(-.9,.6);S['POT']['just']='right';S['POT']['names']=0
-FP=dict(R='Resistor_SMD:R_0805_2012Metric',C='Capacitor_SMD:C_0805_2012Metric',CT='Capacitor_SMD:C_Trimmer_Murata_TZB4-A',L='',NTC='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',F='')
+FP=dict(R='Resistor_SMD:R_0805_2012Metric',C='Capacitor_SMD:C_0805_2012Metric',CT='tv:C_Trimmer_SGC3S',L='',NTC='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',F='')
 class Sch:
     def __init__(s,name,title,comments,paper=('A3',420,297)):
         s.name,s.title,s.com,s.paper=name,title,comments,paper

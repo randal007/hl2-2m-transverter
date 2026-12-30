@@ -5,7 +5,7 @@ Qty,Value,References,Footprint
 2,ADE-1+,U1 U5,RF_Mini-Circuits:Mini-Circuits_CD636_H4.11mm
 6,8.2p,C1 C10 C16 C25 C36 C45,Capacitor_SMD:C_0805_2012Metric
 6,15p,C2 C8 C17 C23 C37 C43,Capacitor_SMD:C_0805_2012Metric
-9,3-10p,C3 C6 C9 C18 C21 C24 C38 C41 C44,Capacitor_SMD:C_Trimmer_Murata_TZB4-A
+9,3-10p,C3 C6 C9 C18 C21 C24 C38 C41 C44,tv:C_Trimmer_SGC3S
 9,39 nH air,L1 L2 L3 L5 L6 L7 L10 L11 L12,tv:AirCoil_39nH
 6,2.4p,C4 C7 C19 C22 C39 C42,Capacitor_SMD:C_0805_2012Metric
 5,20p,C5 C20 C40 C50 C51,Capacitor_SMD:C_0805_2012Metric

@@ -41,6 +41,7 @@ Below about 3 C at the heatsink the circuit reads the sensor as failed and won't
 - The LM35 and the 85 C switch use KiCad's TO-220 TabDown footprints without the screw hole (`tv:TO-220-*_InWindow`), since the hole would fall over the window. Each tab is bolted to the heatsink through its window.
 - U6 and U14 lie in windows the same way. U6 is turned sideways because the fan's rear-right screw and nut (board x 122, y 125.5) sit between the board and the case wall. Its heatsink block must be no more than 10.2 mm wide on that side. Trim U14's leads flush: its output lead is about 3 mm from the front-right fan nut.
 - Heatsink holes to tap M3, from the board's front-left corner: LM35 (99.5, 35.3), switch (113.85, 35.3), U14 (128.2, 35.3), U6 (115.5, 134.0).
+- Trimmers: EW Electronics SGC3S100 (or Knowles JZ100). Chamfered end on pad 1 (signal), square end on pad 2 (ground). The pads stick out 1.25 mm past the part: heat the pad, not the part, and keep flux out of it.
 - Shield: walls and lid cut from blank double-sided copper-clad board. The ground strip is 4 mm wide, so a 1.6 mm wall gets about 1.2 mm to solder on each side. Wall centre line 57.4 x 113 mm, 15 mm tall. Holes in the lid over the nine trimmers.
 - Assembly (owner, 2026-12-30): JLCPCB fits only its no-fee Basic parts; everything else is soldered by hand. `scripts/jlc.py` writes `fab/jlcpcb_bom.csv`, `fab/jlcpcb_cpl.csv` and `fab/hand_parts.csv`.
 - `.github/workflows/route.yml` places, routes and commits the board when a commit message contains `[route]`.
