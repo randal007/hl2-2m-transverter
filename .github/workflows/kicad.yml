@@ -12,6 +12,13 @@ jobs:
           cat > run.sh <<'S'
           set -u; cd /w/hardware/transverter; O=/w/out
           kicad-cli version | tee $O/version.txt
+          V=$(kicad-cli version | cut -d. -f1,2); T=$(find / -name fp-lib-table -path '*template*' 2>/dev/null | head -1); echo "footprint table: $T"
+          mkdir -p ~/.config/kicad/$V && cp "$T" ~/.config/kicad/$V/fp-lib-table
+          F=$(dirname "$(find / -type d -name 'Resistor_SMD.pretty' 2>/dev/null | head -1)"); echo "footprints: $F"
+          export KICAD10_FOOTPRINT_DIR="$F"
+          grep -oE '"Footprint" "[^"]+"' transverter.kicad_sch | sort -u | sed -E 's/.*"([^"]+)"$/\1/' | while IFS=: read -r L N; do
+            if [ "$L" = tv ]; then P="/w/hardware/tv.pretty/$N.kicad_mod"; else P="$F/$L.pretty/$N.kicad_mod"; fi
+            [ -f "$P" ] && echo "ok $L:$N" || echo "MISSING $L:$N"; done | tee $O/footprints.txt
           kicad-cli sch erc --severity-all --format json -o $O/erc.json transverter.kicad_sch
           kicad-cli sch erc --severity-all -o $O/erc.rpt transverter.kicad_sch
           kicad-cli sch export netlist -o $O/transverter.net transverter.kicad_sch
@@ -27,7 +34,7 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          { echo '```'; cat out/version.txt; tail -n 200 out/erc.rpt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; cat out/version.txt; echo 'KiCad findings by type:'; grep -oE '^\[[a-z_]+\]' out/erc.rpt | sort | uniq -c; grep MISSING out/footprints.txt || echo 'All named footprints exist'; tail -n 200 out/erc.rpt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cat out/erc.rpt
       - uses: actions/upload-artifact@v4
         if: always()
