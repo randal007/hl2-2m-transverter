@@ -96,7 +96,7 @@ x=cx0+6
 # K1 antenna relay
 kx=x+34; ky=y+3
 s.w((x,y),(kx-7,y)); s.add('C_V',kx-16,y+2,'2.2p tune',HQ,dnp=True); s.gnd(kx-16,y+4); s.add('RELAY',kx,ky,'G2RL-2 DC12','Relay_THT:Relay_DPDT_Omron_G2RL-2')
-s.w((kx+7,ky-2),(kx+19,ky-2)); s.add('C_V',kx+15,ky,'2.2p tune',HQ,dnp=True); s.gnd(kx+15,ky+2); s.add('SMA_R',kx+22,ky-2,'ANTENNA SO-239','tv:SO239_Strap_Bracket'); s.gnd(kx+22,ky+1)
+s.w((kx+7,ky-2),(kx+19,ky-2)); s.add('C_V',kx+15,ky,'2.2p tune',HQ,dnp=True); s.gnd(kx+15,ky+2); s.add('SMA_R',kx+22,ky-2,'ANTENNA SO-239','tv:SO239_WireBraid'); s.gnd(kx+22,ky+1)
 s.w((kx-7,ky-1),(kx-10,ky-1)); s.lab(kx-10,ky-1,'RX_RF',True); s.w((kx-7,ky+1),(kx-10,ky+1)); s.lab(kx-10,ky+1,'RX_RF',True); s.noc(kx-7,ky+3)
 s.add('R_V',kx+11,ky,'100k','Resistor_SMD:R_1206_3216Metric'); s.gnd(kx+11,ky+2); s.w((kx+7,ky+2),(kx+9,ky+2)); s.gnd(kx+9,ky+2)
 s.w((kx-2,ky-7),(kx-2,ky-9)); s.lab(kx-2,ky-9,'+12V'); s.w((kx-2,ky+7),(kx-2,ky+9)); s.lab(kx-2,ky+9,'COIL_N')

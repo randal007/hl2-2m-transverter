@@ -60,7 +60,7 @@ Qty,Value,References,Footprint
 2,1N5711W,D6 D7,Diode_SMD:D_SOD-123
 2,2.2p tune,C73 C74,tv:C_1111_HighQ
 1,G2RL-2 DC12,K1,Relay_THT:Relay_DPDT_Omron_G2RL-2
-1,ANTENNA SO-239,J7,tv:SO239_Strap_Bracket
+1,ANTENNA SO-239,J7,tv:SO239_WireBraid
 1,100k,R26,Resistor_SMD:R_1206_3216Metric
 1,G6K-2F-Y DC12,K2,Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y
 1,49.9,R27,Resistor_SMD:R_0805_2012Metric

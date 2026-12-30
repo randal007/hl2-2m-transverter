@@ -3455,7 +3455,7 @@
 (symbol (lib_id "tv:SMA_R") (at 421.64 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "54b45e97-051a-5d84-afca-d3b1aa039998")
 (property "Reference" "J7" (at 421.64 102.87 0) (effects (font (size 1.27 1.27))))
 (property "Value" "ANTENNA SO-239" (at 421.64 105.156 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "tv:SO239_Strap_Bracket" (at 421.64 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "tv:SO239_WireBraid" (at 421.64 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 421.64 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Description" "" (at 421.64 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "d3cf4c95-b1d6-5a5d-a94e-26a73c23b83d"))

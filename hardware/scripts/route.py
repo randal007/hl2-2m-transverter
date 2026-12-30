@@ -61,7 +61,7 @@ def rf50(b):
     # coupler OUT pad lands on K1's NO contact; tune pad C73 beside it
     k14 = (DCX - 10.3, YC)
     trk(b, DCO, [k14, (k14[0] + 1.6, YC + 3.2), (DCX - 5.7, YC + 3.2)], 1.2)
-    # K1 antenna contact straight down to the SO-239 strap, tune pad C74 and bleed resistor R26 beside it
+    # K1 antenna contact straight down to the SO-239 wire, tune pad C74 and bleed resistor R26 beside it
     trk(b, ANT, [(ANTX, YC), (ANTX, 129.5)], w)
     trk(b, ANT, [(ANTX, 122.0), (ANTX + 2.8, 122.0)], 1.2); trk(b, ANT, [(ANTX, 122.0), (ANTX - 2.74, 122.0)], 1.0)
 
@@ -333,9 +333,10 @@ def drop_dangling(pcb):
     return n
 
 def solid_window_pads(b):
-    """The LM35's ground pin sits at the window edge, with no room for thermal spokes."""
+    """The LM35's ground pin sits at the window edge, with no room for thermal spokes.
+    J7: the antenna's ground braids carry the full RF return, so their pads join the pour all round."""
     for f in b.GetFootprints():
-        if f.GetReference() in ('U9', 'SW2', 'D4', 'D5', 'U12', 'U14', 'U6'):
+        if f.GetReference() in ('U9', 'SW2', 'D4', 'D5', 'U12', 'U14', 'U6', 'J7'):
             for p in f.Pads(): p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 if __name__ == '__main__':

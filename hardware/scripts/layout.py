@@ -67,7 +67,7 @@ EDGE = [
     ('J3', 'rear', 37.5, 2.64, 270),   # 116 MHz LO (HL2 CL2)
     ('J5', 'rear', 52.0, 2.6, 180),    # PTT RCA
     ('J4', 'rear', 72.0, None, 180),   # Powerpole: mating face at the outside of the plate (set below)
-    ('J7', 'rear', None, 16.5, 180),   # SO-239 strap and bracket, right under relay K1's antenna contact
+    ('J7', 'rear', None, 16.5, 180),   # SO-239: wire hole and braid pads, right under relay K1's antenna contact
     ('J8', 'rear', 129.4, 3.3, 0),     # 3-pin PC fan header, pin 1 here; centred on x 131.9, clear of the case slot
     ('SW1', 'front', 128.0, 14.6, 0),  # flange 0.8 mm inside the edge; use the 8.9 mm bushing
     ('D4', 'front', 108.0, 4.9, 180),  # ON (green): lens tip at the edge
@@ -152,7 +152,7 @@ put('R13', 37.5, 123.0, 0)
 # Power module and the 50 W path. The output lead (x=122) jogs right to a low-pass column at x=126, which
 # turns left at y=114 into the coupler. The coupler is set 4 mm off the column so its forward sense pad
 # stays clear of the 2.8 mm line, and its output pad lands on relay K1's NO contact. The antenna contact
-# drops straight to the SO-239 strap.
+# drops straight to the SO-239 wire.
 put('U7', 99.5, BOARD['l'] / 2 - 11.3, 0)  # lead edge of the module; body in the window toward the front
 XO, YC = 127.5, 114.0
 DCX = XO - 14.3                            # coupler centre: IN pad at XO-4, OUT pad at XO-24.6
@@ -174,7 +174,7 @@ put('D6', DCX - 3.4, YC - 6.2, 180); put('R23', DCX - 7.2, YC - 6.2, 90)     # r
 put('K2', 84.0, 97.0, 270)                # top row: NO A, COM A (RX_IN), NC A (RX_RF), coil
 put('R27', 76.6, 93.5, 180)
 # XIAO ESP32S3 monitor: front centre, USB toward the front plate. About 40 mm from the 50 W column and
-# 110 mm from the antenna strap; the shield can stands between it and the TX filter and IF lines. Its
+# 110 mm from the antenna wire; the shield can stands between it and the TX filter and IF lines. Its
 # 3.3 V buck runs near 4 MHz (7th harmonic = 28 MHz, the IF), so keep it away from the IF paths.
 put('U12', 78.0, 10.5, 0)          # soldered flat, USB end on the front edge (USB-C through the front plate)
 # module supply decoupling at the VDD (x=110) and VGG (x=83) leads

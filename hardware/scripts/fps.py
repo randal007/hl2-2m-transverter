@@ -93,11 +93,13 @@ fp2('Powerpole_PP15-45_1336G1_2pole_PROVISIONAL','PROVISIONAL Anderson PP15/45 2
    [('1',3.95,0,'oval',3.6,5.6,(2.0,4.0)),('2',-3.95,0,'oval',3.6,5.6,(2.0,4.0))],
    G(-7.9,-28.6,7.9,-4.0,'F.Fab')+G(-8,-28.7,8,-3.9,'F.SilkS')[1:]+panel(-28.6,9),'through_hole',(-8.5,-29.1,8.5,3.3),ref=(0,4.2),val=(0,-20),texts=(('PANEL',0,-27.6,'Dwgs.User',.8),('PROVISIONAL',0,-14,'F.Fab',1.2),('+',3.95,-6,'F.SilkS',1.5),('-',-3.95,-6,'F.SilkS',1.5)))
 
-# SO-239 on the rear plate, joined to the board by a strap to the centre contact and a ground bracket under the flange screws.
-# Positions from the 3D model (main_board.part: strap hole 16.5 mm from the board edge, bracket holes 9.6 mm either side, 5 mm from the edge).
-fp2('SO239_Strap_Bracket','SO-239 on the rear plate: M3 strap stud to the centre contact (pad 1) and two M3 ground-bracket studs (pad 2). Nuts soldered underneath. Board edge at y=-16.5',
-   [('1',0,0,'circle',6.5,6.5,3.2),('2',-9.6,-11.5,'circle',7.5,7.5,3.2),('2',9.6,-11.5,'circle',7.5,7.5,3.2),('2',0,-11.5,'rect',12,4,None)],
-   [('c',0,0,3.6,'F.SilkS')]+panel(-16.5,13)+G(-12.7,-16.5,12.7,-8,'F.Fab'),'through_hole',(-13.5,-16.5,13.5,3.8),ref=(0,5),val=(0,-6),texts=(('BOARD EDGE',0,-15.6,'Dwgs.User',.8),('ANT',5.5,0,'F.SilkS',1.2)))
+# SO-239 on the rear plate, joined to the board by a 12 or 14 AWG copper wire and tinned ground braid (owner, 2026-12-30).
+# Pad 1: 2.5 mm hole for the wire. Two ground pads for 1/4 in (6.4 mm) braid, each in line with one of the jack's lower flange screws
+# (9.1 mm either side of centre); the vias sit outside the braid. No paste: soldered by hand. Board edge at y=-16.5.
+fp2('SO239_WireBraid','SO-239 on the rear plate: 12 or 14 AWG wire from the solder cup to pad 1, 1/4 in tinned braid from the two lower flange screws to the ground pads (pad 2). Board edge at y=-16.5',
+   [('1',0,0,'circle',6,6,2.5)]+[('2',sx*9.1,-10.5,'rect',8,9,None) for sx in(-1,1)]+[('2',sx*9.1+k*3.55,-10.5+dy,'circle',.8,.8,.4) for sx in(-1,1) for k in(-1,1) for dy in(-3.6,-1.2,1.2,3.6)],
+   [('c',0,0,3.4,'F.SilkS')]+panel(-16.5,13)+G(-12.7,-16.5,12.7,-6,'F.Fab'),'through_hole',(-13.5,-16.5,13.5,3.8),ref=(0,5),val=(0,-6),texts=(('BOARD EDGE',0,-15.6,'Dwgs.User',.8),('ANT',5.5,0,'F.SilkS',1.2),('BRAID',-9.1,-5.2,'F.SilkS',1),('BRAID',9.1,-5.2,'F.SilkS',1)))
+_p='tv.pretty/SO239_WireBraid.kicad_mod'; _t=open(_p).read().replace('"F.Cu" "F.Paste" "F.Mask"','"F.Cu" "F.Mask"'); open(_p,'w').write(_t)
 
 # TO-220 lying in a heatsink window (LM35, 85 C switch): KiCad's TabDown footprint without the screw hole,
 # which would fall over the window. The tab is bolted to the heatsink through the window.

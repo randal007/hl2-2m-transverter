@@ -20,7 +20,8 @@
 - Seeed XIAO ESP32S3 for monitoring, soldered flat at the board's front edge with its USB-C reachable through a front-plate cutout, and a ground strip round it for an optional shield can (owner, 2026-12-30). It may stop transmit or force the fan on. It must never key the amplifier or override a hardware cutoff.
 - Both 7805s bolt to the main heatsink through windows; no clip-on heatsinks (owner, 2026-12-30).
 - Shield can made from blank copper-clad board, 4 mm solder strip (owner, 2026-12-30). JLCPCB fits only its no-fee Basic parts; the owner solders everything else, any package. Keep cost down.
-- Trimmers: EW Electronics SGC3S100 (3-10 pF, active) in place of the discontinued Murata TZB4. Claude's pick, 2026-12-30, not yet confirmed by the owner. Same pads, so the choice doesn't affect the routing.
+- Trimmers: EW Electronics SGC3S100 (3-10 pF, active) in place of the discontinued Murata TZB4. Confirmed by the owner 2026-12-30. Same pads, so the choice doesn't affect the routing.
+- SO-239 hookup (owner, 2026-12-30): 12 or 14 AWG wire from the cup to the board, and two 1/4 in tinned ground braids from the lower flange screws. No home-made strap or bracket.
 - No end-of-life parts. Prices in Canadian dollars. Keep it simple and easy to build.
 
 ## Waiting on real parts

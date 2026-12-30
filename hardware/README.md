@@ -50,7 +50,7 @@ Below about 3 C at the heatsink the circuit reads the sensor as failed and won't
 
 ### Footprints drawn for the edge parts
 - Powerpole PP15/45 with 1336G1 right-angle contacts: **provisional**. Anderson's PCB hole drawing is behind a login, so the pole pitch (7.9 mm) and tail position (28.6 mm behind the mating face) come from the DS-PP1545 sheet. Anderson rates these PCB contacts for boards 2.3 to 3.8 mm thick; this board is 1.6 mm. The owner chose to keep them on 1.6 mm (they don't take much force to unplug), so the board stays 1.6 mm.
-- SO-239 on a strap and bracket: the centre pin is wired to a pad, the bracket bolts to the board.
+- SO-239 on the rear plate: 12 or 14 AWG copper wire from its solder cup to J7's centre hole, and a 1/4 in tinned ground braid from each of the two flange screws nearest the board to the ground pads beside it. No strap, bracket or board bolts.
 - RCA jack: Same Sky RCJ-011 drawing.
 - Power switch: NKK M2012 right angle (terminal code 30), from the Series M catalogue. The catalogue gives no hole sizes, so the 1.7 mm holes are my choice.
 - XIAO ESP32S3 on two 7-pin sockets, from Seeed's KiCad library.
