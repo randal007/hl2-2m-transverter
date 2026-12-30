@@ -3,3 +3,4 @@ __pycache__/
 out/
 *-backups/
 fp-info-cache
+*.kicad_prl

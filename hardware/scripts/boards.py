@@ -57,8 +57,8 @@ s.by=0
 SOT='Package_TO_SOT_SMD:SOT-23';HQ='tv:C_1111_HighQ'
 # ---- supply
 s.txt(4,6,'SUPPLY: 13.8 V, 15 A. SW1 switches only the low-power rail; the module stays connected with its gate at zero',2.4)
-s.add('DCIN',7,13,'13.8V Powerpole PP15-45 red + black -',''); s.w((10,14),(12,14)); s.gnd(12,14)
-s.w((10,12),(12,12)); s.add('F_H',14,12,'15A','Fuse:Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin'); s.w((16,12),(36,12)); s.w((36,12),(36,9)); s.lab(36,9,'VIN_F',True); s.add('R_H',38,12,'2m 1% 2W','Resistor_SMD:R_2512_6332Metric'); s.w((40,12),(40,9)); s.lab(40,9,'VMOD'); s.add('PWR_FLAG',40,9); s.add('F_H',42,12,'2A','Fuse:Fuse_1206_3216Metric'); s.add('SW_H',46,12,'POWER 3A',''); s.w((48,12),(60,12)); s.add('PWR_FLAG',50,12)
+s.add('DCIN',7,13,'13.8V Powerpole PP15-45 red + black -','tv:Powerpole_PP15-45_1336G1_2pole_PROVISIONAL'); s.w((10,14),(12,14)); s.gnd(12,14)
+s.w((10,12),(12,12)); s.add('F_H',14,12,'15A','Fuse:Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin'); s.w((16,12),(36,12)); s.w((36,12),(36,9)); s.lab(36,9,'VIN_F',True); s.add('R_H',38,12,'2m 1% 2W','Resistor_SMD:R_2512_6332Metric'); s.w((40,12),(40,9)); s.lab(40,9,'VMOD'); s.add('PWR_FLAG',40,9); s.add('F_H',42,12,'2A','Fuse:Fuse_1206_3216Metric'); s.add('SW_H',46,12,'POWER 3A','tv:SW_Toggle_NKK_M2012_RightAnglePC'); s.w((48,12),(60,12)); s.add('PWR_FLAG',50,12)
 s.add('D_V',20,14,'SMCJ16A','Diode_SMD:D_SMC'); s.gnd(20,16)
 s.add('C_V',28,14,'1000u 25V','Capacitor_THT:CP_Radial_D12.5mm_P5.00mm'); s.gnd(28,16)
 s.add('C_V',34,14,'100n'); s.gnd(34,16); s.lab(53,12,'+12V')
@@ -66,7 +66,7 @@ s.add('L7805',64,12,'L7805 + clip-on heatsink','Package_TO_SOT_THT:TO-220-3_Vert
 s.add('C_V',56,14,'10u 25V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(56,16); s.add('PWR_FLAG',47,18); s.gnd(47,18)
 # ---- PTT and the signal board
 s.txt(92,6,'CONTROL CONNECTORS',2.4)
-s.add('CONN2',95,13,'PTT RCA jack (HL2 EXTTR)',''); s.w((98,12),(100,12)); s.row(100,12,[('s','R','100')]); s.w((104,12),(112,12)); s.lab(112,12,'PTT_N'); s.add('C_V',107,14,'10n'); s.gnd(107,16); s.w((98,14),(99,14)); s.gnd(99,14)
+s.add('CONN2',95,13,'PTT RCA jack (HL2 EXTTR)','tv:RCA_SameSky_RCJ-01_Horizontal'); s.w((98,12),(100,12)); s.row(100,12,[('s','R','100')]); s.w((104,12),(112,12)); s.lab(112,12,'PTT_N'); s.add('C_V',107,14,'10n'); s.gnd(107,16); s.w((98,14),(99,14)); s.gnd(99,14)
 for yy,n,v,c in((12,'+12V','2.2k','ON green'),(18,'TX_ON','470','TX red')):
     s.lab(122,yy,n,True); s.row(122,yy,[('s','R',v)]); s.add('LED_H',128,yy,c,'LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm'); s.w((130,yy),(131,yy)); s.gnd(131,yy)
 s.add('CONN4',140,14,'TEST: FWD / REF / 5V / GND','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical')
@@ -96,7 +96,7 @@ x=cx0+6
 # K1 antenna relay
 kx=x+34; ky=y+3
 s.w((x,y),(kx-7,y)); s.add('C_V',kx-16,y+2,'2.2p tune',HQ,dnp=True); s.gnd(kx-16,y+4); s.add('RELAY',kx,ky,'G2RL-2 DC12','Relay_THT:Relay_DPDT_Omron_G2RL-2')
-s.w((kx+7,ky-2),(kx+19,ky-2)); s.add('C_V',kx+15,ky,'2.2p tune',HQ,dnp=True); s.gnd(kx+15,ky+2); s.add('SMA_R',kx+22,ky-2,'ANTENNA SO-239',''); s.gnd(kx+22,ky+1)
+s.w((kx+7,ky-2),(kx+19,ky-2)); s.add('C_V',kx+15,ky,'2.2p tune',HQ,dnp=True); s.gnd(kx+15,ky+2); s.add('SMA_R',kx+22,ky-2,'ANTENNA SO-239','tv:SO239_Strap_Bracket'); s.gnd(kx+22,ky+1)
 s.w((kx-7,ky-1),(kx-10,ky-1)); s.lab(kx-10,ky-1,'RX_RF',True); s.w((kx-7,ky+1),(kx-10,ky+1)); s.lab(kx-10,ky+1,'RX_RF',True); s.noc(kx-7,ky+3)
 s.add('R_V',kx+11,ky,'100k','Resistor_SMD:R_1206_3216Metric'); s.gnd(kx+11,ky+2); s.w((kx+7,ky+2),(kx+9,ky+2)); s.gnd(kx+9,ky+2)
 s.w((kx-2,ky-7),(kx-2,ky-9)); s.lab(kx-2,ky-9,'+12V'); s.w((kx-2,ky+7),(kx-2,ky+9)); s.lab(kx-2,ky+9,'COIL_N')
@@ -178,7 +178,7 @@ s.w((12,14),(12,12)); s.lab(12,12,'3V3_X',True); s.w((12,12),(20,12)); s.add('C_
 for k,(dy,n) in enumerate(((-3,'SDA'),(-1,'SCL'))): s.w((17,20+dy),(26,20+dy)); s.lab(26,20+dy,n)
 s.noc(17,21)
 for k,n in enumerate(('SDA','SCL')): s.lab(20,25+4*k,'3V3_X',True); s.row(20,25+4*k,[('s','R','4.7k')]); s.lab(24,25+4*k,n)
-s.add('XIAO',50,22,'Seeed XIAO ESP32S3',''); 
+s.add('XIAO',50,22,'Seeed XIAO ESP32S3','tv:XIAO_ESP32S3_Socketed'); 
 for dy,n in((-6,'ADC_FWD'),(-4,'ADC_REF'),(-2,'FAN_FORCE'),(0,'ADC_TEMP'),(2,'SDA'),(4,'SCL')): s.w((44,22+dy),(42,22+dy)); s.lab(42,22+dy,n,True)
 s.noc(44,28)
 s.w((56,16),(58,16)); s.lab(58,16,'5V_X'); s.w((56,18),(66,18)); s.gnd(66,18)
@@ -211,7 +211,10 @@ if __name__=='__main__':
     for s in(T,):
         n=s.nets(); d=s.name; os.makedirs(d,exist_ok=True)
         open(f'{d}/{d}.kicad_sch','w').write(s.kicad())
-        open(f'{d}/{d}.kicad_pro','w').write(json.dumps({"meta":{"filename":f"{d}.kicad_pro","version":1},"schematic":{},"sheets":[[s.root,"Root"]]},indent=1))
+        # Keep the board settings (layers, design rules, net classes) that the layout added to the project file.
+        pf=f'{d}/{d}.kicad_pro'; pro=json.load(open(pf)) if os.path.exists(pf) else {"schematic":{}}
+        pro.update({"meta":{"filename":f"{d}.kicad_pro","version":pro.get("meta",{}).get("version",1)},"sheets":[[s.root,"Root"]]})
+        open(pf,'w').write(json.dumps(pro,indent=1))
         open(f'{d}.svg','w').write(s.svg())
         t=open(f'{d}/{d}.kicad_sch').read(); q=re.sub(r'"(?:[^"\\\\]|\\\\.)*"','',t); assert q.count('(')==q.count(')')
         print('==',d,'parts',sum(i['ref'][0]!='#' for i in s.items),'nets',len(n))

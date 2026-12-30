@@ -36,18 +36,18 @@ Qty,Value,References,Footprint
 4,AO3401A,Q2 Q3 Q4 Q8,Package_TO_SOT_SMD:SOT-23
 2,1k,R16 R29,Resistor_SMD:R_0805_2012Metric
 1,47k,R17,Resistor_SMD:R_0805_2012Metric
-1,13.8V Powerpole PP15-45 red + black -,J4,to be drawn
+1,13.8V Powerpole PP15-45 red + black -,J4,tv:Powerpole_PP15-45_1336G1_2pole_PROVISIONAL
 1,15A,F1,Fuse:Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin
 1,2m 1% 2W,R18,Resistor_SMD:R_2512_6332Metric
 1,2A,F2,Fuse:Fuse_1206_3216Metric
-1,POWER 3A,SW1,to be drawn
+1,POWER 3A,SW1,tv:SW_Toggle_NKK_M2012_RightAnglePC
 1,SMCJ16A,D3,Diode_SMD:D_SMC
 1,1000u 25V,C54,Capacitor_THT:CP_Radial_D12.5mm_P5.00mm
 9,100n,C55 C62 C78 C79 C80 C81 C83 C84 C88,Capacitor_SMD:C_0805_2012Metric
 2,L7805 + clip-on heatsink,U6 U14,Package_TO_SOT_THT:TO-220-3_Vertical
 1,10u,C56,Capacitor_SMD:C_0805_2012Metric
 2,10u 25V,C57 C89,Capacitor_SMD:C_1206_3216Metric
-1,PTT RCA jack (HL2 EXTTR),J5,to be drawn
+1,PTT RCA jack (HL2 EXTTR),J5,tv:RCA_SameSky_RCJ-01_Horizontal
 1,2.2k,R20,Resistor_SMD:R_0805_2012Metric
 1,ON green,D4,LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm
 1,470,R21,Resistor_SMD:R_0805_2012Metric
@@ -64,7 +64,7 @@ Qty,Value,References,Footprint
 2,1N5711W,D6 D7,Diode_SMD:D_SOD-123
 2,2.2p tune,C73 C74,tv:C_1111_HighQ
 1,G2RL-2 DC12,K1,Relay_THT:Relay_DPDT_Omron_G2RL-2
-1,ANTENNA SO-239,J7,to be drawn
+1,ANTENNA SO-239,J7,tv:SO239_Strap_Bracket
 1,100k,R26,Resistor_SMD:R_1206_3216Metric
 1,G6K-2F-Y DC12,K2,Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y
 1,49.9,R27,Resistor_SMD:R_0805_2012Metric
@@ -90,6 +90,6 @@ Qty,Value,References,Footprint
 1,12V FAN,J8,Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical
 1,INA226,U11,Package_SO:MSOP-10_3x3mm_P0.5mm
 2,4.7k,R48 R49,Resistor_SMD:R_0805_2012Metric
-1,Seeed XIAO ESP32S3,U12,to be drawn
+1,Seeed XIAO ESP32S3,U12,tv:XIAO_ESP32S3_Socketed
 1,MCP6004,U13,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm
 1,JP,SW3,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
