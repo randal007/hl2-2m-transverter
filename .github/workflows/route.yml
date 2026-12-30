@@ -1,13 +1,15 @@
 name: Place and route
 # Rebuilds the board from layout.py and route.py, checks it, and commits it to the same branch.
-# Runs when a commit message contains [route].
+# Runs when a commit message contains [route]. The autorouter's result varies from run to run, so four attempts run side by
+# side and the first one that passes every check is committed.
 on: { push: { branches-ignore: [main], paths: ['hardware/scripts/**', '.github/workflows/route.yml'] } }
 permissions: { contents: write }
 jobs:
   route:
     if: contains(github.event.head_commit.message, '[route]')
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { attempt: [1, 2, 3, 4] } }
     steps:
       - uses: actions/checkout@v4
       - name: Get Freerouting 2.6.0
@@ -28,8 +30,8 @@ jobs:
           python3 scripts/route.py || { tail -50 /w/out/freerouting.log; exit 1; }
           tail -15 /w/out/freerouting.log || true
           kicad-cli pcb drc --severity-all --schematic-parity --format json -o /w/out/drc.json transverter/transverter.kicad_pcb
+          kicad-cli sch erc --severity-all --format json -o /w/out/erc.json transverter/transverter.kicad_sch; touch /w/out/footprints.txt
           python3 scripts/jlc.py
-          kicad-cli pcb render --side top --width 1600 --height 1600 --quality high -o /w/out/top.png transverter/transverter.kicad_pcb || true
           S
           docker run --rm --user root -e HOME=/root -v "$PWD:/w" kicad/kicad:10.0 bash /w/run.sh
       - name: Report
@@ -45,9 +47,11 @@ jobs:
                   if n=='drc':
                       for v in d['unconnected_items']: print('UNROUTED',' ; '.join(f"{i['description']} @{i['pos']['x']:.2f},{i['pos']['y']:.2f}" for i in v['items']))
           P
+      - name: Keep only a board that passes every check
+        run: python3 hardware/scripts/gate.py out
       - name: Commit the board
         run: |
           sudo chown -R "$USER" hardware
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add hardware/transverter/transverter.kicad_pcb hardware/transverter/transverter.kicad_pro hardware/fab
-          git commit -m "Board placed and routed by the workflow" && git push
+          git commit -m "Board placed and routed by the workflow" && { git push || echo "another attempt got there first"; }
