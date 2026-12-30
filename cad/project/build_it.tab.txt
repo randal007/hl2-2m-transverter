@@ -674,7 +674,7 @@
   },
   {
    "title": "Solder the tall parts",
-   "note": "Solder the ESP32's two sockets with the module plugged in to hold them straight. Load its firmware over USB-C on your desk first.\nCheck the big capacitor's stripe.\nTrim every joint on the back to 2 mm or less, and wear glasses while you do.",
+   "note": "Solder the ESP32 flat by its edge pads, its USB end flush with the board edge: tack two corners, check it, then the rest. Its firmware loads over USB-C, through the front plate once it's built.\nCheck the big capacitor's stripe.\nTrim every joint on the back to 2 mm or less, and wear glasses while you do.",
    "moves": [
     {
      "add": [
@@ -993,7 +993,7 @@
   },
   {
    "title": "Plug the fan in",
-   "note": "Its lead runs outside, down the back. Sleeve it and tie it down so nothing can pinch it.\nMake up the supply lead too, with a 15 A fuse at the supply end, and leave it unplugged.",
+   "note": "Any 12 V PC fan with a 3-pin plug fits. Feed the plug in through the rear plate and press it onto the header just inside; it only goes one way.\nIts lead runs outside, down the back. Sleeve it and tie it down so nothing can pinch it.\nMake up the supply lead too, with a 15 A fuse at the supply end, and leave it unplugged.",
    "moves": [
     {
      "add": "fan_lead",

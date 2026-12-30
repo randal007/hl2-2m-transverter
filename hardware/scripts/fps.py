@@ -53,6 +53,15 @@ fp2('XIAO_ESP32S3_Socketed','Seeed Studio XIAO ESP32S3 (standard) plugged into t
    xp,G(-8.9,-10.5,8.9,10.5,'F.Fab')+G(-4.5,-11.3,4.5,-6.3,'F.Fab')+[('c',-4.85,8.86,1.3,'F.Fab')]+G(-9.1,-10.7,9.1,10.7,'F.SilkS'),
    'through_hole',(-9.4,-11.8,9.4,11.0),ref=(0,-12.6),val=(0,0),texts=(('USB',0,-8.6,'F.Fab',1),('U.FL',-4.85,6.6,'F.Fab',.8),('Keep under 8 mm tall',0,3,'F.Fab',.8)))
 
+# Seeed XIAO ESP32S3 soldered flat by its castellated edge pads. Pads from Seeed's OPL KiCad library
+# (XIAO-ESP32-S3-SMD.kicad_mod): 2.75 x 2 mm, columns 16.165 mm apart, 2.54 mm pitch. Origin at the centre of the XIAO's
+# board; USB end toward -y, its socket overhangs the board 1.55 mm. Only the 14 edge pads: the pads on the XIAO's underside
+# (battery, JTAG, ground) aren't used, and the board keeps vias and bare copper away from them (layout.py).
+xs=[(str(i+1),-8.0825,-7.62+2.54*i,'rect',2.75,2.0,None) for i in range(7)]+[(str(8+i),8.0825,7.62-2.54*i,'rect',2.75,2.0,None) for i in range(7)]
+fp2('XIAO_ESP32S3_SMD','Seeed Studio XIAO ESP32S3 soldered flat by its 14 castellated edge pads (pad sizes from Seeed OPL KiCad library, XIAO-ESP32-S3-SMD). USB end toward -y, overhanging the XIAO board by 1.55 mm: put the XIAO board edge on the main board edge. Underside pads not used',
+   xs,G(-8.9,-10.5,8.9,10.5,'F.Fab')+G(-4.47,-12.05,4.47,-4.7,'F.Fab')+[('c',-4.85,8.86,1.3,'F.Fab')]+[('l',-6.7,10.7,6.7,10.7,'F.SilkS'),('l',-6.7,-10.7,-4.6,-10.7,'F.SilkS'),('l',4.6,-10.7,6.7,-10.7,'F.SilkS')],
+   'smd',(-9.6,-12.3,9.6,10.9),ref=(0,12),val=(0,0),texts=(('USB',0,-8.4,'F.Fab',1),('U.FL',-4.85,6.6,'F.Fab',.8),('No vias under the XIAO',0,3,'F.Fab',.8)))
+
 # Same Sky (CUI) RCJ-01x right-angle RCA jack. From the RCJ-01 datasheet (08/12/2026), recommended PCB layout:
 # centre contact hole 1.70 at the origin; three 2.60 holes at (-5,0), (+5,0) and 4.5 mm behind. Barrel centre 6.60 above the board.
 # Shell legs are at the front face of the body, so the body front (PANEL) is taken 0.6 mm ahead of the hole row.

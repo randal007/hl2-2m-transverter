@@ -14,14 +14,16 @@ This version replaces the two separate boards of revision A.
 - One 5 V regulator, on a clip-on heatsink. It dissipates about 2 W on transmit.
 - Front lights added. PTT input filtered.
 - RV2 now spans 0 to about 1.35 V, so no setting is above the roughly 1.9 V that total reflection gives at 50 W.
-- The fan is a plain 2-wire 12 V type, switched on and off, with a filter on its supply. There is no fan resistor.
+- The fan is any 12 V PC fan with a 3-pin plug (owner, 2026-12-30: plenty on hand), switched on and off, with a filter on its supply. There is no fan resistor. J8 is a 3-pin Molex KK 254 friction-lock header (22-23-2031), the kind motherboards use: pin 1 ground (the switched side), 2 +12 V, 3 tach, left unconnected. The fan is switched on its ground side, so the tach couldn't be read safely while it's off anyway.
 - SW2 is a backup 85 C thermal switch (normally closed) in the bias line. It works without the 5 V rail or the comparators.
 - R25 drains static from the antenna.
 - Antenna jack is an SO-239.
 - Added for the layout: a 300 MHz low-pass (C91, L20 56 nH, C92) in front of the RX amplifier U4, which works to 4 GHz, to keep 2.4 GHz Wi-Fi out of it; and 100 pF (C93 to C97) at the XIAO pins that reach the protection circuits.
 
 ## Monitor
-- U12 is a plug-in Seeed XIAO ESP32S3. Its lead goes to a Wi-Fi antenna on the front plate, away from the SO-239 and the RX amplifier. Power it down by pulling jumper SW3.
+- U12 is a Seeed XIAO ESP32S3, soldered flat by its edge pads (footprint `tv:XIAO_ESP32S3_SMD`, pads from Seeed's library) with its USB end on the board's front edge. Its USB-C socket overhangs 1.55 mm, to 0.45 mm from the front plate, which has a 13 x 7.5 mm cutout so a standard plug seats. Its lead goes to a Wi-Fi antenna on the front plate, away from the SO-239 and the RX amplifier. Power it down by pulling jumper SW3.
+- Plugging USB in with the transverter on is fine: the XIAO's 7805 feeds it through D12, so neither supply can push into the other. Clip a ferrite on the cable if it stays plugged in while transmitting.
+- A 1.2 mm ground strip, bare of solder mask with vias every 3 mm, runs round three sides of the XIAO (the fourth is the board edge), for a shield can if Wi-Fi ever bothers the receiver. Its 100 pF bypass caps sit between each pin and the strip. No vias under the XIAO: its underside pads (not used) sit on the board.
 - It reads forward and reflected power, temperature, supply voltage and current (INA226 on R18, a 2 milliohm shunt), and whether transmit, the sequencer or the bias is on.
 - Buffers U13 and the 2N7002 gates keep it from loading the protection circuits, even when it has no power.
 - It can only stop transmit (INHIBIT) or force the fan on (FAN_FORCE). It can't key the amplifier, turn the fan off or override a cutoff.

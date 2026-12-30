@@ -49,7 +49,8 @@ Made by `hardware/scripts/layout.py`. Coordinates are mm from the left edge (x) 
 ## ESP32 near the RF (research notes)
 - The XIAO ESP32S3 makes its 3.3 V with an SGM6029 buck running near 4 MHz (1.5 MHz in power-save). Its 7th harmonic is about 28 MHz, right on the IF. It is placed at the front centre (U12 at x 78, y 15), outside the shield and about 40 mm from the 50 W column. Keep its supply and signal lines away from the IF and LO lines, and filter them where they leave it.
 - The RX amplifier U4 (PGA-103+) works up to 4 GHz and had no filter in front of it. A Wi-Fi antenna on the rear plate, next to the SO-239, could have fed 2.4 GHz into it. Done (owner, 2026-12-30): the Wi-Fi jack is on the front plate, and a 300 MHz Butterworth low-pass (10 pF, 56 nH, 10 pF) sits in front of U4. Simulated with ideal parts: 0.25 dB loss at 146 MHz, 54 dB down at 2.44 GHz; real parts will give less, perhaps 30 to 40 dB.
-- 100 pF to ground at each XIAO pin that runs to the protection circuits (INHIBIT, FAN_FORCE, MON_TX, MON_SEQ, MON_BIAS), right at the pins. Done.
+- 100 pF to ground at each XIAO pin that runs to the protection circuits (INHIBIT, FAN_FORCE, MON_TX, MON_SEQ, MON_BIAS), right at the pins. Done: each cap sits between its pin and the ground strip round the XIAO, so its ground end is on the strip.
+- The XIAO is soldered flat with a ground strip round three sides, ready for a shield can (owner, 2026-12-30). Its USB cable, if left plugged in, is an antenna into the box: use a clip-on ferrite.
 - Espressif's ESP32-S3 layout guide: keep every layer clear of copper under the antenna connector. The XIAO's U.FL is near the board's bottom-left corner. Route its lead away from the coils.
 - A via fence every 1/20 wavelength is about 55 mm at 144 MHz, so it is loose there. Space the vias about 5 mm along the 50 W line anyway, for the harmonics.
 

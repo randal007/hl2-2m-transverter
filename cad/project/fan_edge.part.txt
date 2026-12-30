@@ -1,15 +1,17 @@
 partdown 3
-part "Fan socket" {
+part "Fan header" {
   material "PA66" (density: 1300 kg/m3)
   color "#f1f1ec"
   bought
-  designation "2-way shrouded locking header, right angle, 2.5 mm pitch"
-  // rough: typical body; check the chosen part's drawing before you order the end plates.
-  sketch body_plan on xz(-6 mm) { body = rect(7.4 mm, 5.8 mm, center: [0, 3.1 mm]) }
-  body = extrude(body_plan, 9.2 mm)
-  // Its pins sit back inside the shroud.
-  sketch mouth_plan on body.end { mouth = rect(5.8 mm, 4.2 mm, center: [0, 3.1 mm]) }
-  mouth = cut(mouth_plan, depth: 7 mm)
-  // Where it sits on the board.
+  designation "3-pin PC fan header, Molex KK 254 friction lock, vertical (22-23-2031)"
+  // rough: typical body. Any 3-pin PC fan plugs in: pin 1 ground, 2 +12 V, 3 tach (not used).
+  sketch base_plan on xy(0 mm) { base = rect(7.6 mm, 2.5 mm) }
+  base = extrude(base_plan, 3.2 mm)
+  // The friction-lock wall the plug's ramp rides on.
+  sketch wall_plan on xy(0 mm) { wall = rect(7.6 mm, 0.6 mm, center: [0, -2.6 mm]) }
+  wall = extrude(wall_plan, 9.5 mm)
+  sketch pin_plan on xy(0 mm) { pins = repeat(rect(0.64 mm, 0.64 mm), at: [[-2.54 mm, 0], [0, 0], [2.54 mm, 0]]) }
+  pins = extrude(pin_plan, 11.5 mm)
+  color pins "#d9b64a"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

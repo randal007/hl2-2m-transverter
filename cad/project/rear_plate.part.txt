@@ -8,8 +8,9 @@ part "Rear end plate" {
   // Every cable goes in here. All but the antenna jack are soldered to the main board and poke through.
   sketch plan on xz(-75 mm) {
     slab = rect(145 mm, 54 mm, center: [0, -27 mm], corner: 2 mm) - repeat(circle(d: 3.3 mm), at: [[-67.8 mm, -4.3 mm], [67.8 mm, -4.3 mm], [-67.8 mm, -49.7 mm], [67.8 mm, -49.7 mm]])
-    signals = repeat(circle(d: 6.8 mm), at: [[-60 mm, -8.3 mm], [-46 mm, -8.3 mm], [-32 mm, -8.3 mm]]) + circle(d: 8.9 mm, center: [-14 mm, -15.6 mm])
-    power = rect(16.4 mm, 8.5 mm, center: [10 mm, -13.65 mm]) + rect(8 mm, 6.4 mm, center: [30 mm, -12.2 mm])
+    signals = repeat(circle(d: 6.8 mm), at: [[-60 mm, -8.3 mm], [-46 mm, -8.3 mm], [-32 mm, -8.3 mm]]) + circle(d: 8.9 mm, center: [-17.5 mm, -15.6 mm])
+    // why: the fan plugs into a header just inside; the hole passes a 3-pin PC fan plug.
+    power = rect(16.4 mm, 8.5 mm, center: [2.5 mm, -13.65 mm]) + rect(10 mm, 6.5 mm, center: [64.5 mm, -18 mm], corner: 1 mm)
     antenna = circle(d: 16 mm, center: [50 mm, -23 mm]) + repeat(circle(d: 3.3 mm), at: [[59.1 mm, -13.9 mm], [40.9 mm, -13.9 mm], [59.1 mm, -32.1 mm], [40.9 mm, -32.1 mm]])
     outline = slab - signals - power - antenna
   }
@@ -22,12 +23,12 @@ part "Rear end plate" {
     w0 = text("TX IF", height: 2.6 mm, font: bold, at: [60 mm, -17.5 mm], align: center)
     w1 = text("116 MHz", height: 2.6 mm, font: bold, at: [46 mm, -17.5 mm], align: center)
     w2 = text("RX IF", height: 2.6 mm, font: bold, at: [32 mm, -17.5 mm], align: center)
-    w3 = text("PTT", height: 2.8 mm, font: bold, at: [14 mm, -26 mm], align: center)
-    w5 = text("+", height: 3 mm, font: bold, at: [-6.05 mm, -21.5 mm], align: center)
-    w6 = text("-", height: 3 mm, font: bold, at: [-13.95 mm, -21.5 mm], align: center)
-    w7 = text("13.8 V", height: 3 mm, font: bold, at: [-10 mm, -26 mm], align: center)
-    w8 = text("15 A FUSE", height: 2.2 mm, font: bold, at: [-10 mm, -30.5 mm], align: center)
-    w9 = text("FAN", height: 2.4 mm, font: bold, at: [-30 mm, -21 mm], align: center)
+    w3 = text("PTT", height: 2.8 mm, font: bold, at: [17.5 mm, -26 mm], align: center)
+    w5 = text("+", height: 3 mm, font: bold, at: [1.45 mm, -21.5 mm], align: center)
+    w6 = text("-", height: 3 mm, font: bold, at: [-6.45 mm, -21.5 mm], align: center)
+    w7 = text("13.8 V", height: 3 mm, font: bold, at: [-2.5 mm, -26 mm], align: center)
+    w8 = text("15 A FUSE", height: 2.2 mm, font: bold, at: [-2.5 mm, -30.5 mm], align: center)
+    w9 = text("FAN", height: 2.4 mm, font: bold, at: [-64.5 mm, -25 mm], align: center)
     w10 = text("ANT", height: 3.6 mm, font: bold, at: [-50 mm, -41 mm], align: center)
     w11 = text("50 W MAX", height: 2.4 mm, font: bold, at: [-50 mm, -46.5 mm], align: center)
   }

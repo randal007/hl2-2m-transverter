@@ -5,13 +5,15 @@ part "Front end plate" {
   made by "PCB fabrication"
   or made by mill then drill
   param t = 1.6 mm in 1.2..2 mm "Board thickness"
-  // Switch and two lights, soldered to the main board, and the Wi-Fi jack. The circuit has no power meter, so neither has the plate.
+  // Switch and two lights, soldered to the main board, the ESP32's USB-C socket, and the Wi-Fi jack. The circuit has no power meter, so neither has the plate.
   // why: the Wi-Fi antenna is here, not beside the SO-239, so 2.4 GHz stays away from the RX amplifier and the lead stays short.
   sketch plan on xz(75 mm) {
     slab = rect(145 mm, 54 mm, center: [0, -27 mm], corner: 2 mm) - repeat(circle(d: 3.3 mm), at: [[-67.8 mm, -4.3 mm], [67.8 mm, -4.3 mm], [-67.8 mm, -49.7 mm], [67.8 mm, -49.7 mm]])
-    controls = circle(d: 6.8 mm, center: [55 mm, -14.9 mm]) + repeat(circle(d: 3.4 mm), at: [[20 mm, -13.1 mm], [34 mm, -13.1 mm]])
+    controls = circle(d: 6.8 mm, center: [58.5 mm, -14.9 mm]) + repeat(circle(d: 3.4 mm), at: [[46.5 mm, -13.1 mm], [38.5 mm, -13.1 mm]])
+    // why: the plug's moulding has to pass the plate to seat; 13 x 7.5 mm clears a standard USB-C overmould.
+    usb = rect(13 mm, 7.5 mm, center: [8.5 mm, -11.9 mm], corner: 2.5 mm)
     wifi = circle(d: 6.6 mm, center: [8 mm, -39 mm])
-    outline = slab - controls - wifi
+    outline = slab - controls - usb - wifi
   }
   plate = extrude(plan, t)
   // why: the inside is one sheet of bare ground copper, so it touches the case's cut ends and closes the shield.
@@ -19,11 +21,12 @@ part "Front end plate" {
   copper = extrude(copper_plan, 0.05 mm)
   color copper "#dcb13c"
   sketch words_plan on plate.end {
-    w0 = text("POWER", height: 3 mm, font: bold, at: [55 mm, -26.5 mm], align: center)
-    w1 = text("TX", height: 3 mm, font: bold, at: [20 mm, -20.5 mm], align: center)
-    w2 = text("ON", height: 3 mm, font: bold, at: [34 mm, -20.5 mm], align: center)
+    w0 = text("POWER", height: 3 mm, font: bold, at: [58.5 mm, -26.5 mm], align: center)
+    w1 = text("TX", height: 3 mm, font: bold, at: [46.5 mm, -20.5 mm], align: center)
+    w2 = text("ON", height: 3 mm, font: bold, at: [38.5 mm, -20.5 mm], align: center)
     w3 = text("2 m TRANSVERTER", height: 5 mm, font: bold, at: [-30 mm, -18 mm], align: center)
     w4 = text("28 MHz IN AND OUT   50 W", height: 2.8 mm, font: bold, at: [-30 mm, -26 mm], align: center)
+    w7 = text("USB", height: 2.6 mm, font: bold, at: [8.5 mm, -19.5 mm], align: center)
     w6 = text("WI-FI", height: 2.6 mm, font: bold, at: [8 mm, -45.5 mm], align: center)
     w5 = text("CAUTION: HOT FINS", height: 4 mm, font: bold, at: [-30 mm, -38 mm], align: center)
   }

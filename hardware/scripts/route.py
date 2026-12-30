@@ -100,6 +100,21 @@ def fence(b):
         out += [(a[0] + (c[0] - a[0]) * k / n, a[1] + (c[1] - a[1]) * k / n) for k in range(n)]
     return out
 
+def xiao_strip(b):
+    """Ground strip round the XIAO for an optional shield can: left, back and right sides (the front is the board
+    edge, where the USB plug goes). Same as the main fence: 1.2 mm, bare of solder mask, vias every 3 mm."""
+    x1, y1, x2, y2 = L.XIAO_STRIP
+    pts = [(x1, y1), (x1, y2), (x2, y2), (x2, y1)]
+    trk(b, 'GND', pts, 1.2)
+    for a, c in zip(pts, pts[1:]):
+        s_ = pcbnew.PCB_SHAPE(b); s_.SetShape(pcbnew.SHAPE_T_SEGMENT); s_.SetLayer(pcbnew.F_Mask); s_.SetWidth(mm(1.2))
+        s_.SetStart(L.V(*a)); s_.SetEnd(L.V(*c)); b.Add(s_)
+    out = []
+    for a, c in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(c[0] - a[0], c[1] - a[1]) // 3))
+        out += [(a[0] + (c[0] - a[0]) * k / n, a[1] + (c[1] - a[1]) * k / n) for k in range(n + 1)]
+    return out
+
 # ---- simple clearance model for placing vias -------------------------------------------------------
 class Obstacles:
     def __init__(s, b):
@@ -117,6 +132,7 @@ class Obstacles:
                     bb = g.GetBoundingBox()
                     s.items.append(('box', '', (pcbnew.ToMM(bb.GetLeft()) - 50, pcbnew.ToMM(bb.GetTop()) - 50,
                                                 pcbnew.ToMM(bb.GetRight()) - 50, pcbnew.ToMM(bb.GetBottom()) - 50)))
+        s.items.append(('box', '', L.XIAO_NOVIA))      # no vias under the XIAO
         for t in b.GetTracks():
             s.add_track(t)
         W, Lb = L.BOARD['w'], L.BOARD['l']
@@ -229,6 +245,8 @@ def keepouts():
     out = rect('signal', 0, 0, W, e) + rect('signal', 0, Lb - e, W, Lb) + rect('signal', 0, 0, e, Lb) + rect('signal', W - e, 0, W, Lb)
     for k in ('module_window', 'sensor_window', 'switch_window'):
         x, y, w, h = L.BOARD[k]; out += rect('signal', x - w / 2 - e, y - h / 2 - e, x + w / 2 + e, y + h / 2 + e)
+    x1, y1, x2, y2 = L.XIAO_NOVIA
+    out += f'    (via_keepout "" (polygon signal 0  {D(x1, y1)}  {D(x2, y1)}  {D(x2, y2)}  {D(x1, y2)}  {D(x1, y1)}))\n'
     out += rect('F.Cu', L.DCX - 10.0, L.YC - 3.8, L.DCX + 10.0, L.YC + 2.4)       # between the sense pads
     out += rect('F.Cu', L.DCX - 11.6, L.YC - 2.4, L.DCX + 11.6, L.YC + 2.4)       # main line and its end pads
     return out
@@ -320,7 +338,7 @@ if __name__ == '__main__':
     b = pcbnew.LoadBoard(pcb)
     if any(t.IsLocked() for t in b.GetTracks()):
         sys.exit('the board already has routing: run layout.py --force first')
-    rf50(b); power15(b); ring = fence(b); solid_window_pads(b)
+    rf50(b); power15(b); ring = fence(b) + xiao_strip(b); solid_window_pads(b)
     ob = Obstacles(b); nv = ground_vias(b, ob, ring)
     pcbnew.SaveBoard(pcb, b); print('hand copper done,', nv, 'ground vias')
     if '--no-autoroute' not in sys.argv:

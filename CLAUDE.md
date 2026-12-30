@@ -13,9 +13,9 @@
 ## Owner's decisions
 - One four-layer board in a split extruded aluminum case (145 x 54 x 150 mm), circuit-board end plates, connectors on the board edge, no internal coax except the Wi-Fi lead.
 - Heatsink only, no extra plate: 150 x 150 x 25 mm from AliExpress, base about 3 mm.
-- SO-239 antenna jack, Anderson Powerpole power, plain on/off 12 V fan, LM35DT/NOPB bolted to the heatsink.
+- SO-239 antenna jack, Anderson Powerpole power, plain on/off 12 V fan on a 3-pin PC fan header (any PC fan fits), LM35DT/NOPB bolted to the heatsink.
 - Powerpole on the board edge with right-angle PCB contacts, on the 1.6 mm board, even though Anderson rates them for 2.3 to 3.8 mm (owner, 2026-12-30: they don't take much force to unplug). No thicker board.
-- Plug-in Seeed XIAO ESP32S3 for monitoring. It may stop transmit or force the fan on. It must never key the amplifier or override a hardware cutoff.
+- Seeed XIAO ESP32S3 for monitoring, soldered flat at the board's front edge with its USB-C reachable through a front-plate cutout, and a ground strip round it for an optional shield can (owner, 2026-12-30). It may stop transmit or force the fan on. It must never key the amplifier or override a hardware cutoff.
 - No end-of-life parts. Prices in Canadian dollars. Keep it simple and easy to build.
 
 ## Waiting on real parts

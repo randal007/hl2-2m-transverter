@@ -60,7 +60,7 @@ EDGE = [
     ('J5', 'rear', 52.0, 2.6, 180),    # PTT RCA
     ('J4', 'rear', 72.0, None, 180),   # Powerpole: mating face at the outside of the plate (set below)
     ('J7', 'rear', None, 16.5, 180),   # SO-239 strap and bracket, right under relay K1's antenna contact
-    ('J8', 'rear', 134.0, 6.0, 0),     # fan header
+    ('J8', 'rear', 131.46, 6.0, 0),    # 3-pin PC fan header, pin 1 here; centred on x 134
     ('SW1', 'front', 128.0, 14.6, 0),  # flange 0.8 mm inside the edge; use the 8.9 mm bushing
     ('D4', 'front', 108.0, 4.9, 180),  # ON (green): lens tip at the edge
     ('D5', 'front', 116.0, 4.9, 180),  # TX (red)
@@ -71,6 +71,10 @@ EDGE = [
 # the output filter and antenna. LO_TX and LO_RX leave the splitter on In2 as striplines (In1 and the
 # bottom layer are both ground), so they never cross the IF lines on the top layer.
 SHIELD = (5.0, 21.2, 63.0, 133.2)
+# Ground strip round the XIAO for an optional shield can: left, back and right; the front is the board edge.
+# 1.2 mm wide, bare of solder mask, vias every 3 mm (route.py). No vias under the XIAO itself.
+XIAO_STRIP = (64.9, 1.3, 91.1, 22.2)
+XIAO_NOVIA = (69.2, 0.0, 86.8, 21.0)
 P = {}
 def put(ref, x, y, rot=0): P[ref] = (round(x, 3), round(y, 3), rot)
 
@@ -162,7 +166,7 @@ put('R27', 76.6, 93.5, 180)
 # XIAO ESP32S3 monitor: front centre, USB toward the front plate. About 40 mm from the 50 W column and
 # 110 mm from the antenna strap; the shield can stands between it and the TX filter and IF lines. Its
 # 3.3 V buck runs near 4 MHz (7th harmonic = 28 MHz, the IF), so keep it away from the IF paths.
-put('U12', 78.0, 15.0, 0)
+put('U12', 78.0, 10.5, 0)          # soldered flat, USB end on the front edge (USB-C through the front plate)
 # module supply decoupling at the VDD (x=110) and VGG (x=83) leads
 put('C61', 108.6, 73.0, 270); put('C62', 111.4, 73.0, 270); put('C63', 108.8, 80.0, 0)
 put('C60', 83.0, 73.5, 270)
@@ -205,11 +209,13 @@ for r, x in zip(['R16', 'R17', 'D2', 'C53', 'Q3'], [3.0, 5.8, 9.4, 13.0, 16.6]):
 put('U8', 30.0, 10.5, 0); put('R33', 36.0, 10.5, 90); put('C78', 39.0, 10.5, 90)
 put('RV2', 38.0, 16.5, 0)
 put('U13', 51.0, 10.0, 0); put('C88', 51.0, 3.5, 0)
-grid(['R50', 'R51', 'R52'], 61.5, 4.0, dy=2.5)
-grid(['C85', 'C86', 'C87', 'C94', 'R48', 'R49'], 66.0, 4.0, dy=2.5); put('C94', 66.0, 12.4); put('R48', 66.0, 15.6); put('R49', 66.0, 18.2)
+grid(['R50', 'R51', 'R52'], 60.2, 4.0, dy=2.5)
+grid(['C85', 'C86', 'C87', 'R48', 'R49'], 63.0, 2.8, dy=3.5, rot=90)
+# 100 pF at the XIAO pins, between each pin and the ground strip (FAN_FORCE on pin 3; MON_TX, MON_SEQ, INHIBIT, MON_BIAS on 11..8)
+put('C94', 78.0 - 11.35, 10.5 - 2.54, 180)
 # Beside the XIAO's right-hand pins: status inputs and the INHIBIT gate, 100 pF at each pin.
-grid(['Q10', 'R53', 'Q11', 'R54'], 90.3, 2.4, dy=3.05)
-grid(['C95', 'C96', 'C93', 'C97'], 89.4, 15.0, dy=2.6)        # MON_TX, MON_SEQ, INHIBIT, MON_BIAS
+grid(['Q10', 'R53', 'Q11', 'R54'], 94.0, 2.4, dy=3.05)
+grid(['C95', 'C96', 'C93', 'C97'], 78.0 + 11.35, 10.5, dy=2.54)        # MON_TX, MON_SEQ, INHIBIT, MON_BIAS
 grid(['Q12', 'R55', 'Q13', 'R56'], 90.3, 28.5, dy=3.05)
 # Between the XIAO and the sensor window: fan and over-temperature comparators.
 put('U10', 75.0, 33.0, 0)
@@ -217,14 +223,14 @@ grid(['R36', 'R37', 'R38', 'R39', 'R40'], 65.4, 27.6, dy=2.4)
 grid(['R41', 'R42', 'R43', 'R44', 'R45'], 69.0, 27.6, dy=2.4)
 grid(['R46', 'R47', 'C81'], 80.4, 27.6, dy=2.4)
 # LM35 support and front lights
-put('R34', 97.0, 15.3, 0); put('R35', 100.6, 15.3, 0); put('C80', 104.2, 15.3, 0); put('C79', 95.0, 12.4, 0)
+put('R34', 97.0, 15.3, 0); put('R35', 100.6, 15.3, 0); put('C80', 104.2, 15.3, 0); put('C79', 97.5, 13.2, 0)
 put('R20', 106.5, 9.0, 0); put('R21', 114.5, 9.0, 0)
 # Between the windows: bias enable and RV1 (gate voltage), reachable from above.
 put('Q6', 108.2, 16.0, 0); put('Q7', 112.4, 15.4, 0)          # the column between the windows is 7.4 mm
 put('Q8', 109.5, 21.0, 0); put('R32', 109.5, 25.0, 90); put('RV1', 109.5, 29.3, 90); put('C77', 109.5, 38.2, 0)
 # XIAO supply: jumper, filter and its own 7805, right of the switch window; diode near the XIAO.
 put('SW3', 128.5, 20.0, 0); put('L19', 133.5, 19.5, 0); put('C89', 134.5, 23.2, 0)
-put('U14', 136.0, 27.5, 180); put('C90', 127.6, 34.5, 90); put('D12', 98.0, 3.0, 0)
+put('U14', 136.0, 27.5, 180); put('C90', 127.6, 34.5, 90); put('D12', 99.5, 3.0, 0)
 # Rear right: main 7805 and the fan driver.
 put('U6', 121.0, 121.0, 180); put('C57', 111.5, 121.0, 90); put('C56', 125.5, 121.0, 90)
 put('C82', 128.5, 128.0, 0); put('L18', 136.0, 121.0, 90); put('C83', 128.5, 121.0, 90); put('D11', 136.0, 129.0, 90)
@@ -371,7 +377,7 @@ def keepouts(b):
     """No copper on In1/In2 under the 50 W path, the coupler, the output-filter parts and the bandpass
     resonators (docs/rf.md): the bottom layer is their ground."""
     for z in list(b.Zones()):
-        if z.GetIsRuleArea() and z.GetZoneName().startswith("rf-clear"): b.Delete(z)
+        if z.GetIsRuleArea() and (z.GetZoneName().startswith("rf-clear") or z.GetZoneName() == 'no vias under the XIAO'): b.Delete(z)
     areas = [(XO - 6, 71, XO + 6, YC + 2.5, 'output filter'), (DCX - 12, YC - 4.5, XO + 2, YC + 2.5, 'coupler'),
              (K1X + 13, YC - 2.5, K1X + 28, BOARD['l'], 'relay and antenna'), (19, Y1 - 9, 47, Y1 + 9, 'filter 1'),
              (11, Y2 - 9, 39, Y2 + 9, 'filter 2'), (25, Y4 - 9, 52, Y4 + 9, 'filter 3')]
@@ -383,6 +389,14 @@ def keepouts(b):
         o = z.Outline(); o.NewOutline()
         for px, py in ((x1, y1), (x2, y1), (x2, y2), (x1, y2)): o.Append(V(px, py))
         b.Add(z)
+
+    # the XIAO's underside pads sit on the board: no vias under it (tracks are fine, they're under solder mask)
+    z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetZoneName('no vias under the XIAO'); z.SetLayerSet(pcbnew.LSET.AllCuMask())
+    z.SetDoNotAllowZoneFills(False); z.SetDoNotAllowTracks(False); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(False)
+    o = z.Outline(); o.NewOutline(); x1, y1, x2, y2 = XIAO_NOVIA
+    for px, py in ((x1, y1), (x2, y1), (x2, y2), (x1, y2)): o.Append(V(px, py))
+    b.Add(z)
 
 def ground_planes(b, gnd, fill=True):
     for z in list(b.Zones()):

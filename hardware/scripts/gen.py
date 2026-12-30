@@ -44,6 +44,8 @@ for k in('SMA_L','SMA_R'): S[k]['val']=(0,-1.6);S[k]['ref']=(0,-2.5)
 def conn(n): return box('J',1,n/2*2+.0,pinset(*[(str(i+1),str(i+1),3,-n+1+2*i,'passive') for i in range(n)]))
 for n in(2,3,4,6): S[f'CONN{n}']=conn(n)
 S['CONN2L']=box('J',1,2,pinset(('1','+',-3,-1,'passive'),('2','-',-3,1,'passive')))
+# 3-pin PC fan header: pin 1 ground (black), 2 +12 V (red), 3 tach (yellow)
+S['FAN3']=box('J',1.5,2,pinset(('2','+12V',-3.5,-1,'passive'),('1','GND',-3.5,1,'passive'),('3','TACH',3.5,0,'passive')))
 S['L7805']=box('U',2.5,1.5,pinset(('1','IN',-4,0,'power_in'),('3','OUT',4,0,'power_out'),('2','GND',0,3,'power_in')),valy=-2.1,refy=-2.9)
 fet=lambda pre,names,dy: None
 # FETs drawn as boxes: G left, D top/bottom

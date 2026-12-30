@@ -3,7 +3,7 @@ part "120 mm fan, 12 V" {
   material "PBT" (density: 650 kg/m3)
   color "#2c2f34"
   bought
-  designation "120 x 120 x 25 mm, 12 V, 2-wire, ball bearing, 70 CFM or more, 0.3 A or less"
+  designation "120 x 120 x 25 mm, 12 V, 3-pin PC fan plug (tach not used), ball bearing, 70 CFM or more, 0.3 A or less"
   sketch frame_plan on xy { ring = rect(120 mm, 120 mm, corner: 5 mm) - circle(d: 115 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [105.0 mm, 105.0 mm])) }
   ring = extrude(frame_plan, 25 mm)
   // Motor mount on four struts, on the side where the air leaves.

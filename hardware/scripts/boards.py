@@ -164,7 +164,8 @@ s.txt(74,27,'Fan drive',1.8)
 s.lab(78,31,'+12V'); s.w((78,31),(85,31)); s.add('C_V',80,33,'47u 25V','Capacitor_THT:CP_Radial_D6.3mm_P2.50mm'); s.gnd(80,35)
 s.row(85,31,[('s','L','10u 1A','Inductor_SMD:L_1210_3225Metric')]); s.w((89,31),(100,31)); s.add('C_V',90,33,'100n'); s.gnd(90,35)
 s.add('D_V',95,33,'SS14','Diode_SMD:D_SMA'); s.w((95,35),(95,37)); s.w((94,37),(95,37)); s.w((95,37),(100,37))
-s.add('CONN2L',103,34,'12V FAN','Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical'); s.w((100,31),(100,33)); s.w((100,37),(100,35))
+# 3-pin PC fan header (Molex KK 254 friction lock, 22-23-2031), so any 12 V PC fan plugs in. Tach not used.
+s.add('FAN3',103.5,34,'3-pin PC fan header','Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical'); s.w((100,31),(100,33)); s.w((100,37),(100,35)); s.noc(107,34)
 s.w((94,37),(94,40)); s.w((94,40),(94,41)); s.w((94,40),(98,40)); s.lab(98,40,'FAN_N'); s.add('NMOS',94,44,'AO3400A','Package_TO_SOT_SMD:SOT-23'); s.gnd(94,47); s.w((91,44),(88,44)); s.lab(88,44,'GATE_FAN',True)
 
 s.ox=s.oy=0
@@ -178,7 +179,7 @@ s.w((12,14),(12,12)); s.lab(12,12,'3V3_X',True); s.w((12,12),(20,12)); s.add('C_
 for k,(dy,n) in enumerate(((-3,'SDA'),(-1,'SCL'))): s.w((17,20+dy),(26,20+dy)); s.lab(26,20+dy,n)
 s.noc(17,21)
 for k,n in enumerate(('SDA','SCL')): s.lab(20,25+4*k,'3V3_X',True); s.row(20,25+4*k,[('s','R','4.7k')]); s.lab(24,25+4*k,n)
-s.add('XIAO',50,22,'Seeed XIAO ESP32S3','tv:XIAO_ESP32S3_Socketed'); 
+s.add('XIAO',50,22,'Seeed XIAO ESP32S3','tv:XIAO_ESP32S3_SMD'); 
 for dy,n in((-6,'ADC_FWD'),(-4,'ADC_REF'),(-2,'FAN_FORCE'),(0,'ADC_TEMP'),(2,'SDA'),(4,'SCL')): s.w((44,22+dy),(42,22+dy)); s.lab(42,22+dy,n,True)
 s.noc(44,28)
 s.w((56,16),(58,16)); s.lab(58,16,'5V_X'); s.w((56,18),(66,18)); s.gnd(66,18)
