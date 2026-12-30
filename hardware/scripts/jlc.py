@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """JLCPCB assembly files from the finished board. Run from hardware/: python3 scripts/jlc.py
-Writes fab/jlcpcb_bom.csv and fab/jlcpcb_cpl.csv (surface-mount parts JLCPCB fits, all on the top side) and
-fab/hand_parts.csv (what the owner solders). LCSC numbers were read from JLCPCB/LCSC pages on 2026-12-30; a blank
-one still has to be picked in JLCPCB's parts search. 'Basic' parts carry no feeder fee."""
+Writes fab/jlcpcb_bom.csv and fab/jlcpcb_cpl.csv (JLCPCB fits only its no-fee 'Basic' surface-mount
+parts, all on the top side) and fab/hand_parts.csv (everything the owner solders: through-hole parts, and every part that isn't
+a confirmed Basic one, since each of those costs a feeder fee of about US$3). Owner's choice, 2026-12-30. LCSC numbers were read
+from JLCPCB/LCSC pages that day."""
 import collections, csv, os, re
 def parse(t):
     st = [[]]
@@ -30,7 +31,7 @@ for f in get(b, 'footprint'):
     p = {x[1]: x[2] for x in get(f, 'property')}; ref, v, fp = p['Reference'], p['Value'], f[1].split(':')[1]
     if fp.startswith('Coupler'): continue
     at = get(f, 'at')[0]; pads = get(f, 'pad')
-    if any(q[2] != 'smd' for q in pads) or fp.startswith(HAND): hand[(v, fp)].append(ref); continue
+    if any(q[2] != 'smd' for q in pads) or fp.startswith(HAND) or lcsc(v, fp)[1] != 'Basic': hand[(v, fp, 'through-hole' if any(q[2] != 'smd' for q in pads) else 'surface-mount')].append(ref); continue
     smd[(v, fp)].append(ref); pos.append((ref, float(at[1]), -float(at[2]), float(at[3]) if len(at) > 3 else 0.0))
 key = lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r) or 0)); os.makedirs('fab', exist_ok=True)
 def out(name, head, rows):
@@ -39,6 +40,6 @@ out('jlcpcb_bom.csv', ['Comment', 'Designator', 'Footprint', 'JLCPCB Part #', 'T
     [[v, ','.join(sorted(r, key=key)), fp, *lcsc(v, fp), len(r)] for (v, fp), r in sorted(smd.items(), key=lambda i: key(min(i[1], key=key)))])
 out('jlcpcb_cpl.csv', ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'],
     [[r, f'{x:.3f}mm', f'{y:.3f}mm', 'Top', f'{a % 360:g}'] for r, x, y, a in sorted(pos, key=lambda q: key(q[0]))])
-out('hand_parts.csv', ['Value', 'References', 'Footprint', 'Qty'],
-    [[v, ' '.join(sorted(r, key=key)), fp, len(r)] for (v, fp), r in sorted(hand.items(), key=lambda i: key(min(i[1], key=key)))])
+out('hand_parts.csv', ['Value', 'References', 'Footprint', 'Mounting', 'LCSC # if known', 'Qty'],
+    [[v, ' '.join(sorted(r, key=key)), fp, m, lcsc(v, fp)[0], len(r)] for (v, fp, m), r in sorted(hand.items(), key=lambda i: key(min(i[1], key=key)))])
 print(len(pos), 'parts for JLCPCB in', len(smd), 'types;', sum(map(len, hand.values())), 'by hand')

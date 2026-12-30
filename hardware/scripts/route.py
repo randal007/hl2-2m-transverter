@@ -87,6 +87,11 @@ def power15(b):
     trk(b, '/VMOD', [(96.0, 77.6), (96.0, 74.45), (97.3, 74.45)], 0.25)
     trk(b, '/VMOD', [(97.3, 74.2), (97.3, 74.7)], 0.25)
 
+def reg5(b):
+    """U6's 5 V output pin to its capacitor C56 and down to In2: the pocket beside the window is too tight for Freerouting."""
+    x, y, _ = L.P['U6']; cx, cy, _ = L.P['C56']; o = (x, y - 5.08); c = (cx - 0.95, cy); v = (cx - 2.6, cy - 1.2)
+    trk(b, '/+5V', [o, (c[0], o[1] - 1.0), c], 0.8); trk(b, '/+5V', [c, v], 0.8); via(b, '/+5V', *v, 0.8, 0.4)
+
 def fence(b):
     """Shield walls: a 4 mm ground ring (blank copper-clad board soldered both sides) on F.Cu, bare of solder mask, with vias every 3 mm. Nets that
     cross it go under on In2."""
@@ -338,7 +343,7 @@ if __name__ == '__main__':
     b = pcbnew.LoadBoard(pcb)
     if any(t.IsLocked() for t in b.GetTracks()):
         sys.exit('the board already has routing: run layout.py --force first')
-    rf50(b); power15(b); ring = fence(b) + xiao_strip(b); solid_window_pads(b)
+    rf50(b); power15(b); reg5(b); ring = fence(b) + xiao_strip(b); solid_window_pads(b)
     ob = Obstacles(b); nv = ground_vias(b, ob, ring)
     pcbnew.SaveBoard(pcb, b); print('hand copper done,', nv, 'ground vias')
     if '--no-autoroute' not in sys.argv:

@@ -21,7 +21,7 @@ BOARD = dict(
     panel_gap=2.0,    # board edge to the inside face of each end plate (3D model: 2.0)
     plate=1.6,        # end-plate thickness (a 1.6 mm circuit board)
     # windows for parts that stand on the heatsink below the board: (x centre, y centre, width, height)
-    module_window=(99.5, 51.25, 70.4, 22.5),
+    module_window=(99.9, 51.25, 69.6, 22.5),    # left edge 0.9 mm off the module's flange, to leave room for the shield strip
     # (3D model: 20.4 mm tall, which ran 1 mm into the module window; shortened to leave a 1.5 mm web)
     # Front row, left to right: LM35, 85 C switch, U14 (XIAO's 7805), 1.75 mm webs between them.
     sensor_window=(99.5, 29.55, 12.6, 17.9),
@@ -193,7 +193,7 @@ def grid(refs, x0, y0, dx=0.0, dy=0.0, rot=0):
 put('K2', 84.0, 97.0, 90)                  # bottom row: A1, NO A (49.9 ohm), COM A (to the low-pass), NC A (RX_RF)
 put('R27', 90.6, 101.4, 90); put('D9', 76.8, 97.0, 90)        # 49.9 ohm load; coil flyback diode
 put('C31', 55.86, 89.9, 270)                # DC block into U4
-put('C92', 56.4, 86.9, 0); put('L20', 58.62, 89.2, 0); put('C91', 59.6, 86.4, 90)
+put('C92', 56.4, 86.9, 0); put('L20', 58.62, 89.2, 0); put('C91', 59.45, 86.4, 90)
 # 15 A path: Powerpole J4 -> fuse F1 (in the gap between the shield and K1) -> VIN_F along y 77 to 84 ->
 # shunt R18 -> VMOD -> module VDD lead (x 110). The INA226 reads the shunt over two thin Kelvin lines.
 put('F1', 68.5, 111.8, 90)

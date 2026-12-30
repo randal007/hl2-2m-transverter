@@ -27,7 +27,7 @@ With a 116 MHz oscillator, 2LO-3IF and 5IF both cross the wanted signal at 145.0
 Made by `hardware/scripts/layout.py`. Coordinates are mm from the left edge (x) and the front edge (y).
 - Stackup: JLCPCB JLC04161H-7628, 1.6 mm. F.Cu 1 oz, prepreg 0.21 mm (er 4.4), In1 0.5 oz, core 1.065 mm, In2 0.5 oz, prepreg, B.Cu 1 oz. In1 is ground, In2 slow signals and power.
 - Inner copper is only 0.5 oz, so the 15 A path stays on the outer layers.
-- Shield can 58 x 112 mm at the left (x 5 to 63, y 21 to 133). TX filter 1 and the TX mixer are at its front end, farthest from the output filter and antenna. RX filter 3 is at its rear end.
+- Shield walls 57.4 x 113 mm at the left (x 5.2 to 62.6, y 21.2 to 134.2), cut from blank copper-clad board on a 4 mm ground strip. TX filter 1 and the TX mixer are at its front end, farthest from the output filter and antenna. RX filter 3 is at its rear end.
 - Each bandpass filter has its coils alternately above and below the signal line, with the trimmer opposite each coil. This doubles the spacing between neighbouring coils and cuts their coupling.
 - LO_TX and LO_RX leave the splitter (just inside the shield, over J3) as In2 striplines, between the In1 and bottom-layer grounds, so they never cross the IF lines on top.
 - Rear edge, left to right: TX IN (J1), RX OUT (J2), LO (J3), PTT, Powerpole, antenna, fan. The antenna strap sits right under relay K1's antenna contact.
@@ -36,7 +36,7 @@ Made by `hardware/scripts/layout.py`. Coordinates are mm from the left edge (x) 
 - TX_DRV reaches module pin 1 from the rear side: there are ground pins on both sides of it.
 - The sensor and switch windows are 2.5 mm shorter than in the 3D model, which ran them into the module window.
 - The module window splits the board in two. Slow signals cross on In2 under the right side of the shield can. Behind the module (x 64 to 118) is only the 15 A path and what sits on it: fuse F1 between the shield and K1, TVS D3, C54, shunt R18 with the INA226 right beside it, and the 2 A fuse F2 to the power switch.
-- The rest is at the front, ahead of the shield: sequencer, TX/RX switching and the SWR trip at the left, buffers U13 next to the XIAO, the comparators U10 between the XIAO and the sensor window, the bias circuit and RV1 between the two windows, and the XIAO's own 7805 right of the switch window. The main 7805 and the fan driver are at the rear right.
+- The rest is at the front, ahead of the shield: sequencer, TX/RX switching and the SWR trip at the left, buffers U13 next to the XIAO, the comparators U10 between the XIAO and the sensor window, the bias circuit and RV1 ahead of the windows, and the XIAO's own 7805 in the third window. The main 7805 (in its own window) and the fan driver are at the rear right.
 - The output low-pass column is at x 127.5. The 50 W line drops straight off the module lead (ground leads 1.4 mm either side), then turns 45 degrees into the column.
 - K2 lies with its contacts toward K1. The new RX low-pass sits inside the shield, just ahead of U4.
 

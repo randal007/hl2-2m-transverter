@@ -11,7 +11,7 @@ This version replaces the two separate boards of revision A.
 - One board. The two cables between the boards are now traces (TX_DRV and RX_IN).
 - Temperature sensor is an LM35DT/NOPB in a TO-220 package, bolted to the heatsink. Its tab is ground.
 - The power switch carries only the low-power rail, behind its own 2 A fuse. The module stays connected to 13.8 V with its gate at zero.
-- One 5 V regulator, on a clip-on heatsink. It dissipates about 2 W on transmit.
+- Two 7805s, U6 (main 5 V, about 2 W on transmit) and U14 (the XIAO's, about 1 W), both bolted to the main heatsink through windows (owner, 2026-12-30: no clip-on heatsinks). Their tabs are ground, so no insulator is needed. The heatsink's 75 C cutoff leaves them far below their own 125 C limit.
 - Front lights added. PTT input filtered.
 - RV2 now spans 0 to about 1.35 V, so no setting is above the roughly 1.9 V that total reflection gives at 50 W.
 - The fan is any 12 V PC fan with a 3-pin plug (owner, 2026-12-30: plenty on hand), switched on and off, with a filter on its supply. There is no fan resistor. J8 is a 3-pin Molex KK 254 friction-lock header (22-23-2031), the kind motherboards use: pin 1 ground (the switched side), 2 +12 V, 3 tach, left unconnected. The fan is switched on its ground side, so the tach couldn't be read safely while it's off anyway.
@@ -39,7 +39,11 @@ Below about 3 C at the heatsink the circuit reads the sensor as failed and won't
 - Design rules and net classes are in `transverter.kicad_pro`. `transverter.kicad_dru` lets the edge-mount SMA pads reach the board edge, and the INA226 pins sit 0.195 mm apart.
 - Routing: the 50 W path, the 15 A path, the INA226 Kelvin lines, the shield-can fence and a ground via at every surface-mount ground pad are drawn by `route.py` and locked. Freerouting (https://github.com/freerouting/freerouting, CLI 2.6.0, point `FREEROUTING` at it) routes the rest on F.Cu and In2 only; In1 and B.Cu stay solid ground. RF nets that stay on one side of the fence may use F.Cu only. Then ground pours on F.Cu and In2 and stitching vias (every 4 mm, every 2 mm beside the 50 W line).
 - The LM35 and the 85 C switch use KiCad's TO-220 TabDown footprints without the screw hole (`tv:TO-220-*_InWindow`), since the hole would fall over the window. Each tab is bolted to the heatsink through its window.
-- The clip-on heatsinks on the two 7805s are drawn on Dwgs.User at a typical 19 x 12.7 mm. No part has been chosen yet; check the real one clears its neighbours.
+- U6 and U14 lie in windows the same way. U6 is turned sideways because the fan's rear-right screw and nut (board x 122, y 125.5) sit between the board and the case wall. Its heatsink block must be no more than 10.2 mm wide on that side. Trim U14's leads flush: its output lead is about 3 mm from the front-right fan nut.
+- Heatsink holes to tap M3, from the board's front-left corner: LM35 (99.5, 35.3), switch (113.85, 35.3), U14 (128.2, 35.3), U6 (115.5, 134.0).
+- Shield: walls and lid cut from blank double-sided copper-clad board. The ground strip is 4 mm wide, so a 1.6 mm wall gets about 1.2 mm to solder on each side. Wall centre line 57.4 x 113 mm, 15 mm tall. Holes in the lid over the nine trimmers.
+- Assembly (owner, 2026-12-30): JLCPCB fits only its no-fee Basic parts; everything else is soldered by hand. `scripts/jlc.py` writes `fab/jlcpcb_bom.csv`, `fab/jlcpcb_cpl.csv` and `fab/hand_parts.csv`.
+- `.github/workflows/route.yml` places, routes and commits the board when a commit message contains `[route]`.
 - The autorouted slow-signal tracks work but aren't pretty. Tidy them in KiCad before ordering if you like; keep the locked copper as it is.
 - CI fails on any ERC error, missing footprint, DRC error or schematic/board mismatch (`scripts/gate.py`). Unrouted connections are allowed until the board is routed. Silkscreen warnings are counted, not failed.
 
