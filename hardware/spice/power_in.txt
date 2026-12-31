@@ -1,0 +1,23 @@
+Plugging into a live supply: highest voltage at the module (its limit is 17 V), and the current surge
+  13.8 V bench supply, 2 m lead               14.9 V,  146 A peak, I2t 1.62 A2s
+  the same, C54 with very low resistance      16.3 V,  173 A peak, I2t 2.27 A2s
+  0.3 m of lead                               13.8 V,  230 A peak, I2t 1.99 A2s
+  5 m of lead                                 15.6 V,  101 A peak, I2t 1.22 A2s
+  contacts bounce three times                 13.9 V,  146 A peak, I2t 1.46 A2s
+  car at 14.8 V, 3 m lead                     16.4 V,  135 A peak, I2t 1.68 A2s
+  worst car: 14.8 V, 5 m, low-resistance C54  17.9 V,  122 A peak, I2t 1.80 A2s
+  C54 missing or dried out                    14.7 V,   14 A peak, I2t 0.00 A2s
+  C54 missing, 5 m lead                       15.6 V,   12 A peak, I2t 0.00 A2s
+  supply set to 15 V                          16.2 V,  158 A peak, I2t 1.91 A2s
+
+Letting go of PTT at 10 A (the lead kicks): highest module voltage
+  2 m lead                                    13.9 V
+  5 m lead, C54 missing                       18.2 V
+
+Reversed leads: D3 conducts forwards until the 15 A fuse blows (maker's table: 135 % 0.75 to 600 s, 200 % 0.15 to 5 s, 350 % 0.08 to 0.5 s, 600 % under 0.1 s)
+  supply that gives  10 A: D3 takes    9 W, the module and chips see -0.9 V; fuse opens within never
+  supply that gives  15 A: D3 takes   14 W, the module and chips see -0.9 V; fuse opens within never
+  supply that gives  20 A: D3 takes   20 W, the module and chips see -1.0 V; fuse opens within 600 s, up to 11760 J in D3
+  supply that gives  30 A: D3 takes   32 W, the module and chips see -1.1 V; fuse opens within 5 s, up to 160 J in D3
+  supply that gives  50 A: D3 takes   62 W, the module and chips see -1.2 V; fuse opens within 0.5 s, up to 31 J in D3
+  supply that gives  90 A: D3 takes  145 W, the module and chips see -1.6 V; fuse opens within 0.1 s, up to 14 J in D3

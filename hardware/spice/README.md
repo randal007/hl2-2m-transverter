@@ -27,3 +27,16 @@ R31 68k to 100k, C71 and C72 10 nF to 1 uF, C77 22 uF to 10 uF 25 V.
 | Key-down, relay coil to bias: typical / worst | 31 ms / 11 ms | 44 ms / 17 ms |
 
 The cost is about 12 ms more delay when keying. Don't hold PTT while a slowly rising supply is switched on: the bias can then come on before the relay has enough voltage, with either set of values.
+
+## Fault sweep and power input (2026-12-31)
+
+`python3 faults.py -v` fails every part one at a time (299 faults: open, shorted, stuck, neighbouring pins bridged), with a normal key press, one that overheats and one into a bad antenna. Output: `faults.txt`. `python3 power_in.py`: plugging in, bounce, reversed leads. Output: `power_in.txt`. Nothing here has changed the design yet.
+
+- 246 faults are harmless or just stop it working.
+- **RV1's ground end going open** is the only fault found that leaves the bias on with neither heat cutoff able to remove it. A 4.7k resistor from VGG to ground would fix that.
+- Q6, Q8 or R32 failing leaves the module biased with the key up. There is no drive then, and the 85 C switch still cuts it. The guide's stage 14 current check would show it.
+- A 5 V regulator shorted from input to output, or U10 pins 3 and 4 bridged, puts about 12 V on the module's gate (its limit is 5.5 V). Nothing on the board stops that.
+- The antenna relay not pulling in is caught by the SWR trip in about 21 ms.
+- C71, C98 or R24 shorted, R33 shorted, RV2's ground end open or U8 dead quietly disables the SWR trip. Lines that say "SWR TRIP LOST ... no drive" are not real losses: with no drive there is nothing to trip on.
+- Plugging into a live supply peaks at 13.8 to 16.4 V at the module (limit 17 V). The worst case tried, a car at 14.8 V with 5 m of lead, reaches 17.9 V. Connect with the supply off.
+- Reversed leads: a supply that can't give well over 15 A won't blow the fuse, and D3 then heats up at 9 to 14 W.

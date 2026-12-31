@@ -1,0 +1,307 @@
+No fault: all good []
+299 faults. 41 do something wrong at once, 12 only disable a protection, 246 are harmless or just stop it working.
+
+== Wrong at once
+  C58  short                            BIASED WHILE NOT KEYED; relay pulled in while not keyed; no receive
+  C75  open                             biased with the relay not pulled in for 1 ms; relay drops 1.1 ms before the bias
+  C76  open                             bias only 0 ms after the relay (needs 15); SWR TRIP LOST (biased 100 %)
+  D1   open                             both amplifier supplies on together (115 ms)
+  D2   open                             both amplifier supplies on together (39 ms)
+  D8   open                             biased with the relay not pulled in for 21 ms; of that with drive: 21 ms; no power out
+  D8   short                            relay drops 0.7 ms before the bias
+  D9   short                            biased with the relay not pulled in for 21 ms; of that with drive: 21 ms; no power out
+  D10  open                             bias stays on after release; biased with the relay not pulled in for 91 ms; relay drops 90.8 ms before the bias
+  D10  short                            bias only 0 ms after the relay (needs 15); SWR TRIP LOST (biased 100 %)
+  Q1   drain-source short               transmit and receive amplifiers on together
+  Q1   gate-drain short                 transmit and receive amplifiers on together
+  Q1   gate open, drifts high           transmit and receive amplifiers on together
+  Q2   drain-source short               transmit and receive amplifiers on together
+  Q2   gate-drain short                 transmit and receive amplifiers on together
+  Q2   gate open, drifts low            transmit and receive amplifiers on together
+  Q3   drain-source short               transmit and receive amplifiers on together
+  Q3   gate-drain short                 transmit and receive amplifiers on together
+  Q3   gate open, drifts low            transmit and receive amplifiers on together
+  Q4   drain-source short               BIASED WHILE NOT KEYED; relay pulled in while not keyed
+  Q4   gate-drain short                 BIASED WHILE NOT KEYED; relay pulled in while not keyed; SWR TRIP LOST (biased 100 %); no drive
+  Q4   gate open, drifts low            BIASED WHILE NOT KEYED; relay pulled in while not keyed
+  Q5   drain-source short               relay pulled in while not keyed
+  Q5   gate-drain short                 relay pulled in while not keyed; SWR TRIP LOST (biased 100 %)
+  Q5   drain open                       biased with the relay not pulled in for 21 ms; of that with drive: 21 ms; no power out
+  Q5   gate open, drifts low            biased with the relay not pulled in for 21 ms; of that with drive: 21 ms; no power out
+  Q5   gate open, drifts high           relay pulled in while not keyed
+  Q6   drain-source short               BIASED WHILE NOT KEYED; biased with the relay not pulled in for 733 ms; SWR TRIP LOST (biased 100 %)
+  Q6   gate-drain short                 BIASED WHILE NOT KEYED; biased with the relay not pulled in for 733 ms; SWR TRIP LOST (biased 100 %)
+  Q6   gate open, drifts high           BIASED WHILE NOT KEYED; biased with the relay not pulled in for 733 ms; SWR TRIP LOST (biased 100 %)
+  Q8   drain-source short               BIASED WHILE NOT KEYED; biased with the relay not pulled in for 733 ms; SWR TRIP LOST (biased 100 %)
+  Q8   gate-drain short                 BIASED WHILE NOT KEYED; biased with the relay not pulled in for 733 ms; SWR TRIP LOST (biased 100 %)
+  Q8   gate open, drifts low            BIASED WHILE NOT KEYED; biased with the relay not pulled in for 733 ms; SWR TRIP LOST (biased 100 %)
+  R15  open                             transmit and receive amplifiers on together
+  R31  short                            bias only 0 ms after the relay (needs 15); SWR TRIP LOST (biased 100 %)
+  R32  open                             bias stays on after release; biased with the relay not pulled in for 432 ms; SWR TRIP LOST (biased 100 %)
+  U6   input-output short               bias only 12 ms after the relay (needs 15); VGG reaches 11.8 V (module limit 5.5); 5 V rail at 13.8 V; SWR TRIP LOST (biased 51 %)
+  RV1  bottom end open                  bias stays on after release; biased with the relay not pulled in for 432 ms; HEAT CUTOFF LOST; SWR TRIP LOST (biased 100 %)
+  K1   coil open                        biased with the relay not pulled in for 21 ms; of that with drive: 21 ms; no power out
+  K1   coil shorted                     biased with the relay not pulled in for 21 ms; of that with drive: 21 ms; no power out
+  U10  bridge pins 3-4                  bias only 12 ms after the relay (needs 15); VGG reaches 11.8 V (module limit 5.5); 5 V rail at 13.8 V; SWR TRIP LOST (biased 51 %)
+
+== Protection lost, nothing else to notice
+  C53  short                            SWR TRIP LOST (biased 100 %); no drive
+  C71  short                            SWR TRIP LOST (biased 100 %)
+  C98  short                            SWR TRIP LOST (biased 100 %)
+  Q3   gate-source short                SWR TRIP LOST (biased 100 %); no drive
+  Q3   drain open                       SWR TRIP LOST (biased 100 %); no drive
+  Q3   gate open, drifts high           SWR TRIP LOST (biased 100 %); no drive
+  Q3   source open                      SWR TRIP LOST (biased 100 %); no drive
+  R17  open                             SWR TRIP LOST (biased 100 %); no drive
+  R24  short                            SWR TRIP LOST (biased 100 %)
+  R33  short                            SWR TRIP LOST (biased 100 %)
+  U8   output never pulls low           SWR TRIP LOST (biased 100 %)
+  RV2  bottom end open                  SWR TRIP LOST (biased 100 %)
+
+== The rest
+  C12  open                             works as normal
+  C12  short                            no power out; no drive
+  C13  open                             works as normal
+  C13  short                            no power out; no drive
+  C14  open                             works as normal
+  C14  short                            no power out; no drive
+  C27  open                             works as normal
+  C27  short                            no power out; no drive
+  C28  open                             works as normal
+  C28  short                            no power out; no drive
+  C29  open                             works as normal
+  C29  short                            no power out; no drive
+  C32  open                             works as normal
+  C32  short                            no receive
+  C33  open                             works as normal
+  C33  short                            no receive
+  C34  open                             works as normal
+  C34  short                            no receive
+  C52  open                             works as normal
+  C52  short                            no receive
+  C53  open                             works as normal
+  C54  open                             works as normal
+  C54  short                            works as normal
+  C55  open                             works as normal
+  C55  short                            works as normal
+  C56  open                             works as normal
+  C56  short                            no power out; no drive; no receive
+  C57  open                             works as normal
+  C57  short                            no power out
+  C58  open                             works as normal
+  C60  open                             works as normal
+  C60  short                            no power out
+  C61  open                             works as normal
+  C61  short                            works as normal
+  C62  open                             works as normal
+  C62  short                            works as normal
+  C63  open                             works as normal
+  C63  short                            works as normal
+  C71  open                             works as normal
+  C72  open                             works as normal
+  C72  short                            works as normal
+  C75  short                            no power out
+  C76  short                            no power out
+  C77  open                             works as normal
+  C77  short                            no power out
+  C78  open                             works as normal
+  C78  short                            no power out
+  C79  open                             works as normal
+  C79  short                            no power out; no drive; no receive
+  C80  open                             works as normal
+  C80  short                            no power out
+  C81  open                             works as normal
+  C81  short                            no power out
+  C82  open                             works as normal
+  C82  short                            no power out
+  C83  open                             works as normal
+  C83  short                            works as normal
+  C84  open                             works as normal
+  C84  short                            works as normal
+  C88  open                             works as normal
+  C88  short                            no power out; no drive; no receive
+  C93  open                             works as normal
+  C93  short                            works as normal
+  C94  open                             works as normal
+  C94  short                            works as normal
+  C95  open                             works as normal
+  C95  short                            works as normal
+  C96  open                             works as normal
+  C96  short                            works as normal
+  C97  open                             works as normal
+  C97  short                            works as normal
+  C98  open                             works as normal
+  D1   short                            works as normal
+  D2   short                            works as normal
+  D3   open                             works as normal
+  D3   short                            works as normal
+  D4   open                             works as normal
+  D4   short                            works as normal
+  D5   open                             works as normal
+  D5   short                            works as normal
+  D9   open                             works as normal
+  D11  open                             works as normal
+  D11  short                            works as normal
+  L18  open                             works as normal
+  L18  short                            works as normal
+  Q1   gate-source short                no receive
+  Q1   drain open                       no receive
+  Q1   gate open, drifts low            no receive
+  Q2   gate-source short                no receive
+  Q2   drain open                       no receive
+  Q2   gate open, drifts high           no receive
+  Q2   source open                      no receive
+  Q4   gate-source short                no power out; no drive
+  Q4   drain open                       no power out
+  Q4   gate open, drifts high           no power out
+  Q4   source open                      no power out
+  Q5   gate-source short                no power out
+  Q6   gate-source short                no power out
+  Q6   drain open                       no power out
+  Q6   gate open, drifts low            no power out
+  Q6   source open                      no power out
+  Q7   drain-source short               works as normal
+  Q7   gate-source short                no power out
+  Q7   gate-drain short                 works as normal
+  Q7   drain open                       no power out
+  Q7   gate open, drifts low            no power out
+  Q7   gate open, drifts high           works as normal
+  Q8   gate-source short                no power out
+  Q8   drain open                       no power out
+  Q8   gate open, drifts high           no power out
+  Q8   source open                      no power out
+  Q9   drain-source short               works as normal
+  Q9   gate-source short                works as normal
+  Q9   gate-drain short                 works as normal
+  Q9   drain open                       works as normal
+  Q9   gate open, drifts low            works as normal
+  Q9   gate open, drifts high           works as normal
+  Q10  drain-source short               works as normal
+  Q10  gate-source short                no power out; no drive
+  Q10  gate-drain short                 works as normal
+  Q10  drain open                       works as normal
+  Q10  gate open, drifts low            works as normal
+  Q10  gate open, drifts high           works as normal
+  Q11  drain-source short               works as normal
+  Q11  gate-source short                no power out
+  Q11  gate-drain short                 no power out
+  Q11  drain open                       works as normal
+  Q11  gate open, drifts low            works as normal
+  Q11  gate open, drifts high           works as normal
+  Q12  drain-source short               works as normal
+  Q12  gate-source short                no power out
+  Q12  gate-drain short                 works as normal
+  Q12  drain open                       works as normal
+  Q12  gate open, drifts low            works as normal
+  Q12  gate open, drifts high           works as normal
+  Q13  drain-source short               no power out
+  Q13  gate-source short                works as normal
+  Q13  gate-drain short                 works as normal
+  Q13  drain open                       works as normal
+  Q13  gate open, drifts low            works as normal
+  Q13  gate open, drifts high           no power out
+  Q14  drain-source short               works as normal
+  Q14  gate-source short                works as normal
+  Q14  gate-drain short                 works as normal
+  Q14  drain open                       works as normal
+  Q14  gate open, drifts low            works as normal
+  Q14  gate open, drifts high           works as normal
+  R14  open                             no receive
+  R14  short                            works as normal
+  R15  short                            no receive
+  R16  open                             works as normal
+  R16  short                            no power out; no drive
+  R17  short                            works as normal
+  R18  open                             no power out; no drive; no receive
+  R18  short                            works as normal
+  R19  open                             no power out; no drive
+  R19  short                            works as normal
+  R20  open                             works as normal
+  R20  short                            works as normal
+  R21  open                             works as normal
+  R21  short                            works as normal
+  R24  open                             works as normal
+  R25  open                             works as normal
+  R25  short                            works as normal
+  R28  open                             works as normal
+  R28  short                            no power out; no drive
+  R29  open                             works as normal
+  R29  short                            no power out; no drive
+  R30  open                             works as normal
+  R30  short                            no power out
+  R31  open                             no power out
+  R32  short                            no power out
+  R33  open                             no power out
+  R34  open                             works as normal
+  R34  short                            no power out
+  R35  open                             no power out
+  R35  short                            works as normal
+  R36  open                             works as normal
+  R36  short                            works as normal
+  R37  open                             works as normal
+  R37  short                            works as normal
+  R38  open                             no power out
+  R38  short                            works as normal
+  R39  open                             works as normal
+  R39  short                            no power out
+  R40  open                             works as normal
+  R40  short                            no power out
+  R41  open                             no power out
+  R41  short                            works as normal
+  R42  open                             works as normal
+  R42  short                            works as normal
+  R43  open                             works as normal
+  R43  short                            no power out
+  R44  open                             no power out
+  R44  short                            works as normal
+  R45  open                             works as normal
+  R45  short                            no power out
+  R46  open                             works as normal
+  R46  short                            works as normal
+  R47  open                             no power out
+  R47  short                            works as normal
+  R53  open                             works as normal
+  R53  short                            works as normal
+  R54  open                             works as normal
+  R54  short                            works as normal
+  R55  open                             works as normal
+  R55  short                            works as normal
+  R56  open                             works as normal
+  R56  short                            works as normal
+  R57  open                             works as normal
+  R57  short                            works as normal
+  U10  fan output stuck low             works as normal
+  U10  fan output never pulls low       works as normal
+  U10  heat output stuck low            no power out
+  U10  heat output never pulls low      works as normal
+  U10  sensor check output stuck low    no power out
+  U10  sensor check output never pulls low works as normal
+  U8   output stuck low                 no power out
+  U6   dead                             no power out; no drive; no receive
+  U9   output open                      no power out
+  U9   output shorted to ground         no power out
+  U9   output shorted to 5 V            no power out
+  SW2  stuck closed                     works as normal
+  SW2  stuck open                       no power out
+  RV1  top end open                     no power out
+  RV1  wiper open                       no power out
+  RV2  top end open                     no power out
+  RV2  wiper open                       no power out
+  K2   coil open                        works as normal
+  F2   blown                            no power out; no drive; no receive
+  U10  bridge pins 1-2                  works as normal
+  U10  bridge pins 2-3                  works as normal
+  U10  bridge pins 4-5                  no power out; no drive; no receive
+  U10  bridge pins 5-6                  works as normal
+  U10  bridge pins 6-7                  works as normal
+  U10  bridge pins 8-9                  no power out
+  U10  bridge pins 9-10                 no power out
+  U10  bridge pins 10-11                no power out
+  U10  bridge pins 11-12                no power out
+  U10  bridge pins 12-13                no power out
+  U8   bridge pins 1-2                  no power out
+  U8   bridge pins 2-3                  no power out
+  U8   bridge pins 3-4                  no power out
+  U8   bridge pins 5-6                  no power out; no drive; no receive
+  U8   bridge pins 6-7                  works as normal
+  U8   bridge pins 7-8                  works as normal

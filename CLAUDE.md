@@ -17,6 +17,7 @@
 - End plates: `hardware/end_plates`, made by `hardware/scripts/plates.py` (2026-12-31). If a hole moves, change that script and `cad/project` (front_plate, rear_plate, fan_lead) together.
 - Orders: `hardware/order/ORDER.md`, made with `hardware/scripts/order.py` (carts, prices of 2026-12-31, JLCPCB zips). Run it again after any board or plate change, or the zips go stale.
 - Simulations (2026-12-31): control circuits in SPICE (`hardware/spice`), heat (`hardware/heat`), output filter stress (`rf/stress.py`). SPICE showed the SWR trip chattering, so R31 is now 100k, C71 and C72 1u, C77 10u 25V (owner: "Yes make the changes"). Rerun `hardware/spice/control.py` after any change to the sequencer, bias, SWR or heat circuits. JLCPCB's saved quote predates these values: upload the BOM and CPL again.
+- Second round (2026-12-31): fault sweep and power input (`hardware/spice/README.md`), filters with the real copper, levels, leak (`rf/README.md`), factory files checked against the schematic (`hardware/scripts/check_fab.py`, all correct). They suggest new bandpass and output filter capacitors and a 4.7k from VGG to ground. Nothing changed yet: waiting for the owner.
 - ESP32 firmware and app: not started.
 
 ## Owner's decisions
