@@ -6,9 +6,11 @@ Puts a [Hermes Lite 2](https://github.com/softerhardware/Hermes-Lite2) on the 2 
 
 <p align="center">
 <b><a href="https://randal007.github.io/hl2-2m-transverter/model.html">Turn it around in 3D</a></b> &nbsp;·&nbsp;
+<b><a href="https://randal007.github.io/hl2-2m-transverter/antenna-jack.html">Antenna jack in 3D</a></b> &nbsp;·&nbsp;
 <b><a href="https://randal007.github.io/hl2-2m-transverter/build-guide.html">Build guide</a></b> &nbsp;·&nbsp;
 <b><a href="docs/schematic.pdf">Schematic</a></b> &nbsp;·&nbsp;
-<b><a href="docs/rf.md">RF notes</a></b>
+<b><a href="docs/rf.md">RF notes</a></b> &nbsp;·&nbsp;
+<b><a href="hardware/order/ORDER.md">Parts and prices</a></b>
 </p>
 
 > [!WARNING]
@@ -71,6 +73,8 @@ How the circuit works, in plain words, and how to build it in small stages with 
 
 ## The design
 
+![Block diagram: transmit runs left to right through the mixer, filters and amplifiers to the antenna, receive comes back right to left](docs/img/signal-path.jpg)
+
 | | |
 |---|---|
 | **Bands** | 28 MHz in and out, 144 to 148 MHz at the antenna |
@@ -93,6 +97,12 @@ How the circuit works, in plain words, and how to build it in small stages with 
 </tr>
 </table>
 
+<p align="center"><a href="https://randal007.github.io/hl2-2m-transverter/antenna-jack.html"><img src="docs/img/antenna-jack.jpg" width="620" alt="Close-up of the SO-239 antenna jack, wired to the board with a short copper wire and two ground braids"></a><br>
+<sub>How the antenna jack is wired. Click it to turn it around.</sub></p>
+
+<p align="center"><img src="docs/img/end-plates.jpg" width="620" alt="Front plate outside, rear plate outside, and rear plate inside with its bare copper edge"><br>
+<sub>The end plates are circuit boards with ground copper on both faces, so they shield the box: front, rear, and the rear one's inside.</sub></p>
+
 <p align="center"><a href="https://randal007.github.io/hl2-2m-transverter/model.html#apart"><img src="docs/img/apart.jpg" width="620" alt="The transverter pulled apart into its layers: case, shield lid, board, end plates, heatsink, fan and guard"></a><br>
 How it goes together, shown upside down, the way it sits on the bench while you work on it.</p>
 
@@ -100,7 +110,7 @@ The pictures are renders of the CAD model. The case, heatsink and some connector
 
 ## What's left
 
-- [ ] Choose and price the rest of the hand-soldered parts
+- [x] Choose and price the hand-soldered parts ([order sheet](hardware/order/ORDER.md))
 - [ ] Measure the real case, Powerpole and power switch
 - [ ] Prove the Hermes Lite 2's 116 MHz output ([stage 0](https://randal007.github.io/hl2-2m-transverter/build-guide.html#s0))
 - [ ] Review by someone with RF power experience

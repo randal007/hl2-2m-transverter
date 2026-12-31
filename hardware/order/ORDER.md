@@ -10,7 +10,7 @@ For one transverter. Prices read 2026-12-31 (mixers 2026-12-30), before shipping
 Buying the parts in order 2 first is a good way to do step 3.
 
 ## 1. Circuit boards: JLCPCB
-Three separate boards. Upload each zip on its own.
+Three separate boards. Upload each zip on its own, never the whole order folder in one zip. For a quote you only need the zips; the two CSV files are asked for later, on the assembly page. A quote costs nothing.
 
 | | Main board | Front plate | Rear plate |
 |---|---|---|---|

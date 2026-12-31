@@ -12,6 +12,7 @@
 - The repo is public (owner, 2026-12-31), and GitHub Pages serves `docs/` from `main` at https://randal007.github.io/hl2-2m-transverter/. The README's guide menu links to section ids there (`#s0` to `#s17`, `#a-...`), so if a stage or area is added or renamed, update `README.md` too.
 - 3D viewer for the public: `docs/model.html`, `model.js` and `model.glb`. If `cad/project` changes, export the built model to a .json with the CAD tool (`model.export`), run `cad/viewer/make_glb.py`, and redo the pictures in `docs/img`.
 - 3D model of the whole case: `cad/project` (source files for the 3D Builds artifact). The published copy and the repo matched on 2026-12-31. Its board, parts, windows, holes and top tracks were generated from the KiCad board that day; if the board changes, the model must be updated to match. Case, heatsink and some connector bodies are still typical sizes.
+- Antenna jack close-up: `docs/antenna-jack.html` (owner likes it, 2026-12-31). Same model as https://claude.ai/artifact/UX8axYCATYn2w5ERCbJXmu; change both.
 - 3D view of the real routed board: `cad/board-view` (run `extract.py`, then serve the folder).
 - End plates: `hardware/end_plates`, made by `hardware/scripts/plates.py` (2026-12-31). If a hole moves, change that script and `cad/project` (front_plate, rear_plate, fan_lead) together.
 - Orders: `hardware/order/ORDER.md`, made with `hardware/scripts/order.py` (carts, prices of 2026-12-31, JLCPCB zips). Run it again after any board or plate change, or the zips go stale.
