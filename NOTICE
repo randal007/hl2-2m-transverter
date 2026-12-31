@@ -1,0 +1,18 @@
+2 m transverter for the Hermes Lite 2
+Copyright (c) 2026 Randal Warren, VE7NHW
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+
+You may redistribute and modify this source and make products using it under
+the terms of the CERN-OHL-S v2 (see the LICENSE file, or
+https://ohwr.org/cern_ohl_s_v2.txt).
+
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING
+OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE.
+Please see the CERN-OHL-S v2 for applicable conditions.
+
+Source Location: https://github.com/randal007/hl2-2m-transverter
+
+As per CERN-OHL-S v2 section 4, should you make hardware based on this source
+and pass it on, the Source Location must be shown on the case, on the circuit
+board or in the documentation that goes with it.

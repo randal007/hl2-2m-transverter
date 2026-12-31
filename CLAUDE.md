@@ -28,6 +28,7 @@
 - 140 mm fan mounting: its screws (124.5 mm spacing) thread into the heatsink's base and end flush. They must NOT go on into the case: the rear-right one would land 1.3 mm from U6's pins. The case half is held to the heatsink by four M3 x 4 screws at the old 105 mm spots, so the board didn't change.
 - Review fixes, test pads and a U.FL drive test socket (owner, 2026-12-30: "Do all the fixes you suggested"). The module gets two copper ground strips from its screws to the board; its base is its only ground.
 - Front plate reads "2M TRANSVERTER" (owner, 2026-12-30).
+- Licence: CERN-OHL-S v2, credited to Randal Warren, VE7NHW (owner, 2026-12-31: anyone who changes it must share the changed files and say who made it). Keep `NOTICE` and the credit in the guide.
 - No end-of-life parts. Prices in Canadian dollars. Keep it simple and easy to build.
 
 ## Waiting on real parts

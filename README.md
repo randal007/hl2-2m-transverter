@@ -124,3 +124,9 @@ Designed with help from [Claude Code](https://claude.com/claude-code).
 ## Before you build or transmit
 
 50 W at 144 MHz can burn you, and the power switch doesn't disconnect the amplifier. Read [Stay safe](https://randal007.github.io/hl2-2m-transverter/build-guide.html#safety) first. You need an amateur licence to transmit, and in some countries a higher class to build your own transmitter.
+
+## Licence
+
+Copyright © 2026 Randal Warren, VE7NHW. Licensed under the [CERN Open Hardware Licence v2, Strongly Reciprocal](LICENSE) (CERN-OHL-S-2.0).
+
+In short: you may build it, change it, share it and sell it. If you share a changed version, or pass on hardware made from one, keep the credit and the notices, say what you changed, and share your complete changed files under this same licence. The [NOTICE](NOTICE) and [LICENSE](LICENSE) files are what counts, not this summary.
