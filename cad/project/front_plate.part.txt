@@ -16,10 +16,14 @@ part "Front end plate" {
     outline = slab - controls - usb - wifi
   }
   plate = extrude(plan, t)
-  // why: the inside is one sheet of bare ground copper, so it touches the case's cut ends and closes the shield.
-  sketch copper_plan on plate.end { rings = repeat(circle(d: 7.6 mm) - circle(d: 3.3 mm), at: [[-67.8 mm, -4.3 mm], [67.8 mm, -4.3 mm], [-67.8 mm, -49.7 mm], [67.8 mm, -49.7 mm]]) }
+  // why: ground copper covers both faces, joined by vias, and closes the shield (owner, 2026-12-31). It is bare only where it touches metal.
+  sketch copper_plan on plate.end { rings = circle(d: 10 mm, center: [8 mm, -39 mm]) - circle(d: 7 mm, center: [8 mm, -39 mm]) + repeat(circle(d: 7.6 mm) - circle(d: 3.3 mm), at: [[-67.8 mm, -4.3 mm], [67.8 mm, -4.3 mm], [-67.8 mm, -49.7 mm], [67.8 mm, -49.7 mm]]) }
   copper = extrude(copper_plan, 0.05 mm)
   color copper "#dcb13c"
+  // Inside: a bare 3 mm band that touches the case's cut ends. Black mask covers the rest of the ground copper.
+  sketch band_plan on plate.start { band = rect(144.2 mm, 53.2 mm, center: [0, -27 mm], corner: 1.6 mm) - rect(139 mm, 48 mm, center: [0, -27 mm], corner: 1 mm) }
+  band = extrude(band_plan, 0.05 mm)
+  color band "#dcb13c"
   sketch words_plan on plate.end {
     w0 = text("POWER", height: 3 mm, font: bold, at: [58.5 mm, -26.5 mm], align: center)
     w1 = text("TX", height: 3 mm, font: bold, at: [45.23 mm, -20.5 mm], align: center)
@@ -27,7 +31,7 @@ part "Front end plate" {
     w3 = text("2M TRANSVERTER", height: 5 mm, font: bold, at: [-32 mm, -18 mm], align: center)
     w4 = text("28 MHz IN AND OUT   50 W", height: 2.8 mm, font: bold, at: [-30 mm, -26 mm], align: center)
     w7 = text("USB", height: 2.6 mm, font: bold, at: [8.5 mm, -19.5 mm], align: center)
-    w6 = text("WI-FI", height: 2.6 mm, font: bold, at: [8 mm, -45.5 mm], align: center)
+    w6 = text("WI-FI", height: 2.6 mm, font: bold, at: [8 mm, -47 mm], align: center)
     w5 = text("CAUTION: HOT FINS", height: 4 mm, font: bold, at: [-30 mm, -38 mm], align: center)
   }
   words = extrude(words_plan, 0.05 mm)

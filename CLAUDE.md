@@ -13,6 +13,8 @@
 - 3D viewer for the public: `docs/model.html`, `model.js` and `model.glb`. If `cad/project` changes, export the built model to a .json with the CAD tool (`model.export`), run `cad/viewer/make_glb.py`, and redo the pictures in `docs/img`.
 - 3D model of the whole case: `cad/project` (source files for the 3D Builds artifact). The published copy and the repo matched on 2026-12-31. Its board, parts, windows, holes and top tracks were generated from the KiCad board that day; if the board changes, the model must be updated to match. Case, heatsink and some connector bodies are still typical sizes.
 - 3D view of the real routed board: `cad/board-view` (run `extract.py`, then serve the folder).
+- End plates: `hardware/end_plates`, made by `hardware/scripts/plates.py` (2026-12-31). If a hole moves, change that script and `cad/project` (front_plate, rear_plate, fan_lead) together.
+- Orders: `hardware/order/ORDER.md`, made with `hardware/scripts/order.py` (carts, prices of 2026-12-31, JLCPCB zips). Run it again after any board or plate change, or the zips go stale.
 - ESP32 firmware and app: not started.
 
 ## Owner's decisions
@@ -25,6 +27,9 @@
 - Shield can made from blank copper-clad board, 4 mm solder strip (owner, 2026-12-30). JLCPCB fits only its no-fee Basic parts; the owner solders everything else, any package. Keep cost down.
 - Trimmers: EW Electronics SGC3S100 (3-10 pF, active) in place of the discontinued Murata TZB4. Confirmed by the owner 2026-12-30. Same pads, so the choice doesn't affect the routing.
 - SO-239 hookup (owner, 2026-12-30): 12 or 14 AWG wire from the cup to the board, and two 1/4 in tinned ground braids from the lower flange screws. No home-made strap or bracket.
+- End plates have ground copper on both faces as shielding (owner, 2026-12-31), bare only where it touches the case, SMA nuts, SO-239 and screws.
+- The fan lead's hole sits 7 mm past the plug's wire end, for an easy bend (owner, 2026-12-31). With the fan on top that is lower on the plate; seen from the parts side it is higher.
+- If a substitute part costs a lot more, redesign around a cheaper one instead (owner, 2026-12-31).
 - 140 mm fan mounting: its screws (124.5 mm spacing) thread into the heatsink's base and end flush. They must NOT go on into the case: the rear-right one would land 1.3 mm from U6's pins. The case half is held to the heatsink by four M3 x 4 screws at the old 105 mm spots, so the board didn't change.
 - Review fixes, test pads and a U.FL drive test socket (owner, 2026-12-30: "Do all the fixes you suggested"). The module gets two copper ground strips from its screws to the board; its base is its only ground.
 - Front plate reads "2M TRANSVERTER" (owner, 2026-12-30).

@@ -1,1 +1,1 @@
-{"title": "Revision 1 marking", "reason": "Prints the call sign VE7NHW and REV 1 on the board, next to the drive test socket, to match the real board. Nothing else moved."}
+{"title": "Shielded end plates, easier fan lead", "reason": "Both end plates now match their real KiCad boards: ground copper on both faces, bare where it touches the case and connectors. The fan lead's hole moved 11.5 mm away from the board, so the lead makes one gentle bend into its plug."}
