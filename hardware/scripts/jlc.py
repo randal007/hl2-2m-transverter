@@ -34,13 +34,20 @@ for f in get(b, 'footprint'):
     at = get(f, 'at')[0]; pads = get(f, 'pad')
     if any(q[2] != 'smd' for q in pads) or fp.startswith(HAND) or lcsc(v, fp)[1] != 'Basic': hand[(v, fp, 'through-hole' if any(q[2] != 'smd' for q in pads) else 'surface-mount')].append(ref); continue
     smd[(v, fp)].append(ref); pos.append((ref, float(at[1]), -float(at[2]), float(at[3]) if len(at) > 3 else 0.0))
+# JLCPCB draws these two packages turned from KiCad's (seen in its placement preview, 2026-12-31). Without this U8 sits a quarter turn off and every SOT-23 a half turn.
+TURN = {'SOT-23': 180, 'SOIC-8_3.9x4.9mm_P1.27mm': 270}
+turn = {r: TURN[fp] for (v, fp), rs in smd.items() if fp in TURN for r in rs}
 key = lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r) or 0)); os.makedirs('fab', exist_ok=True)
 def out(name, head, rows):
     with open(f'fab/{name}', 'w', newline='') as f: w = csv.writer(f); w.writerow(head); w.writerows(rows)
+# One line per JLCPCB part: if two lines share a number (10k and 10k 1%), its site unticks both and leaves them off the board.
+bom = {}
+for (v, fp), r in smd.items():
+    m = bom.setdefault((lcsc(v, fp), fp), [set(), []]); m[0].add(v); m[1].extend(r)
 out('jlcpcb_bom.csv', ['Comment', 'Designator', 'Footprint', 'JLCPCB Part #', 'Type', 'Qty'],
-    [[v, ','.join(sorted(r, key=key)), fp, *lcsc(v, fp), len(r)] for (v, fp), r in sorted(smd.items(), key=lambda i: key(min(i[1], key=key)))])
+    [[max(v, key=len), ','.join(sorted(r, key=key)), fp, *n, len(r)] for (n, fp), (v, r) in sorted(bom.items(), key=lambda i: key(min(i[1][1], key=key)))])
 out('jlcpcb_cpl.csv', ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'],
-    [[r, f'{x:.3f}mm', f'{y:.3f}mm', 'Top', f'{a % 360:g}'] for r, x, y, a in sorted(pos, key=lambda q: key(q[0]))])
+    [[r, f'{x:.3f}mm', f'{y:.3f}mm', 'Top', f'{(a + turn.get(r, 0)) % 360:g}'] for r, x, y, a in sorted(pos, key=lambda q: key(q[0]))])
 out('hand_parts.csv', ['Value', 'References', 'Footprint', 'Mounting', 'LCSC # if known', 'Qty'],
     [[v, ' '.join(sorted(r, key=key)), fp, m, lcsc(v, fp)[0], len(r)] for (v, fp, m), r in sorted(hand.items(), key=lambda i: key(min(i[1], key=key)))])
 print(len(pos), 'parts for JLCPCB in', len(smd), 'types;', sum(map(len, hand.values())), 'by hand')

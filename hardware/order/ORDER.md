@@ -30,8 +30,8 @@ Assembly of the main board:
 1. Turn on PCB Assembly: **Economic**, **top side**, quantity **2** (the minimum). Turn on **Confirm Parts Placement** (US$0.45).
 2. If it offers edge rails added by JLCPCB, take them. Q10, C85 and D12 sit 0.7 to 1.2 mm from the front edge.
 3. Upload `jlcpcb_bom.csv` and `jlcpcb_cpl.csv`.
-4. Every line should say Basic, or Promotional Extended (also free). If one says Extended, it adds US$3.07: pick a free one of the same value and size, or untick it.
-5. In the preview, check that pin 1 is right on every Q (SOT-23) and on U8. Their angles come straight from KiCad and may need turning. Check the stripe on D9, D11 and D12.
+4. All 32 lines should be ticked and say Basic (they did on 2026-12-31). An Extended one would add US$3.07.
+5. In the preview, the pink pin 1 dot must sit beside the board's white triangle on every Q and on U8, and the minus end of D9, D11 and D12 on the pad marked by the closed end of the white outline. Checked and right on 2026-12-31, after `scripts/jlc.py` was changed to turn the Qs and U8 the way JLCPCB draws them.
 6. If the quote switches to Standard assembly, stop. It costs far more.
 
 Fixed assembly fees: US$8.18 setup and US$1.53 stencil, plus under US$1 of solder joints. 
@@ -41,11 +41,12 @@ JLCPCB's live quote, 2026-12-31, before shipping and tax:
 | | Price |
 |---|---|
 | Main board, five bare | C$62.04 |
+| Fitting 122 parts on two of them, parts included | C$22.17 |
 | Front plate, five | C$13.10 |
 | Rear plate, five | C$13.10 |
-| **Boards** | **C$88.24** |
+| **Boards and assembly** | **C$110.41** |
 
-Parts and assembly aren't in that yet. Shipping was estimated at C$36.76 for each quote on its own (UPS Worldwide Express).
+Shipping was estimated at C$36.76 for each quote on its own (UPS Worldwide Express).
 
 ## 2. DigiKey, CA$195.49
 Upload `1_digikey.csv` to a list on digikey.ca (My Lists), and match the columns if it asks. 51 lines, in stock when checked. Low stock: 15 pF high-Q (47 left), 1N5711W (7 left).
@@ -57,7 +58,7 @@ Upload `2_lcsc.csv` to LCSC's BOM tool. Two ADE-1+ mixers, three PGA-103+, one I
 - **RA80H1415M1** module: RF Parts, US$69.91, in stock. Buy it last, after the board has passed its low-power tests.
 - **NKK M2012SS1W30** power switch: out of stock at DigiKey, not found at Mouser. Powell Electronics listed 162 at US$5.98.
 
-**Total for the electronics: about CA$344**, before the boards, shipping and tax.
+**Total for the electronics: about CA$344**, or about **CA$454** with the JLCPCB boards and assembly, before shipping and tax.
 
 ## 5. Not priced yet
 Case 145 x 54 x 150 mm, heatsink 150 x 150 x 25 mm (AliExpress), aluminum bar 25 x 4.5 x 150 mm, blank copper-clad board 150 x 150 mm, 0.8 and 1.2 mm enamelled wire, 12 or 14 AWG copper, 1/4 in tinned braid, 0.3 mm copper sheet, U.FL to SMA lead and 2.4 GHz antenna, fan guard, screws and feet, thermal paste, supply wire with 30 A Powerpole contacts and an in-line fuse holder. You already have the 140 mm fan.
