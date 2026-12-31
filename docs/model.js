@@ -24,7 +24,7 @@ const VIEWS = {
   rear: {at: [.72, .42, -1], dist: 560},
   open: {at: [-.55, .95, 1], dist: 600, over: 1, hide: [...CASE, ...LID, 'front_plate', 'sma_jack', 'sma_nut', 'wifi_lead']},
   apart: {at: [-.95, .34, 1], dist: 1080, over: 1, move: 1},
-  board: {at: [.38, 1.2, -1], dist: 470, over: 1, hide: SHELL},
+  board: {at: [-.32, 1.45, -1], dist: 470, over: 1, hide: SHELL},
 };
 const parts = []; let view, t = 1;
 const has = (l, p) => l.includes(p.file);

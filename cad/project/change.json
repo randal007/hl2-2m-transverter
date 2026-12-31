@@ -1,1 +1,1 @@
-{"title": "Ground strips, test pads and drive test socket", "reason": "Adds two copper strips that are meant to ground the power module straight to the board. The board also gains 18 test pads, a socket for checking the drive, clearer labels, and a fan control track kept away from the 50 W line."}
+{"title": "Revision 1 marking", "reason": "Prints the call sign VE7NHW and REV 1 on the board, next to the drive test socket, to match the real board. Nothing else moved."}

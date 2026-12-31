@@ -1,6 +1,7 @@
-# 2 m transverter: one-board KiCad schematic, revision E
+# 2 m transverter: one-board KiCad project, revision 1
 
 Paper design. Nothing here has been built, and nobody has reviewed it yet.
+Revision 1 is the first board (owner, 2026-12-31). The drafts before it were lettered A to E. "VE7NHW" and "REV 1" are printed between the drive test socket and D3: change the number there and in both title blocks (`gen.py` writes the schematic's) for the next board.
 This version replaces the two separate boards of revision A.
 
 - `transverter/`: the whole transverter on one board, with a parts list (`_bom.csv`)

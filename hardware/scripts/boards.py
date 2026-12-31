@@ -24,7 +24,7 @@ def sma(s,x,y,name,left):
 def mixgnd(s,x,y):
     s.w((x-1,y),(x,y));s.w((x,y),(x+1,y));s.gnd(x,y)
 
-T=s=Sch('transverter','2 m transverter, one board',['Paper design: not built, not reviewed, no layout yet. Run the module at 50 W','The heatsink, case, module fin and ground plane must be one solid ground','HQ = high-Q 500 V RF capacitors. C0G/NP0 for every other capacitor of 100 pF or less'],('"User" 700 726',700,726))
+T=s=Sch('transverter','2 m transverter, one board',['Paper design: not built, not reviewed. Run the module at 50 W','The heatsink, case, module fin and ground plane must be one solid ground','HQ = high-Q 500 V RF capacitors. C0G/NP0 for every other capacitor of 100 pF or less'],('"User" 700 726',700,726))
 s.by=166
 y=16
 s.txt(4,5,'TRANSMIT: 28 MHz in, 144 MHz up to +17 dBm out',2.4)

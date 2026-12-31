@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "tv_gen") (generator_version "1.0") (uuid "37615938-462f-5e4b-8b90-32fa795761f4") (paper "User" 700 726)
-(title_block (title "2 m transverter, one board") (date "2026-12-29") (rev "E - unreviewed") (comment 1 "Paper design: not built, not reviewed, no layout yet. Run the module at 50 W") (comment 2 "The heatsink, case, module fin and ground plane must be one solid ground") (comment 3 "HQ = high-Q 500 V RF capacitors. C0G/NP0 for every other capacitor of 100 pF or less"))
+(title_block (title "2 m transverter, one board") (date "2026-12-31") (rev "1") (company "Randal Warren, VE7NHW") (comment 1 "Paper design: not built, not reviewed. Run the module at 50 W") (comment 2 "The heatsink, case, module fin and ground plane must be one solid ground") (comment 3 "HQ = high-Q 500 V RF capacitors. C0G/NP0 for every other capacitor of 100 pF or less"))
 (lib_symbols
 (symbol "tv:BAT54_H" (pin_numbers hide) (pin_names (offset 0) hide) (exclude_from_sim no) (in_bom yes) (on_board yes)
 (property "Reference" "D" (at 0 0 0) (effects (font (size 1.27 1.27))))

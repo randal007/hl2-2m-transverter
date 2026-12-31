@@ -151,7 +151,7 @@ class Sch:
         f=lambda v:('%.4f'%(v*G)).rstrip('0').rstrip('.')
         ef=lambda j='',h='',z=1.27:f'(effects (font (size {z} {z})){f" (justify {j})" if j else ""}{" (hide yes)" if h else ""})'
         o.append(f'(kicad_sch (version 20231120) (generator "tv_gen") (generator_version "1.0") (uuid "{s.root}") (paper {s.paper[0]})')
-        o.append(f'(title_block (title {q(s.title)}) (date "2026-12-29") (rev "E - unreviewed") '+' '.join(f'(comment {i+1} {q(c)})' for i,c in enumerate(s.com))+')')
+        o.append(f'(title_block (title {q(s.title)}) (date "2026-12-31") (rev "1") (company "Randal Warren, VE7NHW") '+' '.join(f'(comment {i+1} {q(c)})' for i,c in enumerate(s.com))+')')
         o.append('(lib_symbols')
         for n in sorted({i['sym'] for i in s.items}):
             d=S[n];pw='(power) ' if d.get('power') else ''

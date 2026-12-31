@@ -1650,6 +1650,8 @@ part "Main circuit board" {
     w0 = text("BIAS", height: 1.4 mm, font: bold, at: [40.2 mm, 65.4 mm], align: center)
     w1 = text("SWR", height: 1.4 mm, font: bold, at: [-41.6 mm, 55.7 mm], align: center)
     w2 = text("ANT", height: 1.4 mm, font: bold, at: [23.1 mm, -57.9 mm], align: center)
+    w3 = text("VE7NHW", height: 2 mm, font: bold, at: [3.2 mm, -7.6 mm], align: center)
+    w4 = text("REV 1", height: 1.5 mm, font: bold, at: [3.2 mm, -10.4 mm], align: center)
   }
   silk = extrude(silk_plan, 0.12 mm)
   color silk "#f4f4ef"
