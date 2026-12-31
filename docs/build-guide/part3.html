@@ -49,7 +49,7 @@ s0d|Someone else has reviewed the design|Done, and their points answered|rule|Do
 @@ENDSTAGE@@
 
 @@STAGE s1|Look over the board as it arrives|@@
-<p>The board shop fits 122 of the cheap, common parts. Find any problem now, while the board is still easy to send back. U8 and the transistors are already on it and can be hurt by static, so touch grounded metal before you handle it.</p>
+<p>The board shop fits 120 of the cheap, common parts. Find any problem now, while the board is still easy to send back. U8 and the transistors are already on it and can be hurt by static, so touch grounded metal before you handle it.</p>
 @@DO@@
 <li>Under a magnifier, look for missing parts, parts standing on end, and solder bridges between the legs of U8 and the transistors.</li>
 <li>Set the meter to ohms. Put the black lead on a GND pad and the red lead on each pad below. Wait for the reading to settle, as capacitors charge up.</li>
@@ -59,18 +59,19 @@ s1b|+5V pad to GND|Over 1 kΩ|rule|A short: look at C56 and the transistors Q2, 
 s1c|I+ pad and I− pad to GND|Over 100 kΩ, climbing|rule|This is the 15 A line. Don't go on until any short is found
 s1d|3V3 pad to GND|Over 1 kΩ|rule|Look at C84
 s1e|5V TX pad and 5V RX pad to GND|Over 1 kΩ|rule|Look at C12 to C14 and C27 to C29, or C32 to C34
+s1f|VGG pad to GND|4.5 to 4.9 kΩ|calc|This is R58, which holds the module's bias off if RV1 or its track fails. No reading: R58 is missing or not soldered. <b>Don't fit the module without it</b>
 @@
 @@ENDSTAGE@@
 
-@@STAGE s2|Solder the small RF parts and the coils|C1 C4 C7 C10 C16 C19 C22 C25 C36 C39 C42 C45 C2 C8 C17 C23 C37 C43 C46 C47 C49 C91 C92 L4 L8 L9 L13 L14 L15 L20 L1 L2 L3 L5 L6 L7 L10 L11 L12 C3 C6 C9 C18 C21 C24 C38 C41 C44 J1 J2 J3@@
+@@STAGE s2|Solder the small RF parts and the coils|C1 C4 C7 C10 C16 C19 C22 C25 C36 C39 C42 C45 C2 C8 C17 C23 C37 C43 C5 C20 C40 C46 C47 C49 C91 C92 L4 L8 L9 L13 L14 L15 L20 L1 L2 L3 L5 L6 L7 L10 L11 L12 C3 C6 C9 C18 C21 C24 C38 C41 C44 J1 J2 J3@@
 <p>These are the parts of the three band-pass filters, the splitter and the small low-pass filters. No chip goes in yet.</p>
 @@DO@@
-<li>Take out one value at a time. These chips have no markings, and a swapped 15 pF and 8.2 pF looks identical. Check each strip on the meter's capacitance range if you have one.</li>
+<li>Take out one value at a time. These chips have no markings, and 8.2, 12 and 15 pF look identical. The 12 pF ones go at the outer two coils of each filter, the 15 pF ones at the middle coil. Check each strip on the meter's capacitance range if you have one.</li>
 <li>Solder the chips. Tack one end, straighten the part, solder the other end, then go back to the first.</li>
 <li>Wind nine coils: 3 turns of 0.8 mm enamelled wire, close together, on a 5 mm drill bit. Spread each to 5 mm long. Scrape and tin the ends.</li>
 <li>Fit the coils with their legs as short as you can. Every extra millimetre of leg shifts the tuning.</li>
 <li>Fit the nine trimmers. The chamfered end goes to pad 1, the signal side. Heat the pad, not the trimmer, and keep flux out of it.</li>
-<li>Set each trimmer about half way.</li>
+<li>Set each trimmer about half way. When tuned they should end up a little below that.</li>
 <li>Slip the rear plate over the three SMA jacks as a guide, solder one leg of each, check they sit straight, then solder the rest.</li>
 @@CHECKS
 s2a|Across each trimmer (its coil is beside it)|Under 1 Ω|calc|Open: the coil's enamel wasn't scraped off, or a cold joint
@@ -112,7 +113,7 @@ s4e|Filter 2 S21 at 116 MHz|−50 dB or lower|calc|Leakage between the pigtails 
 s4f|<b>Filter 3</b> S21, 144 to 148 MHz|−1.8 to −3 dB, flat within 0.5 dB|calc|As for filter 1
 s4g|Filter 3 S11, 144 to 148 MHz|−12 dB or lower|calc|Touch up C38 and C44
 s4h|Filter 3 S21 at 88 MHz|−60 dB or lower|calc|You may only see the NanoVNA's own floor, which is fine
-s4i|No trimmer sits at the end of its travel|All between the ends|calc|Squeeze or stretch that coil and tune again
+s4i|No trimmer sits at the end of its travel|All between the ends|calc|At minimum: stretch that coil to 5.5 or 6 mm. At maximum: squeeze it. Tune again
 @@
 <p>Save a picture of each trace. If the finished box ever acts up, you'll want them.</p>
 @@ENDSTAGE@@
@@ -173,7 +174,7 @@ s6k|Take SW2's link out while keyed|VGG falls to 0 V|calc|Something is feeding t
 @@CHECKS
 s6l|Key down: PTT falling to VGG rising|25 to 75 ms|calc|Much shorter: R31 or C76. The relays wouldn't have time to move
 s6m|Key down: PTT falling to 5V TX rising|6 to 20 ms|calc|R17 or C53
-s6n|Key up: PTT rising to VGG below 3 V|3 to 9 ms|calc|D10 or C77. The module is off below about 3 V
+s6n|Key up: PTT rising to VGG below 3 V|2 to 9 ms|calc|D10 or C77. The module is off below about 3 V
 s6o|Key up: PTT rising to COIL rising|9 to 23 ms, and always after VGG is below 3 V|calc|<b>Must be in this order.</b> Check D8, C75 and R30
 s6p|Key up: PTT rising to 5V RX rising|15 to 65 ms|calc|R14 or C52
 @@
@@ -184,7 +185,7 @@ s6p|Key up: PTT rising to 5V RX rising|15 to 65 ms|calc|R14 or C52
 <p>This is the path that will carry 50 W. You'll check it at a thousandth of a milliwatt first.</p>
 @@DO@@
 <li>Solder the seven white high-Q capacitors flat, with full joints at both ends. C73 and C74 stay empty.</li>
-<li>Wind two coils: 4 turns of 1.2 mm wire on a 6 mm drill bit, spread to 9 mm long. Rest their feet on the pads, so the turns stand clear of the board.</li>
+<li>Wind two coils: 4 turns of 1.2 mm wire on a 6 mm drill bit, spread to 10 mm long. Rest their feet on the pads, so the turns stand clear of the board.</li>
 <li>Keep the module's 13.8 V pad dead for this test, because it's right beside where you'll connect. <b>Unplug J4, switch SW1 off, and feed 13.8 V into the +12V pad</b> with the supply's minus on a GND pad.</li>
 <li>Solder one pigtail to the module's output pad (U7 lead 4, the one leading to L16) and the other to the antenna hole, with braids to the nearest ground.</li>
 <li>Key PTT for the transmit tests and release it for the receive tests.</li>
@@ -192,7 +193,7 @@ s6p|Key up: PTT rising to 5V RX rising|15 to 65 ms|calc|R14 or C52
 @@CHECKS
 s7a|Meter, no power: D6's plain end to GND|65 to 72 Ω|calc|137 Ω: the other resistor or the printed line is open
 s7b|Meter: antenna hole to GND|About 100 kΩ|calc|Under 1 kΩ: a bridge at K1, or C74 fitted by mistake
-s7c|Keyed: module pad to antenna, 144 to 148 MHz|S21 −0.4 to −1 dB|calc|Over 1.5 dB: coils or relay
+s7c|Keyed: module pad to antenna, 144 to 148 MHz|S21 −0.3 to −1 dB|calc|Over 1.5 dB: coils or relay
 s7d|Keyed: S11 at the module pad, 144 to 148 MHz|−14 dB or lower|calc|Adjust L16 and L17, then consider C73 and C74. See the <a href="#tune-lpf">tuning guide</a>
 s7e|Keyed: S21 at 288 MHz|−30 dB or lower|calc|A wrong capacitor, or the pigtails are too close together
 s7f|Keyed: S21 at 432 MHz|−45 dB or lower|calc|As above
@@ -231,16 +232,16 @@ s8g|TinySA on J9, keyed, no input, 10 to 1000 MHz|Nothing above −50 dBm|rule|A
 <li>For transmit, connect RF1 to J1. Put a U.FL lead on J9, then a 40 dB attenuator, then the TinySA. Add 40 to what it shows. Start at the lowest drive, key, and raise it in steps.</li>
 @@CHECKS
 s9a|HL2 RF1 at full drive, by itself|+17 dBm or less|data|Over that: set a lower limit in the program and write it down
-s9b|<b>Receive gain:</b> 144.2 MHz at the antenna to 28.2 MHz at J2|+10 to +17 dB|calc|Low: check the 116 MHz level at J3. No signal at all: usually no 116 MHz
+s9b|<b>Receive gain:</b> 144.2 MHz at the antenna to 28.2 MHz at J2|+9 to +15 dB|calc|Low: check the 116 MHz level at J3. No signal at all: usually no 116 MHz
 s9c|Generator off: the radio's noise level with the transverter on, compared with off|10 dB higher or more|rule|No rise: U4 isn't amplifying
-s9d|<b>Drive</b> at J9 with RF1 at 0 dBm|−3 to +5 dBm|calc|See the level chart to find the weak stage
-s9e|Drive at J9 with RF1 at +10 dBm|+7 to +14 dBm|calc|As above
-s9f|<b>Drive at J9 with RF1 at full</b>|+15 to +19 dBm|calc|<b>+20 dBm is the module's limit.</b> If it's higher, lower the radio's drive limit now
+s9d|<b>Drive</b> at J9 with RF1 at 0 dBm|−5 to +2 dBm|calc|See the level chart to find the weak stage
+s9e|Drive at J9 with RF1 at +10 dBm|+5 to +12 dBm|calc|As above
+s9f|<b>Drive at J9 with RF1 at full</b>|+13 to +17 dBm|calc|<b>+20 dBm is the module's limit.</b> Over +17: lower the radio's drive limit now. Under +13: find the weak stage
 s9g|116 MHz at J9, compared with the main signal|60 dB down or more|rule|Filters mistuned, or 116 MHz leaking past them
 s9h|147.4 MHz while sending 144.2, compared with the main signal|50 dB down or more|rule|It's made in the mixer. Lower the drive by 3 dB and see if it falls by more than 3
 s9i|Signal at J9 across 144 to 148 MHz|Within 2 dB|calc|Touch up filters 1 and 2
 @@
-<p>Write down the drive setting that gives +17 dBm at J9. You'll need it when the module goes in.</p>
+<p>Write down the drive setting that gives the most at J9, but no more than +17 dBm. Typical parts give about +15. You'll need it when the module goes in.</p>
 @@ENDSTAGE@@
 
 @@STAGE s10|Fit the monitor|U11 U12 U13 L19@@
@@ -312,7 +313,7 @@ s12d|Fan stops while cooling|33 to 40 °C|calc|Check R43
 <li>Do the same on receive with a steady weak signal, watching the radio's signal meter. Touch up C38, C41 and C44.</li>
 @@CHECKS
 s13a|Drive at J9: 144, 146 and 148 MHz|Within 2 dB of each other|calc|Retune with small moves, an eighth of a turn at most
-s13b|Drive at J9, full|+15 to +19 dBm|calc|Must stay under +20
+s13b|Drive at J9, full|+13 to +17 dBm|calc|Must stay under +20
 s13c|Receive level at 144, 146 and 148 MHz|Within 2 dB of each other|calc|Touch up C38, C41 and C44
 s13d|TinySA on J9, keyed, no input|Nothing above −50 dBm|rule|If it only oscillates with the lid on, tack the lid in more places
 @@
@@ -331,7 +332,7 @@ s13d|TinySA on J9, keyed, no input|Nothing above −50 dBm|rule|If it only oscil
 <li><b>First power-up.</b> Limit the supply to 1 A. Don't key yet.</li>
 <li><b>Find the starting point.</b> Limit 3 A. Key, and raise RV1 slowly until the current climbs by 0.1 A. Release. Note VGG.</li>
 <li><b>Go to 4.0 V.</b> Limit 8 A. Raise VGG in 0.1 V steps, keyed for 3 seconds at a time. Watch the power meter too: with no drive it must read zero.</li>
-<li><b>Add drive.</b> Connect RF1 at its lowest setting. Raise it in steps to the setting that gave +17 dBm. Expect about 15 W.</li>
+<li><b>Add drive.</b> Connect RF1 at its lowest setting. Raise it in steps to the setting you wrote down in stage 9. Expect about 15 W, or less if your drive is under +17 dBm.</li>
 <li><b>Set the power.</b> Limit 12 A. With full drive, raise VGG until the meter reads 50 W. Stop there. Now the radio can't push it past 50 W even at full drive.</li>
 <li>Leave the module for a minute between long key-downs, and watch TEMP.</li>
 @@CHECKS
@@ -340,8 +341,8 @@ s14b|Powered, not keyed: supply current|As before the module, within 2 mA|data|T
 s14c|VGG where current starts to climb|2.8 to 3.7 V|data|Below 2.5: something's wrong, stop
 s14d|No drive, VGG 4.0 V: supply current|1 to 5.5 A|rule|Over 6 A: stop and look for oscillation
 s14e|No drive: power meter|0 W|calc|<b>Any power means it's oscillating.</b> Stop. Check the ground strips, C60 to C63 and the shield
-s14f|Full drive, VGG 4.0 V|Around 15 W, 5 to 6.5 A|data|These are typical curves. Yours may differ by half a volt
-s14g|<b>50 W out:</b> VGG|4.2 to 4.7 V|data|Needs over 4.7: low drive, or loss in the output filter
+s14f|Full drive, VGG 4.0 V|Around 15 W, 5 to 6.5 A|data|These are typical curves at +17 dBm of drive. Yours may differ by half a volt
+s14g|<b>50 W out:</b> VGG|4.2 to 4.7 V|data|That's for +17 dBm of drive. With +13 to +15 it needs a little more. Never go over 5 V. If 5 V isn't enough: low drive, or loss in the output filter
 s14h|50 W out: current|8.5 to 11 A|data|Over 11 A: poor efficiency. Check the dummy load's SWR and the output coils
 s14i|50 W out: FWD pin of J6|1.5 to 2.4 V|calc|Zero: D7 or its solder joints
 s14j|50 W out: REF pin of J6|Under 0.2 V|calc|High into a good load: R22 and R23, or the jack's ground braids

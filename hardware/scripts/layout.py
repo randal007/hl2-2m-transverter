@@ -180,7 +180,7 @@ put('R27', 76.6, 93.5, 180)
 put('U12', 78.0, 10.5, 0)          # soldered flat, USB end on the front edge (USB-C through the front plate)
 # module supply decoupling at the VDD (x=110) and VGG (x=83) leads
 put('C61', 108.6, 73.0, 270); put('C62', 111.4, 73.0, 270); put('C63', 108.8, 80.0, 0)
-put('C60', 83.0, 73.5, 270)
+put('C60', 83.0, 73.5, 270); put('R58', 85.0, 74.0, 270)
 
 # ---- Power, control and monitor ----------------------------------------------------------------
 # The module window splits the board into a front half and a rear half. Slow signals cross on In2 under

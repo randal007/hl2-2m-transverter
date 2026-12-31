@@ -94,7 +94,7 @@ const B = {
   'Mini-Circuits_CD636': p => { box(-2.8, -3.94, 2.8, 3.94, .1, 1.3, '#cfc9b8'); box(-2.6, -3.75, 2.6, 3.75, 1.3, 4.1, '#e6e2d6', 0, .3); p[6].forEach(q => box(q[1] - .75, q[2] - .4, q[1] + .75, q[2] + .4, 0, .2, TIN, 1)); label('ADE-1+', 0, 0, 4.12, 5.4, 90, '#2a2b2c'); },
   'Relay_DPDT_Omron_G6K': p => { box(-3.25, -5, 3.25, 5, .3, 5.2, '#ecebe3', 0, .25); legs(p[6], 3.25, 5, 1.2); label('G6K-2F-Y', 0, 0, 5.22, 7, 90, '#2a2b2c'); },
   'Relay_DPDT_Omron_G2RL': () => { box(-2.5, -2.3, 10, 26.5, .3, 16, '#e9b83a', 0, .4); label('G2RL-2  12 V DC', 3.75, 12, 16.02, 19, 90, '#2a2b2c'); },
-  'AirCoil_39nH': () => coil(5, .8, 5, 3, 2.5), 'AirCoil_68nH': () => coil(6, 1.2, 9, 4, 4.5),
+  'AirCoil_39nH': () => coil(5, .8, 5, 3, 2.5), 'AirCoil_60nH': () => coil(6, 1.2, 10, 4, 4.5),
   'TO-220-3_InWindow': p => flatTO(p, p[1].split('/')[0]), 'TO-220-2_InWindow': p => flatTO(p, '85 °C'),
   'Fuseholder_Blade': () => { box(-5.35, -1.75, 14.55, 4.15, .1, 9, '#30343a', 0, .4); box(-4.4, -.9, 13.6, 3.3, 9, 16.5, '#5d8fd0', 0, .6); label('15', 4.6, 1.2, 16.52, 4.5, 0, '#ffffff'); },
   'CP_Radial_D6.3': p => elco(1.25, 3.15, 11.2, p[1].split(' ')[0]), 'CP_Radial_D12.5': p => elco(2.5, 6.25, 20, '1000 µF 25 V'),

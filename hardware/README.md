@@ -14,6 +14,7 @@ This version replaces the two separate boards of revision A.
 - The power switch carries only the low-power rail, behind its own 2 A fuse. The module stays connected to 13.8 V with its gate at zero.
 - Two 7805s, U6 (main 5 V, about 2 W on transmit) and U14 (the XIAO's, about 1 W), both bolted to the main heatsink through windows (owner, 2026-12-30: no clip-on heatsinks). Their tabs are ground, so no insulator is needed. The heatsink's 75 C cutoff leaves them far below their own 125 C limit.
 - Front lights added. PTT input filtered.
+- R58, 4.7k from VGG to ground at the module's gate pin (owner, 2026-12-31): holds the bias off if RV1's ground end or its track opens. Don't leave it out.
 - RV2 now spans 0 to about 1.35 V, so no setting is above the roughly 1.9 V that total reflection gives at 50 W.
 - The fan is any 12 V PC fan with a 3-pin plug (owner, 2026-12-30: plenty on hand), switched on and off, with a filter on its supply. There is no fan resistor. J8 is a 3-pin Molex KK 254 friction-lock header (22-23-2031), the kind motherboards use: pin 1 ground (the switched side), 2 +12 V, 3 tach, left unconnected. The fan is switched on its ground side, so the tach couldn't be read safely while it's off anyway.
 - SW2 is a backup 85 C thermal switch (normally closed) in the bias line. It works without the 5 V rail or the comparators.
@@ -31,7 +32,7 @@ This version replaces the two separate boards of revision A.
 - No firmware is written yet. Check the module's pin order against Seeed's drawing before layout.
 
 ## Checks
-KiCad 10's electrical rules check runs on every push. A separate script also read the finished file back: no unconnected pins, missing junctions, undriven inputs or supplies, or clashing outputs. Filters were simulated from the values in the file.
+KiCad 10's electrical rules check runs on every push. A separate script also read the finished file back: no unconnected pins, missing junctions, undriven inputs or supplies, or clashing outputs. Filters were simulated from the values in the file, and again with the board's real copper (`../rf/README.md`), which led to the 12 and 15 pF bandpass capacitors, 10 pF at C64 and C65 and 60 nH output coils.
 Fan circuit, simulated: fan on at 45 C, off at 36. Bias cut 75 C, back on 66. The 5 V regulator's tolerance moves the cut between about 72 and 78 C, and the sensor can add 2 C either way. An open or shorted sensor lead cuts the bias.
 Control circuits in SPICE: `spice/README.md` (2026-12-31; led to new values for R31, C71, C72 and C77). Heat: `heat/README.md` (the module runs about 20 C hotter than the sensor). None of it is measured.
 Below about 3 C at the heatsink the circuit reads the sensor as failed and won't transmit.

@@ -7,6 +7,7 @@ Four layers, 1.6 mm FR-4: signal, solid ground, slow signals and power, ground.
 - Milliwatt lines: about 0.35 mm wide over the ground 0.2 mm below.
 - 50 W lines: 2.8 mm wide, with the two inner layers cleared underneath so the bottom layer is their ground (about 1.5 mm). Fence with vias.
 - Also clear the inner layers under the output-filter coils and capacitors, and under the bandpass resonators. A 3 x 3 mm pad only 0.2 mm above ground adds roughly 1.7 pF.
+- The filter capacitors allow for the board's own copper (2026-12-31): 12, 15 and 12 pF in each bandpass filter with 39 nH coils, and 10 pF at the module's end of the output filter, where the module's pad adds about 5 pF. If those tracks or pads change, run `rf/board_extract.py` and `rf/board_rf.py` again. Results: `rf/README.md`.
 
 ## Coupler DC1 (`tv:Coupler_30dB`)
 22 mm long, 1.2 mm gap, 0.8 mm sense line beside the 2.8 mm main line.

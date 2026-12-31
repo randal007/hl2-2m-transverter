@@ -15,7 +15,7 @@ fp('RA_H2M_module','Mitsubishi RA80H1415M1 / RA60H1317M1 / RA30H1317M1, 67 x 19.
    [(str(i+1),x,5,[2.6,2.6,5,3.2][i],7,0) for i,x in enumerate(X)]+[('5',-3,5,17,7,0),('5',16.5,5,4,7,0),('5',-28,5,8,7,0),('5',29,5,7,7,0)],
    rect(-33.5,-19.1,33.5,-1.1,'F.Fab')+rect(-24.9,-19.4,24.9,0,'F.Fab')+[(-33.5,.8,33.5,.8,'Dwgs.User')]+[(sx*30-1.5,-10.7,sx*30+1.5,-10.7,'Dwgs.User') for sx in(-1,1)]+[(sx*30,-12.2,sx*30,-9.2,'Dwgs.User') for sx in(-1,1)],'through_hole',11,-9.7)
 fp('AirCoil_39nH','3 turns, 0.8 mm wire, 5 mm inside, 5 mm long',[('1',-2.5,0,2.2,2.2,1.1),('2',2.5,0,2.2,2.2,1.1)],rect(-3.3,-3.3,3.3,3.3,'F.SilkS'),'through_hole',-4.5,4.5)
-fp('AirCoil_68nH','4 turns, 1.2 mm wire, 6 mm inside, 9 mm long',[('1',-4.5,0,3.4,3.4,1.6),('2',4.5,0,3.4,3.4,1.6)],rect(-6.4,-4.3,6.4,4.3,'F.SilkS'),'through_hole',-5.5,5.5)
+fp('AirCoil_60nH','4 turns, 1.2 mm wire, 6 mm inside, 10 mm long',[('1',-4.5,0,3.4,3.4,1.6),('2',4.5,0,3.4,3.4,1.6)],rect(-6.4,-4.3,6.4,4.3,'F.SilkS'),'through_hole',-5.5,5.5)
 fp('C_1111_HighQ','High-Q RF capacitor, 1111 case (2.8 x 2.8 mm)',[('1',-1.4,0,1.2,2.8,0),('2',1.4,0,1.2,2.8,0)],rect(-2.3,-1.7,2.3,1.7,'F.CrtYd'),'smd',-2.6,2.6)
 fp('PowerPads_2','Two M3 ring-lug or heavy wire pads for 15 A',[('1',-6,0,9,9,3.4),('2',6,0,9,9,3.4)],rect(-10.8,-4.9,10.8,4.9,'F.SilkS'),'through_hole',-6,6)
 # Bandpass trimmers: EW Electronics SGC3S100 (3-10 pF, 4.5 x 3.2 x 1.5 mm). Knowles JZ100 (2-10 pF) has the same outline.

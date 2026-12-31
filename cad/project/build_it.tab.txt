@@ -89,11 +89,11 @@
   },
   {
    "name": "Bandpass capacitors, C0G",
-   "note": "For three filters: 6 × 15 pF, 6 × 2.4 pF, 6 × 8.2 pF. The three 20 pF come fitted"
+   "note": "For three filters: 6 × 12 pF, 3 × 15 pF, 6 × 2.4 pF, 6 × 8.2 pF"
   },
   {
    "name": "Output filter capacitors, high-Q RF, 500 V",
-   "note": "6 × 15 pF and 1 × 18 pF. Ordinary ceramic parts would overheat"
+   "note": "2 × 10 pF, 4 × 15 pF and 1 × 18 pF. Ordinary ceramic parts would overheat"
   },
   {
    "name": "Other chips, transistors and diodes",
@@ -159,7 +159,7 @@
   "coil_filter.inside = 5 mm",
   "coil_filter.long = 5 mm",
   "coil_output.inside = 6 mm",
-  "coil_output.long = 9 mm"
+  "coil_output.long = 10 mm"
  ],
  "flexible": [
   "fan_lead"
@@ -479,7 +479,7 @@
  "steps": [
   {
    "title": "Check the board as it arrives",
-   "note": "The board shop has already soldered 122 of its common small parts. They cost nothing extra to have fitted.\nEverything from here on is yours. Work from the hand-soldering list, and tick off each part.\nLook for bridges and missing parts before you add anything.",
+   "note": "The board shop has already soldered 120 of its common small parts. They cost nothing extra to have fitted.\nEverything from here on is yours. Work from the hand-soldering list, and tick off each part.\nLook for bridges and missing parts before you add anything.",
    "moves": [
     {
      "on": "main_board",
@@ -526,6 +526,9 @@
       "hand_cap[14]",
       "hand_cap[15]",
       "hand_cap[16]",
+      "hand_cap[23]",
+      "hand_cap[24]",
+      "hand_cap[25]",
       "hand_cap[17]"
      ],
      "on": "main_board",
@@ -551,6 +554,9 @@
      "hand_cap[14]",
      "hand_cap[15]",
      "hand_cap[16]",
+     "hand_cap[23]",
+     "hand_cap[24]",
+     "hand_cap[25]",
      "hand_cap[17]"
     ],
     "on": "main_board"

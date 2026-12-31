@@ -42,7 +42,7 @@
 <tr><td>C73, C74 (optional parts)</td><td>Cancels the relay's stray coil</td><td>Stage 7, only if needed</td><td>As above</td></tr>
 <tr><td>RV1, BIAS</td><td>Power module gate voltage</td><td>Stage 14</td><td>50 W at full drive, near 4.4 V</td></tr>
 <tr><td>RV2, SWR TRIP</td><td>Reflected power that stops transmit</td><td>Stage 15</td><td>0.80 V</td></tr>
-<tr><td>The radio's drive level</td><td>Level into the mixer</td><td>Stage 9</td><td>+17 dBm at J9, never over +20</td></tr></tbody></table></div>
+<tr><td>The radio's drive level</td><td>Level into the mixer</td><td>Stage 9</td><td>The most it gives at J9, up to +17 dBm. Never over +20</td></tr></tbody></table></div>
 
 <h3 id="tune-bpf">The three band-pass filters</h3>
 <p>You're tuning three swings to the same rhythm. They're joined, so moving one disturbs the others a little. That's why you go round more than once.</p>
@@ -61,18 +61,18 @@
 <tr><td>A narrow peak instead of a flat top</td><td>The three aren't on the same frequency</td><td>Go round again, from the middle trimmer</td></tr>
 <tr><td>The top slopes down to the right</td><td>Too much capacitance</td><td>Turn all three trimmers back by the same small amount</td></tr>
 <tr><td>The top slopes down to the left</td><td>Too little capacitance</td><td>Turn all three up by the same small amount</td></tr>
-<tr><td>A trimmer ends at one stop</td><td>Its coil is off by more than about 11%</td><td>At maximum capacitance, squeeze that coil. At minimum, stretch it. Then start again</td></tr>
+<tr><td>A trimmer ends at one stop</td><td>Its coil is too strong or too weak, or the wrong capacitor is beside it</td><td>At minimum capacitance, stretch that coil to 5.5 or 6 mm. At maximum, squeeze it. Then start again</td></tr>
 <tr><td>A trimmer peaks twice in one full turn</td><td>Normal. It passes the right value going up and coming down</td><td>Either one is fine</td></tr>
 <tr><td>Flat, but 5 dB loss or more</td><td>A poor joint, an ordinary capacitor in the wrong spot, or flux in a trimmer</td><td>Reheat the coil joints first</td></tr>
 <tr><td>Almost nothing gets through</td><td>An open part or a short</td><td>Check each 2.4 pF capacitor, then each coil's enamel</td></tr></tbody></table></div>
 <p><b>How sensitive is it?</b> In simulation, moving one trimmer by 1 pF, about a seventh of its range, costs up to 0.4 dB somewhere in the band and brings the worst S11 up to between −10 and −16 dB. So small moves are enough.</p>
-<p><b>Coil length.</b> A 3-turn coil on a 5 mm bit comes to about 42 nH at 4.5 mm long, 39 at 5 mm and 37 at 5.5 mm <b class="src calc">calc</b>. Half a millimetre moves it about 7%.</p>
+<p><b>Coil length.</b> A 3-turn coil on a 5 mm bit comes to about 42 nH at 4.5 mm long, 39 at 5 mm, 37 at 5.5 mm, 36 at 6 mm and 34 at 7 mm <b class="src calc">calc</b>. Start at 5 mm: the filters' 12 and 15 pF capacitors are chosen for that. In simulation about 1 trimmer in 20 then still sits at its minimum, and a slightly longer coil fixes it.</p>
 
 <h3 id="tune-lpf">Output filter and relay</h3>
 <ol class="do">
 <li>With the setup of <a href="#s7">stage 7</a>, watch S11 at the module's output pad from 140 to 150 MHz, keyed.</li>
-<li>Find the dip. The design puts it near 144 MHz, below −25 dB.</li>
-<li>If the dip is <b>below</b> the band, stretch both coils slightly. If it's <b>above</b>, squeeze them. Move both by the same amount. Making both coils 5% stronger costs about 7 dB of match at 148 MHz <b class="src calc">calc</b>.</li>
+<li>Find the dip. In simulation, without the relay, it's near 146 MHz and about −25 dB or lower.</li>
+<li>If the dip is <b>below</b> the band, stretch both coils slightly. If it's <b>above</b>, squeeze them. Move both by the same amount. A coil is about 64 nH at 9 mm long, 60 at 10 mm (the design) and 57 at 11 mm <b class="src calc">calc</b>. Making both coils 5% stronger costs about 9 dB of match at 148 MHz <b class="src calc">calc</b>.</li>
 <li>Get S11 below −14 dB (SWR 1.5) from 144 to 148 MHz. Below −17 is good, and there's no need to chase more.</li>
 <li>If the coils can't do it, the relay is probably the cause. Fit 2.2 pF high-Q capacitors at C73 and C74, both together, and try again. In simulation that takes the relay from SWR 1.2–1.45 down to under 1.2.</li>
 <li>Check 288 MHz afterwards. Stretching the coils costs a little harmonic filtering: about 1 dB for 5%.</li>
@@ -94,7 +94,7 @@
 <p>If it trips on an antenna that measures well, look for a bad plug or water in the coax before you turn RV2 up.</p>
 
 <h3 id="tune-drive">Drive level from the radio</h3>
-<ul class="plain"><li>RF1 can give up to +17 dBm. Set the limit in the radio program to whatever gave +17 dBm at J9 in stage 9.</li><li>If the 147.4 MHz spur or your signal's width is too high, lower the drive first. Mixer spurs fall two or three times faster than the signal does.</li><li>Recheck the drive after a change of radio program. A new program may set the level differently.</li></ul>
+<ul class="plain"><li>RF1 can give up to +17 dBm. Set the limit in the radio program to the one you wrote down in stage 9: the most it gives at J9, but no more than +17 dBm.</li><li>If the 147.4 MHz spur or your signal's width is too high, lower the drive first. Mixer spurs fall two or three times faster than the signal does.</li><li>Recheck the drive after a change of radio program. A new program may set the level differently.</li></ul>
 </section>
 
 <section id="faults">
@@ -103,6 +103,7 @@
 <div class="tw"><table class="wide"><thead><tr><th>What happens</th><th>Look here first</th></tr></thead><tbody>
 <tr><td>Dead, no green light</td><td>The supply's own fuse, F1, F2, SW1, then +12V</td></tr>
 <tr><td>The 15 A fuse blows at once</td><td>Leads reversed, so D3 did its job. Then a short on the I− line</td></tr>
+<tr><td>Nothing works and D3 is very hot</td><td>Leads reversed, on a supply too small to blow the fuse. Unplug it at once</td></tr>
 <tr><td>Deaf on receive</td><td>116 MHz at J3. Then 5V RX, then U4's pad 3, then COIL (it should be high)</td></tr>
 <tr><td>Receives strong signals only</td><td>U4's 97 mA, then K2, then L20</td></tr>
 <tr><td>FM broadcast stations heard on 2 m</td><td>Filter 3's tuning, or the shield lid</td></tr>
@@ -113,6 +114,7 @@
 <tr><td>VGG is fine, no current</td><td>I− voltage, then the module's leads. The module may have failed</td></tr>
 <tr><td>Current, but no RF out</td><td>Drive missing: C59, U2, U3. Then K1</td></tr>
 <tr><td>Power with no drive</td><td>It's oscillating. Ground strips, shield lid, C60 to C63</td></tr>
+<tr><td>Bias stays on after you let go</td><td>Unplug. Check RV1's ground end, then R58 (about 4.7 kΩ from VGG to GND), then Q6 and Q8</td></tr>
 <tr><td>Low power, high current</td><td>Output filter, or the dummy load's SWR</td></tr>
 <tr><td>Power fades within a minute</td><td>Heat. Thermal paste, module screws, fan direction</td></tr>
 <tr><td>TEMP jumps when keyed</td><td>RF getting into the sensor's leads. Check C80 and the shield, and report it: it's one of the open questions in this design</td></tr>
@@ -128,8 +130,8 @@ r2|Current at 50 W|about 10 A|data|
 r3|FWD pin at 50 W|about 1.9 V|calc|
 r4|RV2 middle pin|0.80 V|calc|
 r5|Radio drive setting for 50 W|your radio's own scale|rule|
-r6|Drive at J9, full|+17 dBm|calc|
-r7|Receive gain, antenna to RX OUT|+14 dB|calc|
+r6|Drive at J9, full|+13 to +17 dBm|calc|
+r7|Receive gain, antenna to RX OUT|+12 dB|calc|
 r8|Worst harmonic or spur, and its frequency|60 dB down or more|rule|
 r9|TEMP after 10 minutes on and off|under 0.70 V|rule|
 @@

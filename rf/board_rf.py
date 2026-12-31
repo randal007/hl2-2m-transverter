@@ -87,7 +87,7 @@ def solve(k,V,f,Lm,Ql=QL,z=(50,50)):
 F={1:dict(nets=[SN('U1-RF'),SN('C1-Pad2'),SN('C4-Pad2'),SN('C10-Pad1'),SN('C10-Pad2'),SN('U2-IN')],p=(('U1','3'),('U2','1')),c='C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11',l='L1 L2 L3'),
    2:dict(nets=['/TX_A',SN('C16-Pad2'),SN('C19-Pad2'),SN('C22-Pad2'),SN('C25-Pad2')],p=(('C15','2'),('C25','2')),c='C16 C17 C18 C19 C20 C21 C22 C23 C24 C25',l='L5 L6 L7'),
    3:dict(nets=[SN('C35-Pad2'),SN('C36-Pad2'),SN('C39-Pad2'),SN('C42-Pad2'),SN('U5-RF')],p=(('C35','2'),('U5','3')),c='C36 C37 C38 C39 C40 C41 C42 C43 C44 C45',l='L10 L11 L12')}
-NOM=dict(zip('e s1 a k s2 b k2 s3 c e2 blk'.split(),(8.2e-12,15e-12,6e-12,2.4e-12,20e-12,6e-12,2.4e-12,15e-12,6e-12,8.2e-12,1e-9)))
+NOM=dict(zip('e s1 a k s2 b k2 s3 c e2 blk'.split(),(8.2e-12,12e-12,6e-12,2.4e-12,15e-12,6e-12,2.4e-12,12e-12,6e-12,8.2e-12,1e-9)))
 import subprocess
 COILPOS={r:None for i in F.values() for r in i['l'].split()}
 def filt(i,ideal=False):
@@ -106,7 +106,7 @@ def Lmat(refs,c,L0,couple=True):
         for j in range(i): A[i,j]=A[j,i]=(coils.M(W[i],W[j]) if couple else 0)*1.
     return A
 fb=np.array([144,145,146,147,148])*1e6; fw=np.array([88,101,116,174,202])*1e6
-ALT={'as drawn: 15/20/15 pF':{},'12/18/12 pF':dict(s1=12e-12,s2=18e-12,s3=12e-12),'12/15/12 pF':dict(s1=12e-12,s2=15e-12,s3=12e-12)}
+ALT={'now: 12/15/12 pF':{},'before: 15/20/15 pF':dict(s1=15e-12,s2=20e-12,s3=15e-12)}
 def tune(k,V,Lm,x0=(6,6,6)):
     """turns the three trimmers for the least loss across 144 to 148 MHz, as the guide does"""
     def cost(x):
@@ -120,7 +120,7 @@ def tune(k,V,Lm,x0=(6,6,6)):
 def bpf():
     print('Coil 3 turns, 5 mm inside, 5 mm long over the ground plane: %.1f nH; the design says 39'%(coils.L(coils.FC)*1e9))
     for i in F:
-        for nm,idl,L0,cp in(('ideal layout',True,39,False),('real board, 39 nH coils',False,39,True),('real board, coils as wound',False,coils.L(coils.FC)*1e9,True),('real board, coils stretched to 35 nH',False,35,True)):
+        for nm,idl,L0,cp in(('ideal layout, trimmers to 10 pF',True,39,False),('real board, 39 nH coils',False,39,True),('real board, coils as wound',False,coils.L(coils.FC)*1e9,True),('real board, coils stretched to 35 nH',False,35,True)):
             k=filt(i,idl); refs=F[i]['l'].split(); Lm=Lmat(refs,coils.FC,[L0*1e-9]*3,cp); x,q=tune(k,NOM,Lm); a,r=solve(k,q,fb,Lm); s,_=solve(k,q,fw,Lm)
             print(f'  filter {i}, {nm:37s} trimmers {x[0]:4.1f} {x[1]:4.1f} {x[2]:4.1f} pF; loss {-a.max():.1f} to {-a.min():.1f} dB; match {-r.max():4.1f} dB; at 88/101/116/174/202 MHz '+' '.join(f'{v:.0f}' for v in s)+(f'; coil coupling k12 {Lm[0,1]/Lm[0,0]*100:+.2f} %, k13 {Lm[0,2]/Lm[0,0]*100:+.2f} %' if cp else ''))
 def onetol(j):
@@ -133,15 +133,15 @@ def tol(n=80):
     with multiprocessing.get_context('fork').Pool(8) as p:
         for alt in ALT:
             for L0 in (39,37,35,33):
-              for stray in((.7,1,1.3) if L0==39 or (L0==35 and alt[0]=='a') else (1,)):
+              for stray in((.7,1,1.3) if L0==39 or (L0==35 and alt[0]=='b') else (1,)):
                 R=p.map(onetol,[(1+s%3,s,L0,.05,alt,stray) for s in range(n)]); w=np.array([r[0] for r in R]); lo=np.mean([min(r[2])<3.15 for r in R]); hi=np.mean([max(r[2])>9.85 for r in R])
                 print(f'  {alt:24s} coils {L0} nH, stray x{stray:3.1f}: worst-edge loss {np.median(w):.1f} dB typical, {np.percentile(w,90):.1f} worst tenth; trimmer at minimum stop {lo*100:3.0f} %, at maximum {hi*100:3.0f} %; average setting {np.mean([r[2] for r in R]):.1f} pF')
 def out():
     print('\nOutput filter, module lead to coupler'); nets=[SN('U7-RF_OUT'),SN('C66-Pad1'),SN('DC1-IN')]
-    c=dict(C64=('C','p15'),C65=('C','p15'),C66=('C','p15'),C67=('C','p15'),C68=('C','p18'),C69=('C','p15'),C70=('C','p15'),L16=('coil','L0'),L17=('coil','L1')); V=dict(p15=15e-12,p18=18e-12)
+    c=dict(C64=('C','p10'),C65=('C','p10'),C66=('C','p15'),C67=('C','p15'),C68=('C','p18'),C69=('C','p15'),C70=('C','p15'),L16=('coil','L0'),L17=('coil','L1')); V=dict(p10=10e-12,p15=15e-12,p18=18e-12)
     h=np.array([144,146,148,288,296,432,444])*1e6
-    for nm,idl,L0,cp in(('ideal layout',True,68,False),('real board, 68 nH coils',False,68,True),('real board, coils as wound',False,coils.L(coils.OC)*1e9,True),('real board, 64 nH',False,64,True),('real board, 60 nH',False,60,True),('real board, 56 nH',False,56,True)):
-        k=build(nets,c,(('U7','4'),('DC1','1')),idl); Lm=Lmat(['L16','L17'],coils.OC,[L0*1e-9]*2,cp); a,r=solve(k,V,h,Lm,Ql=180)
+    for nm,idl,L0,cp in(('real board, coils as wound (10 mm)',False,coils.L(coils.OC)*1e9,True),('real board, 63 nH (5 % high)',False,63,True),('real board, 60 nH',False,60,True),('real board, 57 nH (5 % low)',False,57,True),('before: 15 pF, 63.6 nH',False,63.6,True)):
+        V['p10']=(15e-12 if nm[0]=='b' else 10e-12); k=build(nets,c,(('U7','4'),('DC1','1')),idl); Lm=Lmat(['L16','L17'],coils.OC,[L0*1e-9]*2,cp); a,r=solve(k,V,h,Lm,Ql=180)
         print(f'  {nm:30s} loss {-a[:3].max():.2f} to {-a[:3].min():.2f} dB, match {" ".join(f"{-v:.0f}" for v in r[:3])} dB at 144/146/148; 2nd harmonic {-a[3:5].max():.0f} dB down, 3rd {-a[5:].max():.0f}'+(f'; coil coupling {Lm[0,1]/Lm[0,0]*100:+.2f} %' if cp else ''))
 if __name__=='__main__':
     A=dict(bpf=bpf,tol=tol,out=out)

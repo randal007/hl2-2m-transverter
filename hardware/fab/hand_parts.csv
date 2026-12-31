@@ -1,13 +1,15 @@
 Value,References,Footprint,Mounting,LCSC # if known,Qty
 8.2p,C1 C10 C16 C25 C36 C45,C_0805_2012Metric,surface-mount,,6
-15p,C2 C8 C17 C23 C37 C43,C_0805_2012Metric,surface-mount,C107110,6
+12p,C2 C8 C17 C23 C37 C43,C_0805_2012Metric,surface-mount,,6
 3-10p,C3 C6 C9 C18 C21 C24 C38 C41 C44,C_Trimmer_SGC3S,surface-mount,,9
 2.4p,C4 C7 C19 C22 C39 C42,C_0805_2012Metric,surface-mount,,6
+15p,C5 C20 C40,C_0805_2012Metric,surface-mount,C107110,3
 68p,C46 C47,C_0805_2012Metric,surface-mount,,2
 39p,C49,C_0805_2012Metric,surface-mount,,1
 1000u 25V,C54,CP_Radial_D12.5mm_P5.00mm,through-hole,,1
 22u 35V,C63,CP_Radial_D6.3mm_P2.50mm,through-hole,,1
-15p HQ,C64 C65 C66 C67 C69 C70,C_1111_HighQ,surface-mount,,6
+10p HQ,C64 C65,C_1111_HighQ,surface-mount,,2
+15p HQ,C66 C67 C69 C70,C_1111_HighQ,surface-mount,,4
 18p HQ,C68,C_1111_HighQ,surface-mount,,1
 2.2p tune,C73 C74,C_1111_HighQ,only if needed,,2
 47u 25V,C82,CP_Radial_D6.3mm_P2.50mm,through-hole,,1
@@ -35,7 +37,7 @@ G6K-2F-Y DC12,K2,Relay_DPDT_Omron_G6K-2F-Y,surface-mount,,1
 470n,L4 L8 L9,L_0805_2012Metric,surface-mount,,3
 330n,L13,L_0805_2012Metric,surface-mount,,1
 100n,L14 L15,L_0805_2012Metric,surface-mount,,2
-68 nH air,L16 L17,AirCoil_68nH,through-hole,,2
+60 nH air,L16 L17,AirCoil_60nH,through-hole,,2
 10u 1A,L18 L19,L_1210_3225Metric,surface-mount,,2
 56n,L20,L_0805_2012Metric,surface-mount,,1
 2m 1% 2W,R18,R_2512_6332Metric,surface-mount,,1

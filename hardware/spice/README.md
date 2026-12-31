@@ -17,23 +17,23 @@ These are calculated results with simplified models built from typical datasheet
 3. **The bias can come on early.** With every part at its bad limit it comes on 11 ms after the relay coil. K1 may take up to 15 ms to operate.
 
 ## The fix: four values, no change to the copper
-R31 68k to 100k, C71 and C72 10 nF to 1 uF, C77 22 uF to 10 uF 25 V.
+R31 68k to 100k, C71 and C72 10 nF to 1 uF, C77 22 uF to 10 uF 25 V. The "Now" column also has R58 (added later, see the fault sweep), which makes the bias fall a little faster.
 
 | | Before | Now |
 |---|---|---|
-| Bad antenna, typical parts: time biased | 14 to 79 % | 5 to 11 % |
-| Bad antenna: bias under 3 V after | 7.5 to 13 ms | 3.6 to 6.3 ms |
-| Key-up, bias off before the relay coil: typical / worst | 6 ms / 5 ms too late | 10 ms / 1.5 ms |
+| Bad antenna, typical parts: time biased | 14 to 79 % | 5 to 12 % |
+| Bad antenna: bias under 3 V after | 7.5 to 13 ms | 2.9 to 6.4 ms |
+| Key-up, bias off before the relay coil: typical / worst | 6 ms / 5 ms too late | 11 ms / 2.5 ms |
 | Key-down, relay coil to bias: typical / worst | 31 ms / 11 ms | 44 ms / 17 ms |
 
 The cost is about 12 ms more delay when keying. Don't hold PTT while a slowly rising supply is switched on: the bias can then come on before the relay has enough voltage, with either set of values.
 
 ## Fault sweep and power input (2026-12-31)
 
-`python3 faults.py -v` fails every part one at a time (299 faults: open, shorted, stuck, neighbouring pins bridged), with a normal key press, one that overheats and one into a bad antenna. Output: `faults.txt`. `python3 power_in.py`: plugging in, bounce, reversed leads. Output: `power_in.txt`. Nothing here has changed the design yet.
+`python3 faults.py` fails every part one at a time (301 faults: open, shorted, stuck, neighbouring pins bridged), with a normal key press, one that overheats and one into a bad antenna. Output: `faults.txt` (add `-v` to list the harmless ones too). `python3 power_in.py`: plugging in, bounce, reversed leads. Output: `power_in.txt`.
 
-- 246 faults are harmless or just stop it working.
-- **RV1's ground end going open** is the only fault found that leaves the bias on with neither heat cutoff able to remove it. A 4.7k resistor from VGG to ground would fix that.
+- 249 faults are harmless or just stop it working.
+- **RV1's ground end going open** was the only fault found that leaves the bias on with neither heat cutoff able to remove it. Fixed the same day (owner: "Yes"): R58, 4.7k from VGG to ground, sits right at the module. With RV1's ground end open the bias now goes off after all, but about 7 ms after the relay lets go, and the drive is already off by then. R58 itself missing or open brings the old risk back, so the build guide checks it in stage 1.
 - Q6, Q8 or R32 failing leaves the module biased with the key up. There is no drive then, and the 85 C switch still cuts it. The guide's stage 14 current check would show it.
 - A 5 V regulator shorted from input to output, or U10 pins 3 and 4 bridged, puts about 12 V on the module's gate (its limit is 5.5 V). Nothing on the board stops that.
 - The antenna relay not pulling in is caught by the SWR trip in about 21 ms.

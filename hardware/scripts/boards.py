@@ -6,8 +6,9 @@ COIL='39 nH air'
 FP['L']='tv:AirCoil_39nH'
 SMAFP='Connector_Coaxial:SMA_Amphenol_132289_EdgeMount'
 def bpf(s,x,y):
+    # 12/15/12 pF, not 15/20/15: the board's own copper adds a few pF to each resonator (rf/board_rf.py, 2026-12-31)
     res=lambda fx:[('p','C',fx),('w',5),('p','CT','3-10p'),('w',5),('p','L',COIL),('w',5)]
-    return s.row(x,y,[('s','C','8.2p'),('w',2),*res('15p'),('s','C','2.4p'),('w',2),*res('20p'),('s','C','2.4p'),('w',2),*res('15p'),('s','C','8.2p')])
+    return s.row(x,y,[('s','C','8.2p'),('w',2),*res('12p'),('s','C','2.4p'),('w',2),*res('15p'),('s','C','2.4p'),('w',2),*res('12p'),('s','C','8.2p')])
 def amp(s,x,y,rail):
     """DC block, PGA-103+, bias choke with decoupling, DC block"""
     x=s.row(x,y,[('s','C','1n'),('w',1)]); s.add('PGA103',x+4,y,'PGA-103+','Package_TO_SOT_SMD:SOT-89-3'); s.gnd(x+4,y+3); x+=8
@@ -80,13 +81,13 @@ y=42
 s.txt(4,27,'RF POWER: +17 dBm in, 50 W out, antenna switching',2.4)
 s.lab(8,y,'TX_DRV',True); x=s.row(8,y,[('w',3),('s','C','1n'),('w',3)])
 m=x+8; s.add('RAMOD',m,y,'RA80H1415M1','tv:RA_H2M_module'); s.gnd(m,y+6)
-s.w((m-3,y-6),(m-3,y-8)); s.w((m-3,y-8),(m-8,y-8)); s.lab(m-10,y-8,'VGG',True); s.w((m-10,y-8),(m-8,y-8)); s.add('C_V',m-8,y-6,'4.7n'); s.gnd(m-8,y-4); s.add('PWR_FLAG',m-3,y-8)
+s.w((m-3,y-6),(m-3,y-8)); s.w((m-3,y-8),(m-8,y-8)); s.lab(m-16,y-8,'VGG',True); s.w((m-16,y-8),(m-14,y-8),(m-8,y-8)); s.add('R_V',m-14,y-6,'4.7k',ref='R58'); s.gnd(m-14,y-4); s.add('C_V',m-8,y-6,'4.7n'); s.gnd(m-8,y-4); s.add('PWR_FLAG',m-3,y-8)
 s.w((m+3,y-6),(m+3,y-8)); s.w((m+3,y-8),(m+24,y-8)); s.lab(m+24,y-8,'VMOD')
 for k,(v,f) in enumerate((('4.7n',None),('100n',None),('22u 35V','Capacitor_THT:CP_Radial_D6.3mm_P2.50mm'))): s.add('C_V',m+7+6*k,y-6,v,f); s.gnd(m+7+6*k,y-4)
 x=m+8
 hq=lambda v:('p','C',v+' HQ',HQ)
-Lx=('s','L','68 nH air','tv:AirCoil_68nH')
-x=s.row(x,y,[('w',3),hq('15p'),('w',7),hq('15p'),('w',7),Lx,('w',2),hq('15p'),('w',7),hq('15p'),('w',7),hq('18p'),('w',7),Lx,('w',2),hq('15p'),('w',7),hq('15p'),('w',7)])
+Lx=('s','L','60 nH air','tv:AirCoil_60nH')   # 10 pF at the module's end: its output pad adds about 5 pF
+x=s.row(x,y,[('w',3),hq('10p'),('w',7),hq('10p'),('w',7),Lx,('w',2),hq('15p'),('w',7),hq('15p'),('w',7),hq('18p'),('w',7),Lx,('w',2),hq('15p'),('w',7),hq('15p'),('w',7)])
 s.add('COUPLER',x+6,y,'printed, -30 dB','tv:Coupler_30dB'); cx0=x+6
 for px,n in((-2,'FWD'),(2,'REF')): pass
 # detectors

@@ -4,63 +4,53 @@ filter coil: Wheeler 39.2 nH; full shape with legs 39.4 nH; over the ground plan
    at 4.5 mm long: 40.5 nH over ground
    at 5.5 mm long: 37.1 nH over ground
    at 6.0 mm long: 35.8 nH over ground
-output coil: Wheeler 66.7 nH; full shape with legs 65.3 nH; over the ground plane 63.6 nH
-   at 7.2 mm long: 71.9 nH over ground
-   at 8.1 mm long: 67.4 nH over ground
-   at 9.9 mm long: 60.5 nH over ground
-   at 10.8 mm long: 58.0 nH over ground
-
+output coil: Wheeler 61.7 nH; full shape with legs 61.9 nH; over the ground plane 60.2 nH
+   at 8.0 mm long: 67.8 nH over ground
+   at 9.0 mm long: 63.6 nH over ground
+   at 11.0 mm long: 57.4 nH over ground
+   at 12.0 mm long: 55.1 nH over ground
 # board_rf.py
 Coil 3 turns, 5 mm inside, 5 mm long over the ground plane: 38.7 nH; the design says 39
-  filter 1, ideal layout                          trimmers  6.3  6.1  6.4 pF; loss 1.9 to 1.9 dB; match 20.1 dB; at 88/101/116/174/202 MHz -77 -63 -46 -27 -38
-  filter 1, real board, 39 nH coils               trimmers  3.0  3.0  3.0 pF; loss 2.0 to 3.2 dB; match  8.5 dB; at 88/101/116/174/202 MHz -74 -75 -43 -29 -38; coil coupling k12 +0.13 %, k13 -0.39 %
-  filter 1, real board, coils as wound            trimmers  3.0  3.0  3.0 pF; loss 2.0 to 2.8 dB; match 10.1 dB; at 88/101/116/174/202 MHz -74 -77 -43 -28 -38; coil coupling k12 +0.14 %, k13 -0.39 %
-  filter 1, real board, coils stretched to 35 nH  trimmers  4.2  4.3  4.9 pF; loss 2.0 to 2.1 dB; match 20.3 dB; at 88/101/116/174/202 MHz -72 -76 -50 -27 -38; coil coupling k12 +0.15 %, k13 -0.44 %
-  filter 2, ideal layout                          trimmers  6.3  6.1  6.3 pF; loss 1.9 to 1.9 dB; match 20.6 dB; at 88/101/116/174/202 MHz -77 -63 -46 -27 -38
-  filter 2, real board, 39 nH coils               trimmers  3.0  3.0  3.0 pF; loss 2.1 to 3.6 dB; match  7.1 dB; at 88/101/116/174/202 MHz -74 -74 -42 -29 -38; coil coupling k12 +0.13 %, k13 -0.39 %
-  filter 2, real board, coils as wound            trimmers  3.0  3.0  3.0 pF; loss 2.1 to 3.2 dB; match  8.4 dB; at 88/101/116/174/202 MHz -74 -75 -43 -29 -38; coil coupling k12 +0.14 %, k13 -0.39 %
-  filter 2, real board, coils stretched to 35 nH  trimmers  4.1  4.1  5.0 pF; loss 2.0 to 2.1 dB; match 20.6 dB; at 88/101/116/174/202 MHz -72 -77 -50 -27 -38; coil coupling k12 +0.15 %, k13 -0.44 %
-  filter 3, ideal layout                          trimmers  6.3  6.1  6.3 pF; loss 1.9 to 1.9 dB; match 20.5 dB; at 88/101/116/174/202 MHz -77 -63 -46 -27 -38
-  filter 3, real board, 39 nH coils               trimmers  3.0  3.0  3.0 pF; loss 2.1 to 3.6 dB; match  7.0 dB; at 88/101/116/174/202 MHz -74 -76 -43 -29 -38; coil coupling k12 +0.13 %, k13 -0.39 %
-  filter 3, real board, coils as wound            trimmers  3.0  3.0  3.0 pF; loss 2.1 to 3.2 dB; match  8.2 dB; at 88/101/116/174/202 MHz -74 -78 -43 -29 -38; coil coupling k12 +0.14 %, k13 -0.39 %
-  filter 3, real board, coils stretched to 35 nH  trimmers  4.2  4.0  5.3 pF; loss 2.1 to 2.1 dB; match 20.5 dB; at 88/101/116/174/202 MHz -72 -75 -50 -28 -38; coil coupling k12 +0.15 %, k13 -0.44 %
+  filter 1, ideal layout, trimmers to 10 pF       trimmers  8.6 10.0  8.7 pF; loss 1.9 to 2.1 dB; match 16.8 dB; at 88/101/116/174/202 MHz -78 -64 -47 -25 -37
+  filter 1, real board, 39 nH coils               trimmers  4.5  6.7  5.1 pF; loss 1.8 to 1.9 dB; match 20.6 dB; at 88/101/116/174/202 MHz -74 -79 -46 -25 -35; coil coupling k12 +0.13 %, k13 -0.39 %
+  filter 1, real board, coils as wound            trimmers  4.7  7.0  5.4 pF; loss 1.8 to 1.9 dB; match 21.6 dB; at 88/101/116/174/202 MHz -74 -81 -46 -25 -36; coil coupling k12 +0.14 %, k13 -0.39 %
+  filter 1, real board, coils stretched to 35 nH  trimmers  7.5  9.6  8.0 pF; loss 2.0 to 2.1 dB; match 18.3 dB; at 88/101/116/174/202 MHz -72 -76 -50 -27 -38; coil coupling k12 +0.15 %, k13 -0.44 %
+  filter 2, ideal layout, trimmers to 10 pF       trimmers  8.6 10.0  8.7 pF; loss 1.9 to 2.1 dB; match 17.0 dB; at 88/101/116/174/202 MHz -77 -64 -47 -24 -37
+  filter 2, real board, 39 nH coils               trimmers  4.4  6.6  5.2 pF; loss 1.9 to 1.9 dB; match 21.9 dB; at 88/101/116/174/202 MHz -74 -78 -45 -25 -35; coil coupling k12 +0.13 %, k13 -0.39 %
+  filter 2, real board, coils as wound            trimmers  4.6  6.8  5.5 pF; loss 1.9 to 1.9 dB; match 21.6 dB; at 88/101/116/174/202 MHz -74 -80 -46 -25 -36; coil coupling k12 +0.14 %, k13 -0.39 %
+  filter 2, real board, coils stretched to 35 nH  trimmers  7.1  8.1  6.3 pF; loss 2.1 to 2.1 dB; match 14.1 dB; at 88/101/116/174/202 MHz -72 -76 -52 -24 -35; coil coupling k12 +0.15 %, k13 -0.44 %
+  filter 3, ideal layout, trimmers to 10 pF       trimmers  8.6 10.0  8.7 pF; loss 1.9 to 2.1 dB; match 17.0 dB; at 88/101/116/174/202 MHz -77 -64 -47 -24 -37
+  filter 3, real board, 39 nH coils               trimmers  4.5  6.6  5.5 pF; loss 1.9 to 1.9 dB; match 21.9 dB; at 88/101/116/174/202 MHz -74 -81 -46 -25 -36; coil coupling k12 +0.13 %, k13 -0.39 %
+  filter 3, real board, coils as wound            trimmers  4.7  6.8  5.7 pF; loss 1.9 to 1.9 dB; match 21.6 dB; at 88/101/116/174/202 MHz -74 -83 -46 -25 -36; coil coupling k12 +0.14 %, k13 -0.39 %
+  filter 3, real board, coils stretched to 35 nH  trimmers  7.4  9.5  8.4 pF; loss 2.1 to 2.1 dB; match 19.7 dB; at 88/101/116/174/202 MHz -72 -75 -50 -27 -38; coil coupling k12 +0.15 %, k13 -0.44 %
 
 Parts at random within 5 % (2.4 pF within 0.1 pF), coils within 5 %, trimmers then tuned; 80 boards each
-  as drawn: 15/20/15 pF    coils 39 nH, stray x0.7: worst-edge loss 2.2 dB typical, 3.3 worst tenth; trimmer at minimum stop  99 %, at maximum   0 %; average setting 3.4 pF
-  as drawn: 15/20/15 pF    coils 39 nH, stray x1.0: worst-edge loss 3.6 dB typical, 5.6 worst tenth; trimmer at minimum stop 100 %, at maximum   0 %; average setting 3.1 pF
-  as drawn: 15/20/15 pF    coils 39 nH, stray x1.3: worst-edge loss 7.3 dB typical, 10.1 worst tenth; trimmer at minimum stop 100 %, at maximum   0 %; average setting 3.0 pF
-  as drawn: 15/20/15 pF    coils 37 nH, stray x1.0: worst-edge loss 2.3 dB typical, 3.2 worst tenth; trimmer at minimum stop  98 %, at maximum   0 %; average setting 3.5 pF
-  as drawn: 15/20/15 pF    coils 35 nH, stray x0.7: worst-edge loss 2.1 dB typical, 2.2 worst tenth; trimmer at minimum stop   0 %, at maximum   0 %; average setting 5.7 pF
-  as drawn: 15/20/15 pF    coils 35 nH, stray x1.0: worst-edge loss 2.1 dB typical, 2.2 worst tenth; trimmer at minimum stop  36 %, at maximum   0 %; average setting 4.5 pF
-  as drawn: 15/20/15 pF    coils 35 nH, stray x1.3: worst-edge loss 2.3 dB typical, 3.1 worst tenth; trimmer at minimum stop  92 %, at maximum   0 %; average setting 3.6 pF
-  as drawn: 15/20/15 pF    coils 33 nH, stray x1.0: worst-edge loss 2.2 dB typical, 2.3 worst tenth; trimmer at minimum stop   0 %, at maximum   0 %; average setting 6.2 pF
-  12/18/12 pF              coils 39 nH, stray x0.7: worst-edge loss 1.9 dB typical, 2.0 worst tenth; trimmer at minimum stop  11 %, at maximum   0 %; average setting 5.5 pF
-  12/18/12 pF              coils 39 nH, stray x1.0: worst-edge loss 1.9 dB typical, 2.2 worst tenth; trimmer at minimum stop  44 %, at maximum   0 %; average setting 4.5 pF
-  12/18/12 pF              coils 39 nH, stray x1.3: worst-edge loss 2.1 dB typical, 3.2 worst tenth; trimmer at minimum stop  91 %, at maximum   0 %; average setting 3.7 pF
-  12/18/12 pF              coils 37 nH, stray x1.0: worst-edge loss 2.0 dB typical, 2.1 worst tenth; trimmer at minimum stop   9 %, at maximum   0 %; average setting 5.8 pF
-  12/18/12 pF              coils 35 nH, stray x1.0: worst-edge loss 2.1 dB typical, 2.2 worst tenth; trimmer at minimum stop   1 %, at maximum   2 %; average setting 7.0 pF
-  12/18/12 pF              coils 33 nH, stray x1.0: worst-edge loss 2.3 dB typical, 2.4 worst tenth; trimmer at minimum stop   0 %, at maximum  49 %; average setting 8.2 pF
-  12/15/12 pF              coils 39 nH, stray x0.7: worst-edge loss 1.9 dB typical, 2.0 worst tenth; trimmer at minimum stop   0 %, at maximum   0 %; average setting 6.4 pF
-  12/15/12 pF              coils 39 nH, stray x1.0: worst-edge loss 1.9 dB typical, 2.0 worst tenth; trimmer at minimum stop   5 %, at maximum   0 %; average setting 5.5 pF
-  12/15/12 pF              coils 39 nH, stray x1.3: worst-edge loss 1.9 dB typical, 2.0 worst tenth; trimmer at minimum stop  52 %, at maximum   0 %; average setting 4.5 pF
-  12/15/12 pF              coils 37 nH, stray x1.0: worst-edge loss 2.0 dB typical, 2.1 worst tenth; trimmer at minimum stop   0 %, at maximum   0 %; average setting 6.7 pF
-  12/15/12 pF              coils 35 nH, stray x1.0: worst-edge loss 2.1 dB typical, 2.2 worst tenth; trimmer at minimum stop   0 %, at maximum  21 %; average setting 7.8 pF
-  12/15/12 pF              coils 33 nH, stray x1.0: worst-edge loss 2.3 dB typical, 2.7 worst tenth; trimmer at minimum stop   0 %, at maximum  82 %; average setting 8.8 pF
+  now: 12/15/12 pF         coils 39 nH, stray x0.7: worst-edge loss 1.9 dB typical, 2.0 worst tenth; trimmer at minimum stop   0 %, at maximum   0 %; average setting 6.4 pF
+  now: 12/15/12 pF         coils 39 nH, stray x1.0: worst-edge loss 1.9 dB typical, 2.0 worst tenth; trimmer at minimum stop   5 %, at maximum   0 %; average setting 5.5 pF
+  now: 12/15/12 pF         coils 39 nH, stray x1.3: worst-edge loss 1.9 dB typical, 2.0 worst tenth; trimmer at minimum stop  52 %, at maximum   0 %; average setting 4.5 pF
+  now: 12/15/12 pF         coils 37 nH, stray x1.0: worst-edge loss 2.0 dB typical, 2.1 worst tenth; trimmer at minimum stop   0 %, at maximum   0 %; average setting 6.7 pF
+  now: 12/15/12 pF         coils 35 nH, stray x1.0: worst-edge loss 2.1 dB typical, 2.2 worst tenth; trimmer at minimum stop   0 %, at maximum  21 %; average setting 7.8 pF
+  now: 12/15/12 pF         coils 33 nH, stray x1.0: worst-edge loss 2.3 dB typical, 2.7 worst tenth; trimmer at minimum stop   0 %, at maximum  82 %; average setting 8.8 pF
+  before: 15/20/15 pF      coils 39 nH, stray x0.7: worst-edge loss 2.2 dB typical, 3.3 worst tenth; trimmer at minimum stop  99 %, at maximum   0 %; average setting 3.4 pF
+  before: 15/20/15 pF      coils 39 nH, stray x1.0: worst-edge loss 3.6 dB typical, 5.6 worst tenth; trimmer at minimum stop 100 %, at maximum   0 %; average setting 3.1 pF
+  before: 15/20/15 pF      coils 39 nH, stray x1.3: worst-edge loss 7.3 dB typical, 10.1 worst tenth; trimmer at minimum stop 100 %, at maximum   0 %; average setting 3.0 pF
+  before: 15/20/15 pF      coils 37 nH, stray x1.0: worst-edge loss 2.3 dB typical, 3.2 worst tenth; trimmer at minimum stop  98 %, at maximum   0 %; average setting 3.5 pF
+  before: 15/20/15 pF      coils 35 nH, stray x0.7: worst-edge loss 2.1 dB typical, 2.2 worst tenth; trimmer at minimum stop   0 %, at maximum   0 %; average setting 5.7 pF
+  before: 15/20/15 pF      coils 35 nH, stray x1.0: worst-edge loss 2.1 dB typical, 2.2 worst tenth; trimmer at minimum stop  36 %, at maximum   0 %; average setting 4.5 pF
+  before: 15/20/15 pF      coils 35 nH, stray x1.3: worst-edge loss 2.3 dB typical, 3.1 worst tenth; trimmer at minimum stop  92 %, at maximum   0 %; average setting 3.6 pF
+  before: 15/20/15 pF      coils 33 nH, stray x1.0: worst-edge loss 2.2 dB typical, 2.3 worst tenth; trimmer at minimum stop   0 %, at maximum   0 %; average setting 6.2 pF
 
 Output filter, module lead to coupler
-  ideal layout                   loss 0.24 to 0.32 dB, match 35 27 20 dB at 144/146/148; 2nd harmonic 36 dB down, 3rd 56
-  real board, 68 nH coils        loss 0.97 to 1.85 dB, match 9 7 6 dB at 144/146/148; 2nd harmonic 42 dB down, 3rd 62; coil coupling +1.85 %
-  real board, coils as wound     loss 0.50 to 0.81 dB, match 14 13 10 dB at 144/146/148; 2nd harmonic 41 dB down, 3rd 61; coil coupling +1.98 %
-  real board, 64 nH              loss 0.52 to 0.87 dB, match 14 12 10 dB at 144/146/148; 2nd harmonic 41 dB down, 3rd 61; coil coupling +1.97 %
-  real board, 60 nH              loss 0.48 to 0.50 dB, match 13 14 15 dB at 144/146/148; 2nd harmonic 40 dB down, 3rd 60; coil coupling +2.10 %
-  real board, 56 nH              loss 0.58 to 0.71 dB, match 10 11 12 dB at 144/146/148; 2nd harmonic 38 dB down, 3rd 58; coil coupling +2.25 %
-
+  real board, coils as wound (10 mm) loss 0.30 to 0.36 dB, match 26 28 22 dB at 144/146/148; 2nd harmonic 37 dB down, 3rd 57; coil coupling +2.17 %
+  real board, 63 nH (5 % high)   loss 0.35 to 0.56 dB, match 23 18 14 dB at 144/146/148; 2nd harmonic 38 dB down, 3rd 57; coil coupling +2.08 %
+  real board, 60 nH              loss 0.30 to 0.35 dB, match 25 29 23 dB at 144/146/148; 2nd harmonic 37 dB down, 3rd 56; coil coupling +2.18 %
+  real board, 57 nH (5 % low)    loss 0.31 to 0.34 dB, match 17 20 24 dB at 144/146/148; 2nd harmonic 36 dB down, 3rd 55; coil coupling +2.29 %
+  before: 15 pF, 63.6 nH         loss 0.50 to 0.80 dB, match 15 13 11 dB at 144/146/148; 2nd harmonic 41 dB down, 3rd 61; coil coupling +2.06 %
 # leak.py
 Worst output coil to each filter coil. Loop margin: how far the leak is below what would make it oscillate, without the shield
-  filter 1: L16 to L2: 1.79 pH, puts -32 dBm into it at 50 W; margin 14 dB
-  filter 2: L16 to L7: 2.60 pH, puts -29 dBm into it at 50 W; margin 33 dB
-  filter 3: L17 to L10: 3.21 pH, puts -27 dBm into it at 50 W (receive, off while sending; U5 and U4 see it)
-
+  filter 1: L16 to L2: 1.84 pH, puts -32 dBm into it at 50 W; margin 14 dB
+  filter 2: L16 to L7: 2.63 pH, puts -29 dBm into it at 50 W; margin 33 dB
+  filter 3: L17 to L10: 3.07 pH, puts -27 dBm into it at 50 W (receive, off while sending; U5 and U4 see it)
 # levels.py
 PGA-103+ at 146 MHz (between the two datasheet points): gain 24.2 dB, P1dB 20.8 dBm, OIP3 37.9 dBm
   pad R1-R3                26.8 dB
@@ -100,7 +90,7 @@ Strong signals at U4, which has no 2 m filter ahead of it (only a 300 MHz low-pa
   two FM stations at -20 dBm each: third-order product after U4 -63 dBm, same as -87 dBm at the antenna (only matters if it lands on 2 m: 2 x 108 - 88 = 128, so it cannot)
   two FM stations at -10 dBm each: third-order product after U4 -33 dBm, same as -57 dBm at the antenna (only matters if it lands on 2 m: 2 x 108 - 88 = 128, so it cannot)
   FM sums run 176 to 216 MHz and differences 0 to 20, so second-order products miss 144 to 148 too; 2 m images sit at 84 to 88 MHz
---- fixes
+--- output_filter_options.py (as_is = 15 pF at C64 and C65, as first drawn; ten_ten = chosen)
 as_is            best coil 61.0 nH: match [14.2 14.7 13.9] dB loss [0.48 0.48 0.54] harm [40. 41. 60.]; 5% parts: match typ 12.3, worst tenth 10.2
 no_C65           best coil 56.0 nH: match [19.  19.3 19.1] dB loss [0.3  0.31 0.33] harm [34. 35. 54.]; 5% parts: match typ 18.4, worst tenth 14.3
 no_C65_C70_12    best coil 55.0 nH: match [25.4 26.2 25.6] dB loss [0.24 0.25 0.26] harm [33. 34. 53.]; 5% parts: match typ 21.4, worst tenth 17.6

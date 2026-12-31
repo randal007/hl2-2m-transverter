@@ -1,8 +1,8 @@
 """Voltage, current and heat in the 50 W output filter, for a good load and for any bad antenna.
-C64+C65 | L16 | C66+C67+C68 | L17 | C69+C70, values from the schematic. Coil Q 180, capacitor Q 600.
+C64+C65 (plus about 5 pF of the module's output pad) | L16 | C66+C67+C68 | L17 | C69+C70, values from the schematic. Coil Q 180, capacitor Q 600.
 The module is taken as a 50 ohm source set for the forward power; the SWR trip is ignored.  uv run --with numpy python stress.py"""
 import numpy as np
-f=146e6; w=2*np.pi*f; C=[30e-12,48e-12,30e-12]; L=68e-9; ns=(2,3,2)
+f=146e6; w=2*np.pi*f; C=[25e-12,48e-12,30e-12]; L=60e-9; ns=(2,3,2)
 yc=[1j*w*c+w*c/600 for c in C]; zl=1j*w*L+w*L/180
 def run(P,G):
     Zl=50*(1+G)/(1-G) if abs(1-G)>1e-6 else 1e9; E=2*np.sqrt(P*50); Yl=1/Zl

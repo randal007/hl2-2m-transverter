@@ -115,13 +115,13 @@ def bias():
     return '<figure class="chart"><div class="two">'+''.join(o)+'</div></figure>'
 def levels():
     o=''
-    for t,P,c,y,yt in(('Transmit, radio at full drive (dBm)',[('Radio RF1',17),('After pad',-10),('Mixer U1',-15),('Filter 1',-17),('Amp U2',8),('Filter 2, pad',-5),('Amp U3',20),('Drive, J9',18),('Module U7',47.4),('Antenna',47)],'c2',(-25,60),(-20,0,20,40)),
-      ('Receive, an S9 signal of −93 dBm (dBm)',[('Antenna',-93),('Relays, filter',-93.5),('Amp U4',-68.5),('Filter 3',-70.3),('Mixer U5',-75.4),('RX OUT',-79)],'c1',(-100,-55),(-100,-80,-60))):
+    for t,P,c,y,yt in(('Transmit, radio at full drive (dBm)',[('Radio RF1',17),('After pad',-9.8),('Mixer U1',-15.4),('Filter 1',-17.6),('Amp U2',6.6),('Filter 2, pad',-7.1),('Amp U3',17),('Drive, J9',15.2),('Module U7',47.4),('Antenna',47)],'c2',(-25,60),(-20,0,20,40)),
+      ('Receive, an S9 signal of −93 dBm (dBm)',[('Antenna',-93),('Relays, filter',-93.5),('Amp U4',-69.3),('Filter 3',-71.5),('Mixer U5',-77.3),('RX OUT',-80.7)],'c1',(-100,-55),(-100,-80,-60))):
         n=len(P); a=Ch(940,230,(-.4,n-.6),y,[],yt,'',t,(46,14,34,34)); a.line([(i,v) for i,(_,v) in enumerate(P)],c)
         for i,(s,v) in enumerate(P):
             a.dot(i,v,c); a.lab(i,v,('+' if v>0 else '')+nice(round(v)),0,-10); a.o.append(f'<text class="ax" x="{a.X(i):.1f}" y="{a.h-12}" text-anchor="middle">{s}</text>')
         o+=a.svg(t).replace('min-width:520px','min-width:840px')
-    return f'<figure class="chart">{o}<figcaption>Calculated. Expect to be within 2 or 3 dB at each point. U3 and the module are close to their limits, so their levels flatten off there.</figcaption></figure>'
+    return f'<figure class="chart">{o}<figcaption>Calculated. Expect to be within 2 or 3 dB at each point. The spread between parts can move the drive at J9 between +13 and +17.</figcaption></figure>'
 def timing():
     X=lambda s,t:(165 if s==0 else 560)+t*6.2
     R=[('PTT',[(0,0,0,0)],None)]

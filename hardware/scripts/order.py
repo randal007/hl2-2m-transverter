@@ -9,14 +9,16 @@ O = 'order'; os.makedirs(O, exist_ok=True)
 # None = not sold or none in stock there
 L = [
  ('8.2 pF C0G 0805', 'C1 C10 C16 C25 C36 C45', 6, 10, 'C0805C829D5GACTU', ('399-C0805C829D5GACTUCT-ND', 27356, .50, .284), ('80-C0805C829D5G', 24994, .33, .189), ''),
- ('15 pF C0G 0805', 'C2 C8 C17 C23 C37 C43', 6, 10, 'C0805C150J5GACTU', ('399-C0805C150J5GACTUCT-ND', 22902, .24, .134), ('80-C0805C150J5GAC', 27343, .13, .072), ''),
+ ('12 pF C0G 0805', 'C2 C8 C17 C23 C37 C43', 6, 10, 'C0805C120J5GACTU', ('399-C0805C120J5GACTUCT-ND', 116293, .26, .138), None, 'Mouser not checked'),
+ ('15 pF C0G 0805', 'C5 C20 C40', 3, 5, 'C0805C150J5GACTU', ('399-C0805C150J5GACTUCT-ND', 22902, .24, .134), ('80-C0805C150J5GAC', 27343, .13, .072), ''),
  ('2.4 pF C0G 0805', 'C4 C7 C19 C22 C39 C42', 6, 10, '08051A2R4CAT2A', ('478-10821-1-ND', 7492, .39, .39), ('581-08051A2R4CAT2A', 8468, .26, .149), "DigiKey's price for 10 wasn't shown, so its price for 1 is used"),
  ('68 pF C0G 0805', 'C46 C47', 2, 3, 'C0805C680J5GACTU', ('399-C0805C680J5GACTUCT-ND', 10008, .29, .16), ('80-C0805C680J5G', 38451, .12, .071), ''),
  ('39 pF C0G 0805', 'C49', 1, 2, 'C0805C390J5GACTU', ('399-C0805C390J5GACTUCT-ND', 24894, .53, .303), ('80-C0805C390J5G', None, .12, .068), "Mouser's stock read as 7,507 once and 0 once"),
  ('10 pF C0G 0805', 'C91 C92', 2, 3, 'C0805C100J5GACTU', ('399-C0805C100J5GAC7800CT-ND', 120477, .21, .114), ('80-C0805C100J5G', 240311, .11, .061), ''),
  ('1 nF X7R 0805', 'C99', 1, 2, 'C0805C102K5RACTU', ('399-C0805C102K5RACTUCT-ND', 729527, .24, .132), ('80-C0805C102K5R', 134233, .19, .109), 'Only for the drive test'),
  ('Trimmer 3-10 pF', 'C3 C6 C9 C18 C21 C24 C38 C41 C44', 9, 10, 'SGC3S100', ('2447-SGC3S100CT-ND', 8283, 2.78, 1.86), None, '10 cost less than 9'),
- ('15 pF 500 V high-Q 1111', 'C64 C65 C66 C67 C69 C70', 6, 10, 'GQM22M5C2H150JB01L', ('490-5510-1-ND', 47, 2.09, 1.356), None, '10 cost less than 7. Only 47 left at DigiKey'),
+ ('10 pF 500 V high-Q 1111', 'C64 C65', 2, 3, 'GQM22M5C2H100JB01L', ('490-5508-1-ND', 2459, 1.97, 1.279), None, 'Mouser not checked'),
+ ('15 pF 500 V high-Q 1111', 'C66 C67 C69 C70', 4, 5, 'GQM22M5C2H150JB01L', ('490-5510-1-ND', 47, 2.09, 1.356), None, 'Only 47 left at DigiKey'),
  ('18 pF 500 V high-Q 1111', 'C68', 1, 2, 'GQM22M5C2H180JB01L', ('490-5511-1-ND', 1581, 2.09, 1.356), ('81-GQM22M5C2H180JB1L', 703, 1.39, .901), ''),
  ('1000 uF 25 V', 'C54', 1, 1, 'EEU-FC1E102', ('P10278-ND', 7041, 2.24, 1.448), ('667-EEU-FC1E102', 9, 1.49, .943), 'Mouser had 9 left'),
  ('22 uF 35 V', 'C63', 1, 1, 'EEU-FC1V220', ('P11230-ND', 711, .62, .381), ('667-EEU-FC1V220', 6236, .39, .186), 'Leads 2.0 mm apart, holes 2.5 mm: spread them slightly'),

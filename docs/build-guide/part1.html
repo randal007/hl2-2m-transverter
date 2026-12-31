@@ -8,7 +8,7 @@
 
 <p>Each expected value says where it came from:</p>
 <ul class="legend">
-<li><b class="src calc">calc</b> worked out or simulated from the values on the schematic, with ideal layout</li>
+<li><b class="src calc">calc</b> worked out or simulated from the values on the schematic. The filter figures also include the board's own copper</li>
 <li><b class="src data">data</b> from the part maker's datasheet</li>
 <li><b class="src rule">rule</b> a workshop rule of thumb, or a sensible limit I chose</li>
 </ul>
@@ -17,7 +17,7 @@
 <h2 id="safety">Stay safe</h2>
 <ul class="plain">
 <li><b>RF burns.</b> 50 W at 144 MHz burns skin and nerves, and you may not feel it until afterwards. Never touch the output side, or lean over it, while the transmitter is keyed.</li>
-<li><b>The power switch doesn't disconnect the amplifier.</b> It only switches the low-power circuits. The module's 13.8 V stays on, so unplug the supply before you reach in.</li>
+<li><b>The power switch doesn't disconnect the amplifier.</b> It only switches the low-power circuits. The module's 13.8 V stays on, so unplug the supply before you reach in. Plug in with the supply <em>switched off</em>, then switch it on: plugging into a live supply makes a spike of up to about 16 V at the module, and nearly 18 V in the worst case tried <b class="src calc">calc</b>. The module's limit is 17 V <b class="src data">data</b>.</li>
 <li><b>High current.</b> A 13.8 V supply won't shock you, but 15 A will melt a tool or a ring. Take rings and watches off, and use the 15 A fuse at the supply end every time.</li>
 <li><b>Hot metal.</b> The heatsink and the metal near the module can reach 75 °C.</li>
 <li><b>Static.</b> The amplifier chips and the power module are easily killed by it. Wear a wrist strap, or touch grounded metal before you touch them.</li>
@@ -66,7 +66,7 @@
 <p>A mixer multiplies two signals. Feed it 28 and 116 MHz and out come the <b>sum</b> (144) and the <b>difference</b> (88). You always get both, plus some leftovers, so a filter must follow to keep the one you want. The strong, steady 116 MHz signal is called the <b>local oscillator</b>, or LO.</p>
 
 <h3>6. The image</h3>
-<p>Mixers work both ways. On receive, 144 − 116 = 28, but 116 − 88 = 28 as well. So a signal at 88 MHz would land right on top of 144 MHz. That's the bottom of the FM broadcast band, with very strong stations. The band-pass filter ahead of the receive mixer has to knock that down hard: about 77 dB here <b class="src calc">calc</b>.</p>
+<p>Mixers work both ways. On receive, 144 − 116 = 28, but 116 − 88 = 28 as well. So a signal at 88 MHz would land right on top of 144 MHz. That's the bottom of the FM broadcast band, with very strong stations. The band-pass filter ahead of the receive mixer has to knock that down hard: about 74 dB here <b class="src calc">calc</b>.</p>
 
 <h3>7. Harmonics</h3>
 <p>Any amplifier working hard also makes signals at two, three and more times its frequency. For 144 MHz that's 288 and 432 MHz. They would interfere with other people, so a low-pass filter after the power amplifier removes them.</p>

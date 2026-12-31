@@ -2,7 +2,7 @@
 with the ground plane under the board as a mirror).  uv run --with numpy python coils.py"""
 import numpy as np
 MU=4e-7*np.pi
-FC=dict(d=5.,w=.8,n=3,l=5.); OC=dict(d=6.,w=1.2,n=4,l=9.)         # filter coil, output coil: inside dia, wire, turns, length, mm
+FC=dict(d=5.,w=.8,n=3,l=5.); OC=dict(d=6.,w=1.2,n=4,l=10.)         # filter coil, output coil: inside dia, wire, turns, length, mm
 GND=-1.5                                                          # ground plane below the board's top, mm
 def path(c,x=0,y=0,rot=0,seg=36):
     """wire centre line from pad 1 to pad 2, mm. Coil axis runs from pad 1 to pad 2, along +x at rotation 0"""

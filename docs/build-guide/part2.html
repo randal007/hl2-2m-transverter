@@ -5,8 +5,9 @@
 
 @@AREA power|Supply|J4 F1 D3 C54 C55 R18 F2 SW1 C57 U6 C56@@
 <p><b>What it is.</b> The way 13.8 V gets in, and the 5 V supply made from it.</p>
-<p><b>How it works.</b> Power comes in at the Powerpole J4 and through a 15 A car-type fuse, F1. D3 is a clamp: if the leads are ever reversed it conducts hard and blows the fuse. It also soaks up spikes. C54, the big capacitor, holds the voltage steady when the transmitter suddenly takes 10 A.</p>
+<p><b>How it works.</b> Power comes in at the Powerpole J4 and through a 15 A car-type fuse, F1. D3 is a clamp: if the leads are ever reversed it conducts hard and holds the voltage under about 2 V, which is meant to spare everything after it. It also soaks up spikes. C54, the big capacitor, holds the voltage steady when the transmitter suddenly takes 10 A.</p>
 <p>R18 is a tiny resistor, 0.002 ohm. All the current flows through it, so the voltage across it tells you the current: 1 mV is 0.5 A. After it the path splits. The heavy branch, <code>VMOD</code>, goes straight to the power module. The light branch goes through the 2 A fuse F2 and the front switch SW1 to become <code>+12V</code>. U6, a 7805 regulator, turns that into a clean 5 V.</p>
+<p><b>Check the polarity every time you make up a lead.</b> With the leads reversed, only a supply that can give well over 15 A will blow the fuse. A smaller one just heats D3, at about 9 to 14 W, until you unplug it <b class="src calc">calc</b>.</p>
 <p><b>Remember.</b> SW1 doesn't switch the power module. The clamp D3 doesn't protect against a supply set too high: it starts to conduct near 18 V, and the module's limit is 17 V <b class="src data">data</b>. Keep the supply at 13.8 V and never above 15.</p>
 @@END@@
 
@@ -38,9 +39,10 @@
 @@AREA bpf1|Filter 1 (transmit)|C1 C2 C3 L1 C4 C5 C6 L2 C7 C8 C9 L3 C10@@
 <p><b>What it is.</b> A <b>three-resonator band-pass filter</b>. Filters 2 and 3 are the same circuit.</p>
 <p><b>How it works.</b> Each resonator is a 39 nH coil beside a fixed capacitor and a trimmer. The three are like three swings, joined by weak springs, the 2.4 pF capacitors. Only a push at the right rhythm gets through all three. The 8.2 pF capacitors at the ends match the filter to 50 ohms.</p>
+<p><b>Why 12 and 15 pF?</b> The board's own copper works as a few more picofarads beside each coil. The fixed capacitors are that much smaller, so the trimmers end up a little below half way and can still move both ways.</p>
 <p><b>Why three resonators?</b> The 116 MHz leak is only 28 MHz below the band. One resonator can't reject something that close without also losing the signal. Three together give a flat top and steep sides.</p>
-<div class="tw"><table class="num"><thead><tr><th>At</th><th>Loss</th><th></th></tr></thead><tbody><tr><td>144 to 148 MHz</td><td>1.8 dB</td><td>what you want</td></tr><tr><td>116 MHz</td><td>46 dB</td><td>oscillator leak</td></tr><tr><td>88 MHz</td><td>77 dB</td><td>the unwanted sideband</td></tr></tbody></table></div>
-<p class="cap">All simulated from the schematic's values. A NanoVNA can't usually see past 60 to 70 dB.</p>
+<div class="tw"><table class="num"><thead><tr><th>At</th><th>Loss</th><th></th></tr></thead><tbody><tr><td>144 to 148 MHz</td><td>1.9 dB</td><td>what you want</td></tr><tr><td>116 MHz</td><td>46 dB</td><td>oscillator leak</td></tr><tr><td>88 MHz</td><td>74 dB</td><td>the unwanted sideband</td></tr></tbody></table></div>
+<p class="cap">All simulated, with the board's own copper included. A NanoVNA can't usually see past 60 to 70 dB.</p>
 @@END@@
 
 @@AREA amp1|Transmit amplifier 1|C11 U2 L4 C12 C13 C14 C15@@
@@ -55,23 +57,24 @@
 @@END@@
 
 @@AREA driver|Driver amplifier and test socket|U3 L8 C26 C27 C28 C29 C30 R7 R8 R9 C99 J9 C59@@
-<p><b>What it is.</b> U3, a second PGA-103+, makes the +17 to +18 dBm that the power module needs. R7, R8 and R9 are a small 1.8 dB attenuator that steadies the load.</p>
-<p><b>Why it stops near the limit.</b> The PGA-103+ runs out of breath at about +20 to +21 dBm <b class="src data">data</b>. The power module's absolute limit is +20 dBm (100 mW) <b class="src data">data</b>. So the two are close, and that's the reason for the DRIVE TEST socket.</p>
+<p><b>What it is.</b> U3, a second PGA-103+, makes the drive for the power module: about +15 dBm with typical parts, and +13 to +17 with the spread between parts <b class="src calc">calc</b>. R7, R8 and R9 are a small 1.8 dB attenuator that steadies the load.</p>
+<p><b>Why it stops near the limit.</b> The PGA-103+ runs out of breath at about +20 to +21 dBm <b class="src data">data</b>. The power module's absolute limit is +20 dBm (100 mW) <b class="src data">data</b>. A normal Hermes Lite 2 can't push it that far, but a stronger signal into J1 could. That's the reason for the DRIVE TEST socket.</p>
 @@SCH drive@@
 <p><b>DRIVE TEST (J9).</b> A tiny coax socket at the module's input. Fit C99 and you can measure the drive into 50 ohms before the expensive module goes in. <b>Take C99 off before you fit the module.</b> With both connected, the drive would split in two and neither would be right.</p>
 @@END@@
 
-@@AREA pa|Power module|U7 C60 C61 C62 C63@@
+@@AREA pa|Power module|U7 C60 R58 C61 C62 C63@@
 <p><b>What it is.</b> U7, a Mitsubishi RA80H1415M1. It's a two-stage amplifier in one metal-backed block, made for car radios. The design runs it at 50 W, well below its 80 W rating.</p>
 <p><b>How it works.</b> Drive goes in on lead 1. Lead 2, <code>VGG</code>, is the gate bias: at 0 V the module is off, it starts to wake near 3 V, and it gives about 50 W near 4.4 V with 50 mW of drive <b class="src data">data</b>. Lead 3 is the 13.8 V supply. Lead 4 is the output. The capacitors beside leads 2 and 3 short out any RF on the supply leads, which stops the module from oscillating.</p>
+<p><b>R58 is a safety part.</b> This 4.7 k resistor joins lead 2 to ground right at the module. If RV1's ground end or the long track from it ever opens, R58 is meant to pull the gate down so that the bias still goes off. Without it, that one fault would leave the bias on and neither heat cutoff could stop it <b class="src calc">calc</b>.</p>
 <p><b>The base is its only ground.</b> All the return current, both the 10 A of DC and the RF, goes through the metal base. Two copper strips under its screws join the base to the board. Leave them out and it's likely to give low power, wrong SWR readings or oscillation.</p>
 <p><b>Heat.</b> At 50 W out it takes about 130 W in, so around 80 W turns to heat. That's why the module sits on a metal block against the big heatsink.</p>
 @@END@@
 
 @@AREA lpf|Output filter|C64 C65 L16 C66 C67 C68 L17 C69 C70@@
 <p><b>What it is.</b> A <b>five-element low-pass filter</b>. It passes 2 m and removes the harmonics.</p>
-<p><b>How it works.</b> Two coils in line and three groups of capacitors to ground. Above about 165 MHz the coils block more and more, and the capacitors short more and more to ground.</p>
-<div class="tw"><table class="num"><thead><tr><th>At</th><th>Loss</th><th></th></tr></thead><tbody><tr><td>144 to 148 MHz</td><td>0.4 dB</td><td>about 4 W of the 50</td></tr><tr><td>288 MHz</td><td>36 dB</td><td>2nd harmonic</td></tr><tr><td>432 MHz</td><td>56 dB</td><td>3rd harmonic</td></tr></tbody></table></div>
+<p><b>How it works.</b> Two coils in line and three groups of capacitors to ground. Above about 165 MHz the coils block more and more, and the capacitors short more and more to ground. C64 and C65 are smaller than the rest because the module's big output pad already adds about 5 pF there.</p>
+<div class="tw"><table class="num"><thead><tr><th>At</th><th>Loss</th><th></th></tr></thead><tbody><tr><td>144 to 148 MHz</td><td>0.3 dB</td><td>3 to 4 W of the 50</td></tr><tr><td>288 MHz</td><td>37 dB</td><td>2nd harmonic</td></tr><tr><td>432 MHz</td><td>57 dB</td><td>3rd harmonic</td></tr></tbody></table></div>
 <p>The module's own harmonics are at least 35 dB down <b class="src data">data</b>, so the total should be better than 70 dB.</p>
 <p><b>Why special capacitors.</b> Around an amp of RF flows through these. Ordinary ceramic capacitors would overheat, so these are high-Q, 500 V parts. Several share the work in parallel.</p>
 @@END@@
@@ -103,7 +106,7 @@
 @@AREA rxmix|Receive mixer and 28 MHz output|U5 C46 L13 C47 R10 R11 R12 J2@@
 <p><b>What it is.</b> U5 shifts 144 MHz down to 28 MHz. A low-pass filter and a 3 dB attenuator follow.</p>
 <p><b>How it works.</b> It's the same mixer chip as in the transmitter, used the other way round. C46, L13 and C47 form a <b>three-element low-pass filter</b> that keeps the 28 to 32 MHz result and drops the 116 MHz leak by about 27 dB. R10, R11 and R12 make sure the mixer sees 50 ohms at every frequency. Without that, reflections go back into the mixer and make spurious signals.</p>
-<p>From the antenna to RX OUT the whole receive path has about 14 dB of gain <b class="src calc">calc</b>: enough to lift 2 m signals above the radio's own noise, but not so much that strong ones overload it.</p>
+<p>From the antenna to RX OUT the whole receive path has about 12 dB of gain <b class="src calc">calc</b>: enough to lift 2 m signals above the radio's own noise, but not so much that strong ones overload it.</p>
 @@END@@
 
 @@AREA seq|Sequencer|Q4 R28 R29 D8 C75 R30 Q5 D9 D10 R31 C76@@
@@ -116,7 +119,7 @@
 
 @@AREA bias|Module bias|Q6 Q7 Q8 R32 SW2 RV1 C77@@
 <p><b>What it is.</b> The switch and the adjuster for the power module's gate voltage. Anything that wants to stop the transmitter does it here.</p>
-<p><b>How it works.</b> Q6 and Q7 are in series, like two switches in a row. Both must be on: Q6 says "the relays have moved" and Q7 says "the temperature is fine". Then Q8 passes 5 V through SW2 to the trimmer RV1. You set RV1 once, and its wiper is <code>VGG</code>.</p>
+<p><b>How it works.</b> Q6 and Q7 are in series, like two switches in a row. Both must be on: Q6 says "the relays have moved" and Q7 says "the temperature is fine". Then Q8 passes 5 V through SW2 to the trimmer RV1. You set RV1 once, and its wiper is <code>VGG</code>. R58, beside the module, holds that line at 0 V if RV1 or its track ever fails.</p>
 <p>SW2 is a plain thermal switch bolted to the heatsink. It opens at 85 °C and cuts the bias with no help from any chip. That's the backup if the main temperature circuit ever fails.</p>
 @@END@@
 
@@ -152,7 +155,7 @@
 @@END@@
 
 <h3 id="shield">The shield</h3>
-<p>From the first filter to the antenna the transmitter has about 65 dB of gain: a few million times. If one millionth of the output leaked back to the input, the whole thing would oscillate. A copper box over the small-signal side stops that leak. Every wire that crosses under its wall runs inside the board, between two ground layers.</p>
+<p>From the first filter to the antenna the transmitter has about 65 dB of gain: a few million times. If one millionth of the output leaked back to the input, the whole thing would oscillate. A copper box over the small-signal side is there to stop that leak. Without it the margin is only about 14 dB <b class="src calc">calc</b>, so never run the module with the lid off. Every wire that crosses under its wall runs inside the board, between two ground layers.</p>
 <h3>Signal levels, stage by stage</h3>
 <p>If you ever get lost, come back to these two charts. Measure at a point, compare, and you'll know which side of it the fault is on.</p>
 @@LEVELS@@

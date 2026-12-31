@@ -1,11 +1,11 @@
 partdown 3
-part "Output coil, 68 nH" {
+part "Output coil, 60 nH" {
   material "Enamelled copper" (density: 8900 kg/m3)
   color "#c0662c"
   made by "hand winding"
-  designation "4 turns 1.2 mm wire, 6 mm inside, 9 mm long"
+  designation "4 turns 1.2 mm wire, 6 mm inside, 10 mm long"
   param inside = 6 mm in 5..7 mm "Inside diameter"
-  param long = 9 mm in 7..12 mm "Length"
+  param long = 10 mm in 7..12 mm "Length"
   let wire = 1.2 mm
   // why: the turns clear the board by 0.7 mm. The filter capacitors sit in the gap between the two coils.
   let rise = inside / 2 + wire * 1.5 + 0.1 mm
