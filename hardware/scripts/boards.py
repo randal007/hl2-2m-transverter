@@ -1,4 +1,7 @@
 from gen import *
+# (net, label on the board): meter pads first, then the scope's
+TEST_PADS=[('+12V','+12V'),('+5V','+5V'),('5V_TX','5V TX'),('5V_RX','5V RX'),('3V3_X','3V3'),('VGG','VGG'),('SENSE','TEMP'),('VIN_F','I+'),('VMOD','I-'),
+ ('PTT_N','PTT'),('TX_ON','TX ON'),('SEQ','SEQ'),('BIAS_EN','BIAS EN'),('COIL_N','COIL'),('GND','GND'),('GND','GND'),('GND','GND'),('GND','GND')]
 COIL='39 nH air'
 FP['L']='tv:AirCoil_39nH'
 SMAFP='Connector_Coaxial:SMA_Amphenol_132289_EdgeMount'
@@ -208,7 +211,7 @@ s.add('D_H',36,100,'SS14','Diode_SMD:D_SMA'); s.w((38,100),(44,100)); s.lab(44,1
 s.ox=0
 
 # ---- added for the layout (kept at the end so earlier reference numbers don't move)
-s.ox=200
+s.ox,s.oy=100,170
 # RX input low-pass, 300 MHz Butterworth: keeps 2.4 GHz Wi-Fi out of the wideband RX amplifier U4
 s.txt(84,6,'RX INPUT LOW-PASS: 300 MHz, keeps Wi-Fi out of U4',2.0)
 s.lab(84,14,'RX_K2',True); x=s.row(84,14,[('w',2),('p','C','10p'),('w',3),('s','L','56n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','10p'),('w',3)]); s.lab(x,14,'RX_IN')
@@ -216,7 +219,19 @@ s.lab(84,14,'RX_K2',True); x=s.row(84,14,[('w',2),('p','C','10p'),('w',3),('s','
 s.txt(84,26,'RF BYPASS AT THE XIAO PINS',2.0)
 for k,n in enumerate(('INHIBIT','FAN_FORCE','MON_TX','MON_SEQ','MON_BIAS')):
     x0=86+8*k; s.lab(x0,32,n); s.add('C_V',x0,34,'100p'); s.gnd(x0,36)
-s.ox=0
+# ---- added after the board review (2026-12-30)
+s.txt(134,26,'RF BYPASS AT THE SWR COMPARATOR, U8 PIN 2',2.0)
+s.lab(136,32,'VREF'); s.add('C_V',136,34,'1n'); s.gnd(136,36)
+# Drive test socket: C99 is fitted only for a test, before the module is in. With the module in, take C59 off first, so the
+# drive goes to one place at a time.
+s.txt(84,46,'DRIVE TEST SOCKET: fit C99 only for a test with no module. If the module is in, take C59 off first',2.0)
+s.lab(84,52,'TX_DRV',True); s.w((84,52),(86,52)); s.add('C_H',88,52,'1n',dnp=True); s.w((90,52),(92,52)); s.add('SMA_R',95,52,'DRIVE TEST U.FL','Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical'); s.gnd(95,55)
+# Bare test pads. Scope signals have a ground pad beside them for a short ground spring.
+s.txt(84,64,'TEST PADS: 1.5 mm bare copper, nothing to fit',2.0)
+TP='TestPoint:TestPoint_Pad_D1.5mm'
+for k,(n,v) in enumerate(TEST_PADS):
+    x0,y0=86+8*(k%8),70+7*(k//8); s.add('TP',x0,y0,v,TP); s.w((x0,y0),(x0,y0+1)); s.gnd(x0,y0+1) if n=='GND' else s.lab(x0,y0+1,n)
+s.ox=s.oy=0
 
 
 if __name__=='__main__':

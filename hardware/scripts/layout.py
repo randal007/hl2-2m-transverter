@@ -50,7 +50,7 @@ RF_mW = ['/LO_TX', '/LO_RX', '/RX_IN', '/RX_K2', '/TX_A', '/TX_DRV', 'Net-(C1-Pa
          'Net-(C10-Pad2)', 'Net-(C16-Pad2)', 'Net-(C22-Pad2)', 'Net-(C25-Pad2)', 'Net-(C26-Pad1)', 'Net-(C30-Pad2)',
          'Net-(C35-Pad2)', 'Net-(C36-Pad2)', 'Net-(C42-Pad2)', 'Net-(C47-Pad1)', 'Net-(C48-Pad2)', 'Net-(J1-In)',
          'Net-(J2-In)', 'Net-(J3-In)', 'Net-(K2-NO_A)', 'Net-(U1-IF)', 'Net-(U1-RF)', 'Net-(U2-IN)', 'Net-(U3-IN)',
-         'Net-(U4-IN)', 'Net-(U5-IF)', 'Net-(U5-RF)', 'Net-(U7-RF_IN)', 'Net-(U2-OUT{slash}5V)', 'Net-(U3-OUT{slash}5V)',
+         'Net-(U4-IN)', 'Net-(U5-IF)', 'Net-(U5-RF)', 'Net-(U7-RF_IN)', 'Net-(J9-In)', 'Net-(U2-OUT{slash}5V)', 'Net-(U3-OUT{slash}5V)',
          'Net-(U4-OUT{slash}5V)', '/RX_RF']
 RF_50W = ['Net-(U7-RF_OUT)', 'Net-(C66-Pad1)', 'Net-(DC1-IN)', 'Net-(DC1-OUT)', 'Net-(J7-In)']
 POWER15 = ['/VIN_F', '/VMOD', 'Net-(F1-Pad1)', 'Net-(J4-+)']
@@ -249,6 +249,13 @@ put('C82', 130.2, 122.8, 0); put('L18', 125.0, 119.2, 0); put('C83', 125.0, 122.
 put('Q14', 113.0, 119.6, 0); put('Q9', 118.0, 119.6, 0); put('R57', 113.0, 123.2, 0)
 # PTT input filter beside the RCA jack
 put('R19', 60.5, 138.5, 90); put('C58', 60.5, 142.4, 90)
+# Added after the board review (2026-12-30). C81 sits 0.5 mm further right, so its +12V via fits between it and U10.
+put('C81', 81.05, 32.4, 0)
+put('C98', 24.75, 11.3, 270)                 # 1 nF right at U8's SWR input
+put('C99', 75.3, 74.45, 180); put('J9', 70.9, 74.45, 180)     # drive test socket, left of C59
+for r, x, y in [('TP1', 73.0, 90.5), ('TP2', 85.0, 24.9), ('TP3', 17.0, 12.5), ('TP4', 21.5, 6.5), ('TP5', 93.5, 17.5), ('TP6', 85.0, 71.0),
+                ('TP7', 81.5, 35.5), ('TP8', 97.5, 77.25), ('TP9', 104.3, 77.2), ('TP10', 10.5, 12.5), ('TP11', 31.5, 6.5), ('TP12', 28.0, 6.5),
+                ('TP13', 85.0, 30.5), ('TP14', 24.5, 6.5), ('TP15', 13.8, 12.5), ('TP16', 38.6, 4.6), ('TP17', 85.0, 27.7), ('TP18', 87.7, 71.4)]: put(r, x, y)
 STAGE = (BOARD['w'] + 15, 0)               # parts not placed yet wait to the right of the board
 
 # ---- helpers ------------------------------------------------------------------------------------

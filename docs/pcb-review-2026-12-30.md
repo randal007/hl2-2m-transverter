@@ -2,6 +2,15 @@
 
 A desk review of the board file, schematic and factory files. Nothing has been built or measured. It doesn't replace the review by someone with RF power experience.
 
+## Done since (2026-12-30, owner approved)
+- **1:** the two copper strips are in the 3D model, its build steps and `hardware/README.md`. They are parts to fit, not board copper, so nothing on the board stops you forgetting them.
+- **2:** all 62 vias moved out of machine-fitted pads. A re-check of the finished board found none left.
+- **5:** GATE_FAN now runs mostly on In2 and round the right side. Its top-layer pieces stay at least 3.3 mm from the 50 W copper. On In2 it still crosses under the module's output, with the In1 ground between.
+- **6:** C98, 1 nF, sits at U8 pin 2.
+- **7:** labels moved so none overlap, and plain names added. Q10, C79, C86, C93, C96, C97, R20 and Q6 have no printed label, for lack of room: JLCPCB fits all eight. R36 to R40 and R41 to R45 are two columns with only the ends labelled. The 64 silkscreen warnings left are footprint outlines, not text.
+- **Test points:** 18 pads (TP1 to TP18) and the DRIVE TEST socket J9 are on the board.
+- **Still for you to do:** 3 and 4 when ordering, 8 and 9 when building.
+
 ## Fix before ordering or building
 
 **1. The amplifier module has no short ground path to the board.**
@@ -41,7 +50,7 @@ They ask for 2.5 mm from part to edge. Q10 is 0.7 mm, C85 1.1, D12 1.2, and seve
 ## Couldn't check
 The real case, Powerpole and power switch. How the coils couple to each other. Whether the RF field upsets the LM35 or the comparators. JLCPCB's current list of Basic parts.
 
-## Test points (proposed, not on the board)
+## Test points (on the board since 2026-12-30)
 
 **Meter:** small bare round pads, labelled, each on a track that already exists. They cost nothing. +12V, +5V, 5V_TX, 5V_RX, 3V3, VGG, SENSE (10 mV per C), and the two sides of the shunt R18, where 1 mV is 0.5 A.
 
@@ -55,6 +64,6 @@ The real case, Powerpole and power switch. How the coils couple to each other. W
 | 3, receive | U4 pad 3 | U5 pad 3 |
 | Output filter and relay, module not fitted, relay energised | U7 pad 4 | antenna jack |
 
-**RF tap:** one U.FL socket at the module's input, chosen by where the 1 nF capacitor C59 is soldered: one spot feeds the module, the other feeds the socket. It gives a clean 50 ohm point to check the drive before the module goes in and to peak the transmit filters later. There is free space just left of C59, and unfitted it costs nothing. An SMA there would need a cable through the box or a hole in the shield.
+**RF tap:** one U.FL socket, J9, at the module's input, fed through C99 (1 nF, normally left off). Before the module goes in, fit C99 and check the drive there into 50 ohms; C59 can stay on. Take C99 off before fitting the module. To test with the module in place, take C59 off first. An SMA there would need a cable through the box or a hole in the shield.
 
 **No tap on the 50 W line.** It would be a second way out for the transmitter's power and would disturb the line. Use the antenna jack with a 50 W dummy load and an external 40 dB tap or attenuator. Never connect a NanoVNA, TinySA or scope straight to it while transmitting. The built-in coupler already gives forward and reflected readings on J6.

@@ -1,0 +1,17 @@
+partdown 3
+part "Module ground strip" {
+  material "Copper" (density: 8960 kg/m3)
+  color "#c87547"
+  made by cut then bend
+  // why: the module's metal base is its only ground. A short, wide strip on each side is meant to join it straight to the board's ground, beside the leads.
+  param wide = 8 mm in 6..8 mm "Width"
+  param sheet = 0.3 mm in 0.2..0.5 mm "Copper thickness"
+  // One end goes under the module's screw. The other lies on the bare ground pad, half a millimetre higher.
+  sketch side_plan on yz(0 mm - wide / 2) { side = stroke([[4 mm, sheet / 2], [-9.2 mm, sheet / 2], [-10.6 mm, 0.6 mm + sheet / 2], [-17.5 mm, 0.6 mm + sheet / 2]], width: sheet) }
+  strip = extrude(side_plan, wide)
+  param aside = -0.6 mm in -1..1 mm "Hole off centre"
+  sketch hole_plan on xy { hole = circle(d: 3.4 mm, center: [aside, 0]) }
+  screw_hole = cut(hole_plan, both: true, depth: 3 mm)
+  frame seat = place(origin: [aside, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [aside, 0, sheet], z: [0, 0, 1])
+}

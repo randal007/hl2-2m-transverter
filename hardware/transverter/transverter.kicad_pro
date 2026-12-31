@@ -237,6 +237,10 @@
       },
       {
         "netclass": "RF_mW",
+        "pattern": "Net-(J9-In)"
+      },
+      {
+        "netclass": "RF_mW",
         "pattern": "Net-(U2-OUT{slash}5V)"
       },
       {

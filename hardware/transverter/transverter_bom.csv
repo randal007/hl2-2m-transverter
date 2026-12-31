@@ -9,7 +9,7 @@ Qty,Value,References,Footprint
 9,39 nH air,L1 L2 L3 L5 L6 L7 L10 L11 L12,tv:AirCoil_39nH
 6,2.4p,C4 C7 C19 C22 C39 C42,Capacitor_SMD:C_0805_2012Metric
 5,20p,C5 C20 C40 C50 C51,Capacitor_SMD:C_0805_2012Metric
-7,1n,C11 C15 C26 C30 C31 C35 C59,Capacitor_SMD:C_0805_2012Metric
+9,1n,C11 C15 C26 C30 C31 C35 C59 C98 C99,Capacitor_SMD:C_0805_2012Metric
 3,PGA-103+,U2 U3 U4,Package_TO_SOT_SMD:SOT-89-3
 3,470n,L4 L8 L9,Inductor_SMD:L_0805_2012Metric
 8,100p,C12 C27 C32 C93 C94 C95 C96 C97,Capacitor_SMD:C_0805_2012Metric
@@ -91,3 +91,19 @@ Qty,Value,References,Footprint
 1,JP,SW3,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
 2,10p,C91 C92,Capacitor_SMD:C_0805_2012Metric
 1,56n,L20,Inductor_SMD:L_0805_2012Metric
+1,DRIVE TEST U.FL,J9,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical
+1,+12V,TP1,TestPoint:TestPoint_Pad_D1.5mm
+1,+5V,TP2,TestPoint:TestPoint_Pad_D1.5mm
+1,5V TX,TP3,TestPoint:TestPoint_Pad_D1.5mm
+1,5V RX,TP4,TestPoint:TestPoint_Pad_D1.5mm
+1,3V3,TP5,TestPoint:TestPoint_Pad_D1.5mm
+1,VGG,TP6,TestPoint:TestPoint_Pad_D1.5mm
+1,TEMP,TP7,TestPoint:TestPoint_Pad_D1.5mm
+1,I+,TP8,TestPoint:TestPoint_Pad_D1.5mm
+1,I-,TP9,TestPoint:TestPoint_Pad_D1.5mm
+1,PTT,TP10,TestPoint:TestPoint_Pad_D1.5mm
+1,TX ON,TP11,TestPoint:TestPoint_Pad_D1.5mm
+1,SEQ,TP12,TestPoint:TestPoint_Pad_D1.5mm
+1,BIAS EN,TP13,TestPoint:TestPoint_Pad_D1.5mm
+1,COIL,TP14,TestPoint:TestPoint_Pad_D1.5mm
+4,GND,TP15 TP16 TP17 TP18,TestPoint:TestPoint_Pad_D1.5mm

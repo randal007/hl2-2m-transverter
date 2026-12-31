@@ -65,6 +65,13 @@
    "note": "60 mm makes both ground braids, with spare"
   },
   {
+   "name": "Copper sheet, 0.3 mm",
+   "parts": [
+    "ground_strip.part"
+   ],
+   "note": "A piece 20 × 25 mm makes both module ground strips. 0.2 to 0.5 mm is fine"
+  },
+  {
    "name": "Blank copper-clad board, double-sided, 1.6 mm",
    "parts": [
     "shield_walls.part",
@@ -405,6 +412,24 @@
   },
   {
    "parts": [
+    "ground_strip.part"
+   ],
+   "inputs": [
+    "method = Cut and bend"
+   ],
+   "steps": [
+    {
+     "title": "Cut the module's ground strips",
+     "note": "Two strips, 8 × 21.5 mm. Drill or punch the 3.4 mm hole 4 mm from one end, and a little off centre: the two are mirror images.\nFile off the burrs, so they lie flat under the screws. Then put a half-millimetre step in each.",
+     "do": {
+      "tool": "tin_snips",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
     "shield_walls.part"
    ],
    "inputs": [
@@ -454,7 +479,7 @@
  "steps": [
   {
    "title": "Check the board as it arrives",
-   "note": "The board shop has already soldered 121 of its common small parts. They cost nothing extra to have fitted.\nEverything from here on is yours. Work from the hand-soldering list, and tick off each part.\nLook for bridges and missing parts before you add anything.",
+   "note": "The board shop has already soldered 122 of its common small parts. They cost nothing extra to have fitted.\nEverything from here on is yours. Work from the hand-soldering list, and tick off each part.\nLook for bridges and missing parts before you add anything.",
    "moves": [
     {
      "on": "main_board",
@@ -568,7 +593,7 @@
   },
   {
    "title": "Solder the other small parts",
-   "note": "Tack one end, straighten it, then do the other.\nCheck each value against the hand-soldering list as you go, and each diode's stripe.\nFit the seven white output-filter capacitors flat, with plenty of solder.\nLeave the two pads marked C73 and C74 empty. They're for tuning, after you've measured.",
+   "note": "Tack one end, straighten it, then do the other.\nCheck each value against the hand-soldering list as you go, and each diode's stripe.\nFit the seven white output-filter capacitors flat, with plenty of solder.\nLeave C73 and C74 empty, as they're for tuning later. Leave C99 off too, until the drive test.",
    "moves": [
     {
      "add": [
@@ -589,6 +614,11 @@
      ],
      "on": "main_board",
      "from": "-z"
+    },
+    {
+     "add": "drive_socket",
+     "on": "main_board",
+     "from": "-z"
     }
    ],
    "solder": {
@@ -606,7 +636,8 @@
      "bleed_resistor",
      "detector",
      "sot",
-     "output_cap"
+     "output_cap",
+     "drive_socket"
     ],
     "on": "main_board"
    }
@@ -1009,7 +1040,7 @@
   },
   {
    "title": "Test the milliwatt side",
-   "note": "The module isn't fitted yet. Limit the supply to 1 A, and check for 5 V on both regulators' output legs before anything else.\nFeed 116 MHz in, connect RX IF, and listen on 2 m.\nThen ground PTT, and measure the drive at the module's empty pad into 50 Ω. Expect about +17 dBm. The module's limit is +20 dBm, so fix anything higher now.",
+   "note": "The module isn't fitted yet. Limit the supply to 1 A, and check the +5V, 5V RX and 3V3 test pads.\nFeed 116 MHz in, connect RX IF, and listen on 2 m.\nThen fit C99 and plug a U.FL lead into DRIVE TEST, with a 50 Ω power meter on it. Ground PTT and turn the radio's drive right up. Expect about +17 dBm. The module's limit is +20 dBm, so fix anything higher now.\nTake C99 off again when you're done.",
    "show": [
     "amp",
     "sma"
@@ -1048,12 +1079,22 @@
    }
   },
   {
-   "title": "Bolt down the module and solder it",
-   "note": "Unplug the supply first.\nSpread thin thermal paste on the block. Start both M3 × 12 screws, then tighten each a little at a time, since a bent base can crack the module.\nTrim the four leads to 7 mm. They should lie flat on their pads. If they don't, the block is the wrong thickness, so don't bend them to fit. Solder them last.",
+   "title": "Bolt down the module and its ground strips",
+   "note": "Unplug the supply first, and check that C99 is off and C59 is on.\nSpread thin thermal paste on the block. Put a copper strip under each M3 × 12 screw, then tighten both a little at a time, since a bent base can crack the module.\nTrim the four leads to 7 mm. They should lie flat on their pads. If they don't, the block is the wrong thickness, so don't bend them to fit.\nSolder last: each strip to its bare ground pad, then the leads. Don't leave the strips out. The base is the module's only ground.",
    "moves": [
     {
      "add": "power_module",
      "on": "module_block",
+     "from": "-z"
+    },
+    {
+     "add": "ground_strip",
+     "on": "power_module",
+     "from": "-z"
+    },
+    {
+     "add": "ground_strip_right",
+     "on": "power_module",
      "from": "-z"
     },
     {
@@ -1064,10 +1105,16 @@
      "with": "screwdriver"
     }
    ],
-   "do": {
-    "tool": "soldering_iron",
-    "on": "power_module.leads"
-   }
+   "do": [
+    {
+     "tool": "soldering_iron",
+     "on": "ground_strip.strip"
+    },
+    {
+     "tool": "soldering_iron",
+     "on": "power_module.leads"
+    }
+   ]
   },
   {
    "title": "Set the bias and power",

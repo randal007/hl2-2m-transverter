@@ -29,7 +29,8 @@ def lcsc(v, fp):
 b = parse(open('transverter/transverter.kicad_pcb').read()); smd = collections.defaultdict(list); hand = collections.defaultdict(list); pos = []
 for f in get(b, 'footprint'):
     p = {x[1]: x[2] for x in get(f, 'property')}; ref, v, fp = p['Reference'], p['Value'], f[1].split(':')[1]
-    if fp.startswith('Coupler'): continue
+    if fp.startswith(('Coupler', 'TestPoint')): continue      # copper only, nothing to buy
+    if any('dnp' in x for x in get(f, 'attr')): hand[(v, fp, 'only if needed')].append(ref); continue   # tune parts, C99
     at = get(f, 'at')[0]; pads = get(f, 'pad')
     if any(q[2] != 'smd' for q in pads) or fp.startswith(HAND) or lcsc(v, fp)[1] != 'Basic': hand[(v, fp, 'through-hole' if any(q[2] != 'smd' for q in pads) else 'surface-mount')].append(ref); continue
     smd[(v, fp)].append(ref); pos.append((ref, float(at[1]), -float(at[2]), float(at[3]) if len(at) > 3 else 0.0))

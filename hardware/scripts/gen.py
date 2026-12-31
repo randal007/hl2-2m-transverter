@@ -73,6 +73,8 @@ S['LM393']=box('U',4,4,pinset(('3','1IN+',-6,-3,'input'),('2','1IN-',-6,-1,'inpu
 S['LM393']['ref']=(-3,-4.6);S['LM393']['val']=(-3,4.9)
 S['POT']=box('RV',.5,1.2,pinset(('1','1',0,-2,'passive'),('3','3',0,2,'passive'),('2','W',2,0,'passive')))
 S['POT']['ref']=(-.9,-.5);S['POT']['val']=(-.9,.6);S['POT']['just']='right';S['POT']['names']=0
+# Test pad: one bare round pad on a net, no part to buy or fit
+S['TP']=dict(pre='TP',pins=pinset(('1','~',0,0,'passive')),g=[L((0,0),(0,-.6)),L((-.4,-.6),(.4,-.6),(.4,-1.2),(-.4,-1.2),(-.4,-.6))],ref=(.7,-1.1),val=(.7,-.3),just='left',nobom=True)
 FP=dict(R='Resistor_SMD:R_0805_2012Metric',C='Capacitor_SMD:C_0805_2012Metric',CT='tv:C_Trimmer_SGC3S',L='',NTC='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',F='')
 class Sch:
     def __init__(s,name,title,comments,paper=('A3',420,297)):
@@ -180,7 +182,7 @@ class Sch:
         for n,(x,y,t,rt) in enumerate(s.labels): o.append(f'(label {q(t)} (at {f(x)} {f(y)} {180 if rt else 0}) {ef("right bottom" if rt else "left bottom")} (uuid "{U(f"{s.name}l{n}")}"))')
         for i in s.items:
             d=S[i['sym']];h='y' if d.get('hide') else '';jj=d.get('just','')
-            o.append(f'(symbol (lib_id "tv:{i["sym"]}") (at {f(i["x"])} {f(i["y"])} 0) (unit 1) (exclude_from_sim no) (in_bom {"no" if h else "yes"}) (on_board yes) (dnp {"yes" if i["dnp"] else "no"}) (uuid "{U(s.name+i["ref"])}")')
+            o.append(f'(symbol (lib_id "tv:{i["sym"]}") (at {f(i["x"])} {f(i["y"])} 0) (unit 1) (exclude_from_sim no) (in_bom {"no" if h or d.get("nobom") else "yes"}) (on_board yes) (dnp {"yes" if i["dnp"] else "no"}) (uuid "{U(s.name+i["ref"])}")')
             for k,v,(px,py),hh in(('Reference',i['ref'],d['ref'],h),('Value',i['val'],d['val'],h),('Footprint',i['fp'],(0,0),'y'),('Datasheet','',(0,0),'y'),('Description',i['note'],(0,0),'y')):
                 o.append(f'(property "{k}" {q(v)} (at {f(i["x"]+px)} {f(i["y"]+py)} 0) {ef(jj,hh)})')
             for p in d['pins']: o.append(f'(pin "{p["n"]}" (uuid "{U(s.name+i["ref"]+p["n"])}"))')

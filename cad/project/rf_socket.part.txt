@@ -1,0 +1,18 @@
+partdown 3
+part "Drive test socket" {
+  material "Brass and plastic" (density: 4000 kg/m3)
+  color "#e9e6da"
+  bought
+  designation "Hirose U.FL-R-SMT-1, U.FL coax socket"
+  // why: a clean 50 ohm point for checking the drive before the power module goes in.
+  sketch base_plan on xy(0.1 mm) { base = rect(2.6 mm, 2.6 mm) }
+  base = extrude(base_plan, 0.4 mm)
+  sketch ring_plan on base.top { shell = circle(d: 2 mm) - circle(d: 1.5 mm) }
+  ring = extrude(ring_plan, 0.75 mm)
+  color ring "#d9b64a"
+  sketch pin_plan on base.top { pin = circle(d: 0.5 mm) }
+  pin = extrude(pin_plan, 0.7 mm)
+  color pin "#d9b64a"
+  // Where it sits on the board.
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

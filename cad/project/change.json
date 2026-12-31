@@ -1,1 +1,1 @@
-{"title": "Side edges clear for the case rails", "reason": "The outer 3.4 mm of both board edges now has only ground on its faces, so the case's slot rails can't rub through to a supply or signal track. A few small parts moved in to make room."}
+{"title": "Ground strips, test pads and drive test socket", "reason": "Adds two copper strips that are meant to ground the power module straight to the board. The board also gains 18 test pads, a socket for checking the drive, clearer labels, and a fan control track kept away from the 50 W line."}
