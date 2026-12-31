@@ -33,6 +33,7 @@ This version replaces the two separate boards of revision A.
 ## Checks
 KiCad 10's electrical rules check runs on every push. A separate script also read the finished file back: no unconnected pins, missing junctions, undriven inputs or supplies, or clashing outputs. Filters were simulated from the values in the file.
 Fan circuit, simulated: fan on at 45 C, off at 36. Bias cut 75 C, back on 66. The 5 V regulator's tolerance moves the cut between about 72 and 78 C, and the sensor can add 2 C either way. An open or shorted sensor lead cuts the bias.
+Control circuits in SPICE: `spice/README.md` (2026-12-31; led to new values for R31, C71, C72 and C77). Heat: `heat/README.md` (the module runs about 20 C hotter than the sensor). None of it is measured.
 Below about 3 C at the heatsink the circuit reads the sensor as failed and won't transmit.
 
 ## Board layout

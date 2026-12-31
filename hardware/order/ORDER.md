@@ -30,7 +30,7 @@ Assembly of the main board:
 1. Turn on PCB Assembly: **Economic**, **top side**, quantity **2** (the minimum). Turn on **Confirm Parts Placement** (US$0.45).
 2. If it offers edge rails added by JLCPCB, take them. Q10, C85 and D12 sit 0.7 to 1.2 mm from the front edge.
 3. Upload `jlcpcb_bom.csv` and `jlcpcb_cpl.csv`.
-4. All 32 lines should be ticked and say Basic (they did on 2026-12-31). An Extended one would add US$3.07.
+4. All 31 lines should be ticked and say Basic. (On 2026-12-31 an earlier list of 32 did. Four values changed later that day, so upload both files again.) An Extended one would add US$3.07.
 5. In the preview, the pink pin 1 dot must sit beside the board's white triangle on every Q and on U8, and the minus end of D9, D11 and D12 on the pad marked by the closed end of the white outline. Checked and right on 2026-12-31, after `scripts/jlc.py` was changed to turn the Qs and U8 the way JLCPCB draws them.
 6. If the quote switches to Standard assembly, stop. It costs far more.
 

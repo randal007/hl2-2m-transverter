@@ -108,10 +108,10 @@
 
 @@AREA seq|Sequencer|Q4 R28 R29 D8 C75 R30 Q5 D9 D10 R31 C76@@
 <p><b>What it is.</b> The circuit that makes things happen in the right order.</p>
-<p><b>How it works.</b> Q4 turns the PTT signal the right way up: <code>TX_ON</code> goes to 5 V when you key. From there it splits. One path runs through D8 to Q5, which pulls in both relays at once. The other goes through R31 into C76, a slow fill that takes about 35 ms to reach the level that allows bias. That second signal is <code>SEQ</code>.</p>
-<p>On release the diodes swap the order. D10 empties C76 in about a millisecond, so the bias goes first. C75 keeps the relays held for another 12 to 18 ms.</p>
+<p><b>How it works.</b> Q4 turns the PTT signal the right way up: <code>TX_ON</code> goes to 5 V when you key. From there it splits. One path runs through D8 to Q5, which pulls in both relays at once. The other goes through R31 into C76, a slow fill that takes about 44 ms to reach the level that allows bias. That second signal is <code>SEQ</code>.</p>
+<p>On release the diodes swap the order. D10 empties C76 in about a millisecond, so the bias goes first. C75 keeps the relays held for another 9 to 23 ms.</p>
 @@TIMING@@
-<p class="cap">Calculated times. The exact point where a transistor switches varies from part to part, so allow 25 to 50 ms for the bias delay. What matters is the order.</p>
+<p class="cap">Times from a SPICE simulation with typical parts. The exact point where a transistor switches varies from part to part, so allow 25 to 75 ms for the bias delay. What matters is the order. If your first CW dit comes out short, set a transmit delay in your radio program.</p>
 @@END@@
 
 @@AREA bias|Module bias|Q6 Q7 Q8 R32 SW2 RV1 C77@@
@@ -122,12 +122,13 @@
 
 @@AREA swr|High-SWR cutoff|U8 R33 RV2 C78 C98@@
 <p><b>What it is.</b> A comparator that stops the transmitter if too much power comes back from the antenna.</p>
-<p><b>How it works.</b> U8 compares <code>VREF</code>, the reflected power, with a level you set on RV2. If it's higher, U8 pulls <code>SEQ</code> to ground and the bias drops. With no output there's no reflection, so U8 lets go, and the sequencer tries again about 35 ms later. If the antenna is really broken, the box pulses gently instead of cooking the module.</p>
+<p><b>How it works.</b> U8 compares <code>VREF</code>, the reflected power, with a level you set on RV2. If it's higher, U8 pulls <code>SEQ</code> to ground and the bias drops. With no output there's no reflection, so after a few milliseconds U8 lets go, and the sequencer tries again about 50 ms after the trip. C71 makes U8 hold on long enough to empty C76, so each retry starts from zero. If the antenna is really broken, the module should be on for only about a tenth of the time, by simulation. Stop sending and find the fault: this is a safety net, not a way to run.</p>
 <p>C98 sits right at U8's input, so RF picked up along the way can't cause a false trip or hide a real one.</p>
 @@END@@
 
 @@AREA temp|Temperature sensor and cutoffs|U9 C79 R34 R35 C80 R36 R37 R38 R39 R40 R41 R42 R43 R44 R45 U10 R46 R47 C81@@
 <p><b>What it is.</b> A thermometer on the heatsink and three comparators that act on it.</p>
+<p>The sensor sits beside the module, not on it. By simulation the module's hottest spot runs about 20 °C hotter than the sensor at 50 W, so the 75 °C cutoff acts with the module near 93 °C. Its limit is 100 °C. With thick or patchy thermal paste it would already be over that, which is why stage 14 has a check for it.</p>
 <p><b>How it works.</b> U9, an LM35, gives 10 mV per degree Celsius: 0.25 V is 25 °C. Three pairs of resistors make three fixed voltages to compare it with.</p>
 @@SCH comp@@
 <div class="tw"><table class="num"><thead><tr><th>At</th><th>TEMP pad</th><th>What happens</th></tr></thead><tbody><tr><td>45 °C, rising</td><td>0.45 V</td><td>fan starts</td></tr><tr><td>36 °C, falling</td><td>0.36 V</td><td>fan stops</td></tr><tr><td>75 °C, rising</td><td>0.75 V</td><td>bias cut</td></tr><tr><td>66 °C, falling</td><td>0.67 V</td><td>bias allowed again</td></tr><tr><td>under 3 °C</td><td>0.03 V</td><td>bias cut: it thinks the sensor has failed</td></tr></tbody></table></div>

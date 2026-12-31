@@ -1,6 +1,6 @@
 # SPICE runs of the control circuits (2026-12-31)
 
-`python3 control.py` reads `transverter.kicad_sch` and runs the sequencer, module bias, heat cutoff, SWR trip, fan and supplies in ngspice. `python3 control.py swr R31=100k` tries another part value. Full output: `as-drawn.txt` and `trial-values.txt`.
+`python3 control.py` reads `transverter.kicad_sch` and runs the sequencer, module bias, heat cutoff, SWR trip, fan and supplies in ngspice. `python3 control.py swr R31=150k` tries another part value. Full output: `results.txt` (the design now) and `old-values.txt` (before the four values below changed).
 
 These are calculated results with simplified models built from typical datasheet limits. Nothing has been measured. The RF path, the board's copper and the ESP32 program are not included. The SWR runs assume that reflected power follows the bias voltage, and the reflected levels are examples.
 
@@ -11,15 +11,15 @@ These are calculated results with simplified models built from typical datasheet
 - 5V TX and 5V RX were never on together, in 300 random patterns of fast or chattering keying.
 - The build guide's readings for stages 5 and 6, with the temporary 2.2 k resistors.
 
-## Problems found, not fixed yet
-1. **The SWR trip chatters.** The schematic says it shuts off and retries about 35 ms later. In the simulation U8 lets go as soon as the bias dips, before C76 is empty, so the bias comes back every 15 to 25 ms. With a bad antenna the module was biased 14 to 79 % of the time.
-2. **The bias fades slowly.** C77 (22 uF) takes 7 to 13 ms to fall below 3 V after any cutoff. With every part at its bad limit, on key-up the relay coil lets go up to 5 ms before the bias is off. The drive amplifiers are off by then (2.4 ms), so little or no RF is expected.
+## Problems found, and fixed the same day (owner, 2026-12-31)
+1. **The SWR trip chatters.** The schematic said it shuts off and retries about 35 ms later. In the simulation U8 let go as soon as the bias dips, before C76 is empty, so the bias came back every 15 to 25 ms. With a bad antenna the module was biased 14 to 79 % of the time.
+2. **The bias fades slowly.** C77 (22 uF) took 7 to 13 ms to fall below 3 V after any cutoff. With every part at its bad limit, on key-up the relay coil lets go up to 5 ms before the bias is off. The drive amplifiers are off by then (2.4 ms), so little or no RF is expected.
 3. **The bias can come on early.** With every part at its bad limit it comes on 11 ms after the relay coil. K1 may take up to 15 ms to operate.
 
-## Proposed values (no change to the copper)
+## The fix: four values, no change to the copper
 R31 68k to 100k, C71 and C72 10 nF to 1 uF, C77 22 uF to 10 uF 25 V.
 
-| | As drawn | Proposed |
+| | Before | Now |
 |---|---|---|
 | Bad antenna, typical parts: time biased | 14 to 79 % | 5 to 11 % |
 | Bad antenna: bias under 3 V after | 7.5 to 13 ms | 3.6 to 6.3 ms |

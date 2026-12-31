@@ -1,0 +1,27 @@
+Heatsink to air, fan on: h=20: 0.31 C/W, h=30: 0.22 C/W, h=40: 0.17 C/W ; fan off: 1.22 C/W
+
+50 W out, 10 A at 13.6 V: 86 W of heat. Key held down for good, 25 C room
+  expected fan and paste                                     flange end   69  module    77  sensor   57  heatsink   44  transistor  111 C
+  weak airflow                                               flange end   79  module    86  sensor   67  heatsink   53  transistor  120 C
+  strong airflow                                             flange end   64  module    72  sensor   52  heatsink   40  transistor  106 C
+  thick or poor paste everywhere (3x)                        flange end   88  module    97  sensor   59  heatsink   44  transistor  131 C
+  case only touches the heatsink well at the module          flange end   70  module    77  sensor   58  heatsink   44  transistor  111 C
+  heatsink base 5 mm instead of 3                            flange end   66  module    74  sensor   55  heatsink   44  transistor  108 C
+  11 A (100 W of heat), weak air, poor paste                 flange end  109  module   120  sensor   75  heatsink   57  transistor  159 C
+  2x paste under the block only                              flange end   79  module    87  sensor   58  heatsink   44  transistor  121 C
+
+The same at 35 C
+  expected                                                   flange end   79  module    87  sensor   67  heatsink   54  transistor  121 C
+  weak airflow, poor paste                                   flange end  107  module   117  sensor   78  heatsink   63  transistor  151 C
+
+80 W out, 12.75 A at 13.6 V: 93 W of heat at the datasheet current, 25 C
+  expected                                                   flange end   73  module    81  sensor   60  heatsink   46  transistor  118 C
+
+Over time, with the fan and the 74 C cutoff
+  key down 30 min, 25 C                          fan on at 63 s; after 1 min module 64, sensor 45; hottest module 77, sensor 57; never cuts
+  key down 30 min, 35 C                          fan on at 26 s; after 1 min module 72, sensor 53; hottest module 87, sensor 67; never cuts
+  FT8, 13 s on 17 off, 30 min, 25 C              fan on at 192 s; after 1 min module 34, sensor 33; hottest module 64, sensor 46; never cuts
+  fan dead, key down, 25 C                       fan on at 0 s; after 1 min module 64, sensor 45; hottest module 93, sensor 74; first cut at 242 s with the module at 93 C
+  fan dead, poor paste, key down, 25 C           fan on at 0 s; after 1 min module 83, sensor 45; hottest module 111, sensor 74; first cut at 237 s with the module at 110 C
+  fan dead, cutoff failed, 85 C switch only      fan on at 0 s; after 1 min module 64, sensor 45; hottest module 104, sensor 85; first cut at 340 s with the module at 104 C
+  fan dead, FT8, 25 C                            fan on at 0 s; after 1 min module 34, sensor 33; hottest module 92, sensor 74; first cut at 1064 s with the module at 92 C

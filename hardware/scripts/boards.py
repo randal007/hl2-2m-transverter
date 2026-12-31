@@ -93,8 +93,8 @@ for px,n in((-2,'FWD'),(2,'REF')): pass
 def det(px,out,yy):
     s.w((cx0+px,y+3),(cx0+px,yy)); s.add('R_V',cx0+px,yy+2,'137 1%'); s.gnd(cx0+px,yy+4)
 det(-2,'VFWD',y+9); det(2,'VREF',y+5)
-s.w((cx0+2,y+5),(cx0+10,y+5)); s.add('D_H',cx0+12,y+5,'1N5711W','Diode_SMD:D_SOD-123'); s.w((cx0+14,y+5),(cx0+26,y+5)); s.add('C_V',cx0+16,y+7,'10n'); s.gnd(cx0+16,y+9); s.add('R_V',cx0+21,y+7,'10k'); s.gnd(cx0+21,y+9); s.lab(cx0+26,y+5,'VREF')
-s.w((cx0-2,y+9),(cx0-4,y+9)); s.w((cx0-4,y+9),(cx0-4,y+16)); s.w((cx0-4,y+16),(cx0+2,y+16)); s.add('D_H',cx0+4,y+16,'1N5711W','Diode_SMD:D_SOD-123'); s.w((cx0+6,y+16),(cx0+18,y+16)); s.add('C_V',cx0+8,y+18,'10n'); s.gnd(cx0+8,y+20); s.add('R_V',cx0+13,y+18,'10k'); s.gnd(cx0+13,y+20); s.lab(cx0+18,y+16,'VFWD')
+s.w((cx0+2,y+5),(cx0+10,y+5)); s.add('D_H',cx0+12,y+5,'1N5711W','Diode_SMD:D_SOD-123'); s.w((cx0+14,y+5),(cx0+26,y+5)); s.add('C_V',cx0+16,y+7,'1u'); s.gnd(cx0+16,y+9); s.add('R_V',cx0+21,y+7,'10k'); s.gnd(cx0+21,y+9); s.lab(cx0+26,y+5,'VREF')
+s.w((cx0-2,y+9),(cx0-4,y+9)); s.w((cx0-4,y+9),(cx0-4,y+16)); s.w((cx0-4,y+16),(cx0+2,y+16)); s.add('D_H',cx0+4,y+16,'1N5711W','Diode_SMD:D_SOD-123'); s.w((cx0+6,y+16),(cx0+18,y+16)); s.add('C_V',cx0+8,y+18,'1u'); s.gnd(cx0+8,y+20); s.add('R_V',cx0+13,y+18,'10k'); s.gnd(cx0+13,y+20); s.lab(cx0+18,y+16,'VFWD')
 x=cx0+6
 # K1 antenna relay
 kx=x+34; ky=y+3
@@ -114,7 +114,7 @@ s.w((qx-8.5,qy+1),(qx-8.5,qy+3)); s.w((qx-8.5,qy+3),(qx-8.5,qy+4)); s.gnd(qx-8.5
 s.w((qx+7,qy+2),(qx+9,qy+2)); s.gnd(qx+9,qy+2)
 s.w((qx-2,qy-7),(qx-2,qy-9)); s.lab(qx-2,qy-9,'+12V'); s.w((qx-2,qy+7),(qx-2,qy+9)); s.lab(qx-2,qy+9,'COIL_N')
 # ---- sequencer and bias
-s.txt(4,64,'SEQUENCER AND MODULE BIAS: relays first, bias about 35 ms later, bias off first on release',2.4)
+s.txt(4,64,'SEQUENCER AND MODULE BIAS: relays first, bias about 45 ms later, bias off first on release',2.4)
 y=84
 s.lab(8,y,'PTT_N',True); s.w((8,y),(11,y)); s.w((11,y),(14,y)); s.add('R_V',11,y-6,'10k'); s.lab(11,y-8,'+5V'); s.w((11,y-4),(11,y))
 s.add('PMOS',17,y,'AO3401A',SOT); s.lab(17,y-3,'+5V'); s.w((17,y+3),(17,y+5)); s.w((17,y+5),(20,y+5)); s.lab(20,y+5,'TX_ON'); s.add('R_V',17,y+7,'1k'); s.gnd(17,y+9)
@@ -122,14 +122,14 @@ s.add('PMOS',17,y,'AO3401A',SOT); s.lab(17,y-3,'+5V'); s.w((17,y+3),(17,y+5)); s
 s.lab(29,y,'TX_ON',True); s.add('BAT54_H',31,y,'BAT54',SOT); s.w((33,y),(43,y)); s.add('C_V',35,y+2,'1u'); s.gnd(35,y+4); s.add('R_V',39,y+2,'10k'); s.gnd(39,y+4); s.add('NMOS',46,y,'AO3400A',SOT); s.gnd(46,y+3); s.w((46,y-3),(46,y-5)); s.w((46,y-5),(53,y-5)); s.lab(53,y-5,'COIL_N'); s.add('D_V',50,y-7,'SS14','Diode_SMD:D_SMA'); s.lab(50,y-9,'+12V')
 s.ox=14
 # delay
-s.lab(54,y,'TX_ON',True); s.w((54,y),(56,y)); s.row(56,y,[('s','R','68k')]); s.w((56,y),(56,y-4)); s.add('BAT54_HR',58,y-4,'BAT54',SOT); s.w((60,y-4),(60,y)); s.w((60,y),(68,y)); s.add('C_V',63,y+2,'1u'); s.gnd(63,y+4); s.lab(68,y,'SEQ')
+s.lab(54,y,'TX_ON',True); s.w((54,y),(56,y)); s.row(56,y,[('s','R','100k')]); s.w((56,y),(56,y-4)); s.add('BAT54_HR',58,y-4,'BAT54',SOT); s.w((60,y-4),(60,y)); s.w((60,y),(68,y)); s.add('C_V',63,y+2,'1u'); s.gnd(63,y+4); s.lab(68,y,'SEQ')
 # series pair: sequence AND thermal ok
 s.lab(80,y-2,'SEQ',True); s.w((80,y-2),(82,y-2)); s.add('NMOS',85,y-2,'2N7002',SOT); s.w((85,y+1),(85,y+3)); s.add('NMOS',85,y+6,'2N7002',SOT); s.gnd(85,y+9); s.w((82,y+6),(80,y+6)); s.lab(80,y+6,'BIAS_EN',True)
 s.w((85,y-5),(85,y-7)); s.w((85,y-7),(90,y-7)); s.add('R_V',90,y-9,'10k'); s.lab(90,y-11,'+5V'); s.w((90,y-7),(94,y-7)); s.add('PMOS',97,y-7,'AO3401A',SOT); s.lab(97,y-10,'+5V')
-s.add('SW_V',97,y-2,'85C NC switch','tv:TO-220-2_InWindow'); s.w((97,y),(97,y+2)); s.add('POT',97,y+4,'1k','Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'); s.gnd(97,y+6); s.w((99,y+4),(110,y+4)); s.add('C_V',103,y+6,'22u 16V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(103,y+8); s.lab(110,y+4,'VGG')
+s.add('SW_V',97,y-2,'85C NC switch','tv:TO-220-2_InWindow'); s.w((97,y),(97,y+2)); s.add('POT',97,y+4,'1k','Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'); s.gnd(97,y+6); s.w((99,y+4),(110,y+4)); s.add('C_V',103,y+6,'10u 25V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(103,y+8); s.lab(110,y+4,'VGG')
 s.ox=0
 # ---- reflected power trip
-s.txt(134,92,'HIGH-SWR TRIP: pulls SEQ low, retries about 35 ms later',2.4)
+s.txt(134,92,'HIGH-SWR TRIP: pulls SEQ low, retries about 50 ms later',2.4)
 ux,uy=164,106
 s.add('LM393',ux,uy,'LM393','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'); s.lab(ux,uy-6,'+12V'); s.gnd(ux,uy+6)
 s.w((ux,uy-6),(ux+12,uy-6)); s.add('C_V',ux+12,uy-4,'100n'); s.gnd(ux+12,uy-2)

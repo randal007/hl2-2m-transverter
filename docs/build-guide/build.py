@@ -125,7 +125,7 @@ def levels():
 def timing():
     X=lambda s,t:(165 if s==0 else 560)+t*6.2
     R=[('PTT',[(0,0,0,0)],None)]
-    rows=[('PTT pressed',(0,99),(-99,0)),('Receive amp on',(-99,0),(39,99)),('Relays pulled in',(1,99),(-99,15)),('Transmit amps on',(10,99),(-99,0)),('Bias on',(35,99),(-99,8))]
+    rows=[('PTT pressed',(0,99),(-99,0)),('Receive amp on',(-99,0),(32,99)),('Relays pulled in',(1,99),(-99,15)),('Transmit amps on',(10,99),(-99,0)),('Bias on',(44,99),(-99,6))]
     o=''
     for i,(n,a,b) in enumerate(rows):
         y=34+i*30; o+=f'<text class="lb" x="0" y="{y+13}">{n}</text>'
