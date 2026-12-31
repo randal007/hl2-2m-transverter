@@ -23,7 +23,7 @@ Three separate boards. Upload each zip on its own, never the whole order folder 
 | Finish | Lead-free HASL | Lead-free HASL | Lead-free HASL |
 | Copper | 1 oz outside, 0.5 oz inside | 1 oz | 1 oz |
 | Stackup | JLC04161H-7628 | - | - |
-| Order number | Anywhere | "Specify position" | "Specify position" |
+| Mark on PCB | Remove Mark | Remove Mark | Remove Mark |
 | Assembly | Yes, see below | No | No |
 
 Assembly of the main board:
@@ -34,7 +34,18 @@ Assembly of the main board:
 5. In the preview, check that pin 1 is right on every Q (SOT-23) and on U8. Their angles come straight from KiCad and may need turning. Check the stripe on D9, D11 and D12.
 6. If the quote switches to Standard assembly, stop. It costs far more.
 
-Fixed assembly fees: US$8.18 setup and US$1.53 stencil, plus under US$1 of solder joints. The boards themselves and the parts are only priced in JLCPCB's live quote.
+Fixed assembly fees: US$8.18 setup and US$1.53 stencil, plus under US$1 of solder joints. 
+
+JLCPCB's live quote, 2026-12-31, before shipping and tax:
+
+| | Price |
+|---|---|
+| Main board, five bare | C$62.04 |
+| Front plate, five | C$13.10 |
+| Rear plate, five | C$13.10 |
+| **Boards** | **C$88.24** |
+
+Parts and assembly aren't in that yet. Shipping was estimated at C$36.76 for each quote on its own (UPS Worldwide Express).
 
 ## 2. DigiKey, CA$195.49
 Upload `1_digikey.csv` to a list on digikey.ca (My Lists), and match the columns if it asks. 51 lines, in stock when checked. Low stock: 15 pF high-Q (47 left), 1N5711W (7 left).

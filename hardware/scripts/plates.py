@@ -92,7 +92,6 @@ def make(p):
         q = k.PCB_TEXT(b); q.SetText(s); q.SetLayer(layer); q.SetTextSize(k.VECTOR2I(mm(h), mm(h))); q.SetTextThickness(mm(h*(.18 if bold else .13))); q.SetPosition(V(x, z)); q.SetMirrored(layer == k.B_SilkS); b.Add(q); return q
     boxes = [text(s, x, z, h, k.F_SilkS).GetBoundingBox() for s, x, z, h in p['text']]
     text(f"{p['name'].replace('_', ' ').upper()}, INSIDE   VE7NHW   REV 1", -30, -44, 1.5, k.B_SilkS, False)
-    text('JLCJLCJLCJLC', 38, -44, 1.2, k.B_SilkS, False)      # JLCPCB prints its order number over this
     # Vias joining the two faces: every 10 mm round the edge, 15 mm in the middle
     bare = [(x, z, d/2) for x, z, d in p['ring']] + [(x, z, 3.8) for x, z in SCREW + p['gnd']] + ([(p['flange'][0], p['flange'][1], 18.5)] if p['flange'] else [])
     def ok(x, z):
