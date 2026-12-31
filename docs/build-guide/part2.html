@@ -1,0 +1,158 @@
+<section id="areas">
+<h2>The circuit, area by area</h2>
+<p>Each drawing is cut straight from the real schematic. The names in capitals, such as <code>TX_DRV</code>, are wires: two places with the same name are connected. The small green board shows where the parts sit, with the front of the box at the top.</p>
+<nav class="chips" aria-label="Circuit areas">@@AREACHIPS@@</nav>
+
+@@AREA power|Supply|J4 F1 D3 C54 C55 R18 F2 SW1 C57 U6 C56@@
+<p><b>What it is.</b> The way 13.8 V gets in, and the 5 V supply made from it.</p>
+<p><b>How it works.</b> Power comes in at the Powerpole J4 and through a 15 A car-type fuse, F1. D3 is a clamp: if the leads are ever reversed it conducts hard and blows the fuse. It also soaks up spikes. C54, the big capacitor, holds the voltage steady when the transmitter suddenly takes 10 A.</p>
+<p>R18 is a tiny resistor, 0.002 ohm. All the current flows through it, so the voltage across it tells you the current: 1 mV is 0.5 A. After it the path splits. The heavy branch, <code>VMOD</code>, goes straight to the power module. The light branch goes through the 2 A fuse F2 and the front switch SW1 to become <code>+12V</code>. U6, a 7805 regulator, turns that into a clean 5 V.</p>
+<p><b>Remember.</b> SW1 doesn't switch the power module. The clamp D3 doesn't protect against a supply set too high: it starts to conduct near 18 V, and the module's limit is 17 V <b class="src data">data</b>. Keep the supply at 13.8 V and never above 15.</p>
+@@END@@
+
+@@AREA ptt|PTT input|J5 R19 C58 D4 D5 R20 R21@@
+<p><b>What it is.</b> The wire that tells the box to transmit, and the two front lights.</p>
+<p><b>How it works.</b> PTT means push to talk. The Hermes Lite 2's EXTTR output pulls this line to ground when it transmits, like closing a switch. When nothing pulls it down, resistors hold it at 5 V. That's why the name ends in <code>_N</code>: it's active when <em>low</em>. R19 and C58 are a small filter, so RF picked up on the cable can't key the box. The green light shows the box is on. The red one shows it's in transmit.</p>
+@@END@@
+
+@@AREA switch5|5 V transmit and receive switching|Q1 Q2 Q3 D1 D2 R14 R15 R16 R17 C52 C53@@
+<p><b>What it is.</b> Two electronic switches. One powers the receive amplifier, the other the transmit amplifiers. Never both.</p>
+<p><b>How it works.</b> Q2 and Q3 are transistors used as switches. When you key, <code>5V_RX</code> goes off at once and <code>5V_TX</code> comes on about 10 ms later. When you release, <code>5V_TX</code> goes off at once and <code>5V_RX</code> comes back after about 40 ms. The delays come from a resistor slowly filling a 1 µF capacitor. The diodes D1 and D2 let it empty quickly, which is how each switch can be slow one way and fast the other.</p>
+<p><b>Why.</b> The transmit and receive amplifiers use similar filters side by side. With both on, the box could howl like a microphone held next to its speaker.</p>
+@@END@@
+
+@@AREA lo|116 MHz splitter|J3 C48 C49 L14 L15 C50 C51 R13@@
+<p><b>What it is.</b> A <b>Wilkinson splitter</b>. It shares one 116 MHz signal equally between the transmit mixer and the receive mixer.</p>
+<p><b>How it works.</b> Half the power each way is 3 dB down, and the parts lose about 0.3 dB more. L14 with C50, and L15 with C51, act like quarter-wave lengths of cable, which keeps all three connections looking like 50 ohms. R13 joins the two outputs. In normal use nothing flows in it. If one mixer sends rubbish back, R13 absorbs it, so the two mixers don't disturb each other.</p>
+<p>It's also a low-pass filter. The radio's clock output is a square wave, full of harmonics, and this takes about 11 dB more off the second one than off 116 MHz <b class="src calc">calc</b>.</p>
+<p><b>Level.</b> One Hermes Lite 2 owner measured +9.9 dBm from the CL2 connector. That leaves about +6.5 dBm at each mixer, and the ADE-1+ is made for +7 <b class="src data">data</b>.</p>
+@@END@@
+
+@@AREA txmix|Transmit input and mixer|J1 R1 R2 R3 U1@@
+<p><b>What it is.</b> A 27 dB attenuator, then the mixer that turns 28 MHz into 144 MHz.</p>
+<p><b>How it works.</b> The radio's RF1 output gives up to +17 dBm (50 mW), far too much for a clean mixer. R1, R2 and R3 form a <b>pi attenuator</b> (it looks like the letter π) that throws away all but about 1/500 of it, and gives the radio a steady 50 ohm load. About −10 dBm reaches the mixer.</p>
+<p>U1, an ADE-1+, is a ring of four diodes and two tiny transformers. The 116 MHz signal switches the diodes on and off, which multiplies the two signals. It needs no power supply, and it loses about 5 dB <b class="src data">data</b>. Its output has 144 MHz (wanted), 88 MHz (the other sideband) and a leak of 116 MHz.</p>
+<p><b>Why so gentle?</b> Driven hard, a mixer makes extra signals that no filter can remove, because some fall inside the 2 m band. One of them (2 × 116 − 3 × 28.2 = 147.4 MHz) is worth looking for when you test.</p>
+@@END@@
+
+@@AREA bpf1|Filter 1 (transmit)|C1 C2 C3 L1 C4 C5 C6 L2 C7 C8 C9 L3 C10@@
+<p><b>What it is.</b> A <b>three-resonator band-pass filter</b>. Filters 2 and 3 are the same circuit.</p>
+<p><b>How it works.</b> Each resonator is a 39 nH coil beside a fixed capacitor and a trimmer. The three are like three swings, joined by weak springs, the 2.4 pF capacitors. Only a push at the right rhythm gets through all three. The 8.2 pF capacitors at the ends match the filter to 50 ohms.</p>
+<p><b>Why three resonators?</b> The 116 MHz leak is only 28 MHz below the band. One resonator can't reject something that close without also losing the signal. Three together give a flat top and steep sides.</p>
+<div class="tw"><table class="num"><thead><tr><th>At</th><th>Loss</th><th></th></tr></thead><tbody><tr><td>144 to 148 MHz</td><td>1.8 dB</td><td>what you want</td></tr><tr><td>116 MHz</td><td>46 dB</td><td>oscillator leak</td></tr><tr><td>88 MHz</td><td>77 dB</td><td>the unwanted sideband</td></tr></tbody></table></div>
+<p class="cap">All simulated from the schematic's values. A NanoVNA can't usually see past 60 to 70 dB.</p>
+@@END@@
+
+@@AREA amp1|Transmit amplifier 1|C11 U2 L4 C12 C13 C14 C15@@
+<p><b>What it is.</b> U2, a PGA-103+, a small amplifier chip with about 25 dB of gain at 2 m.</p>
+<p><b>How it works.</b> The chip is matched to 50 ohms inside, so it needs almost nothing around it. Its 5 V supply arrives on the <em>same pin</em> as its output. L4 is an RF <b>choke</b>: DC passes through it easily, but 144 MHz can't. C11 and C15 do the reverse, passing the signal and blocking the DC. C12, C13 and C14 keep the 5 V line quiet, a small one for high frequencies and larger ones for lower.</p>
+<p>It draws about 97 mA, and 120 at most <b class="src data">data</b>. That current is a handy test: if it's right, the chip is alive.</p>
+@@END@@
+
+@@AREA bpf2|Filter 2 and its attenuator|C16 C17 C18 L5 C19 C20 C21 L6 C22 C23 C24 L7 C25 R4 R5 R6@@
+<p><b>What it is.</b> A second band-pass filter, the same as filter 1, then an 11 dB attenuator.</p>
+<p><b>How it works.</b> It cleans the signal again after the first amplifier, so the oscillator leak ends up more than 80 dB down before the power module sees it. The attenuator R4, R5 and R6 sets the drive to the right level. It also keeps the two amplifiers from upsetting each other, by making sure each always sees something close to 50 ohms.</p>
+@@END@@
+
+@@AREA driver|Driver amplifier and test socket|U3 L8 C26 C27 C28 C29 C30 R7 R8 R9 C99 J9 C59@@
+<p><b>What it is.</b> U3, a second PGA-103+, makes the +17 to +18 dBm that the power module needs. R7, R8 and R9 are a small 1.8 dB attenuator that steadies the load.</p>
+<p><b>Why it stops near the limit.</b> The PGA-103+ runs out of breath at about +20 to +21 dBm <b class="src data">data</b>. The power module's absolute limit is +20 dBm (100 mW) <b class="src data">data</b>. So the two are close, and that's the reason for the DRIVE TEST socket.</p>
+@@SCH drive@@
+<p><b>DRIVE TEST (J9).</b> A tiny coax socket at the module's input. Fit C99 and you can measure the drive into 50 ohms before the expensive module goes in. <b>Take C99 off before you fit the module.</b> With both connected, the drive would split in two and neither would be right.</p>
+@@END@@
+
+@@AREA pa|Power module|U7 C60 C61 C62 C63@@
+<p><b>What it is.</b> U7, a Mitsubishi RA80H1415M1. It's a two-stage amplifier in one metal-backed block, made for car radios. The design runs it at 50 W, well below its 80 W rating.</p>
+<p><b>How it works.</b> Drive goes in on lead 1. Lead 2, <code>VGG</code>, is the gate bias: at 0 V the module is off, it starts to wake near 3 V, and it gives about 50 W near 4.4 V with 50 mW of drive <b class="src data">data</b>. Lead 3 is the 13.8 V supply. Lead 4 is the output. The capacitors beside leads 2 and 3 short out any RF on the supply leads, which stops the module from oscillating.</p>
+<p><b>The base is its only ground.</b> All the return current, both the 10 A of DC and the RF, goes through the metal base. Two copper strips under its screws join the base to the board. Leave them out and it's likely to give low power, wrong SWR readings or oscillation.</p>
+<p><b>Heat.</b> At 50 W out it takes about 130 W in, so around 80 W turns to heat. That's why the module sits on a metal block against the big heatsink.</p>
+@@END@@
+
+@@AREA lpf|Output filter|C64 C65 L16 C66 C67 C68 L17 C69 C70@@
+<p><b>What it is.</b> A <b>five-element low-pass filter</b>. It passes 2 m and removes the harmonics.</p>
+<p><b>How it works.</b> Two coils in line and three groups of capacitors to ground. Above about 165 MHz the coils block more and more, and the capacitors short more and more to ground.</p>
+<div class="tw"><table class="num"><thead><tr><th>At</th><th>Loss</th><th></th></tr></thead><tbody><tr><td>144 to 148 MHz</td><td>0.4 dB</td><td>about 4 W of the 50</td></tr><tr><td>288 MHz</td><td>36 dB</td><td>2nd harmonic</td></tr><tr><td>432 MHz</td><td>56 dB</td><td>3rd harmonic</td></tr></tbody></table></div>
+<p>The module's own harmonics are at least 35 dB down <b class="src data">data</b>, so the total should be better than 70 dB.</p>
+<p><b>Why special capacitors.</b> Around an amp of RF flows through these. Ordinary ceramic capacitors would overheat, so these are high-Q, 500 V parts. Several share the work in parallel.</p>
+@@END@@
+
+@@AREA coupler|SWR pickup|DC1 R22 R23 D6 D7 C71 C72 R24 R25 J6@@
+<p><b>What it is.</b> A <b>directional coupler</b>: a thin track printed beside the 50 W track, 1.2 mm away. It picks up about a thousandth of the power, and it can tell which way the power is going.</p>
+<p><b>How it works.</b> The thin track picks up the signal in two ways at once, through the electric field and the magnetic field. For power going one way they add at one end and cancel at the other. For power coming back it's the reverse. So one end reads <b>forward</b> power and the other reads <b>reflected</b> power. R22 and R23 must be 137 ohms for the cancelling to work.</p>
+<p>D7 and D6 turn those RF samples into DC voltages, <code>VFWD</code> and <code>VREF</code>. You can read both on the test header J6. A diode needs about a quarter of a volt before it conducts, so readings below about 5 W aren't much use.</p>
+@@END@@
+
+@@AREA relays|Antenna and receive relays|K1 K2 R26 R27 C73 C74 J7@@
+<p><b>What it is.</b> K1 connects the antenna to either the transmitter or the receiver. K2 is a second barrier that protects the receiver.</p>
+<p><b>How it works.</b> At rest the antenna goes through K1 and K2 to the receive amplifier. In transmit, K1 moves the antenna to the power amplifier. Its second set of contacts shorts the receive line to ground. K2 also moves the receive amplifier's input over to a plain 50 ohm resistor, R27. The receiver has to survive next to 50 W, so one open contact isn't enough.</p>
+<p>R26 lets static electricity drain off the antenna slowly. C73 and C74 are empty spots. K1 isn't a real radio relay, and its contacts look like a small coil at 144 MHz. A few picofarads on each side can cancel that, if your measurements say it's needed.</p>
+@@END@@
+
+@@AREA rxamp|Receive input filter and amplifier|C91 L20 C92 C31 U4 L9 C32 C33 C34 C35@@
+<p><b>What it is.</b> A 300 MHz <b>low-pass filter</b>, then the low-noise receive amplifier.</p>
+@@SCH rxlpf@@
+<p><b>How it works.</b> C91, L20 and C92 pass 2 m with almost no loss, but take out 2.4 GHz. U4 still has gain up there, and there's a Wi-Fi antenna on the front of the box.</p>
+<p>U4 is the most important part of the receiver. The first amplifier sets how weak a signal you can hear, because everything after it amplifies its noise too. The PGA-103+ adds very little: 0.5 dB <b class="src data">data</b>. With the relay and filter ahead of it, the whole receiver should come out near 2 dB <b class="src calc">calc</b>. That's quieter than the sky and the neighbours on 2 m.</p>
+@@END@@
+
+@@AREA bpf3|Filter 3 (receive)|C36 C37 C38 L10 C39 C40 C41 L11 C42 C43 C44 L12 C45@@
+<p><b>What it is.</b> The third band-pass filter, the same as filter 1.</p>
+<p><b>How it works.</b> It sits between the receive amplifier and the mixer. Its main job is the <b>image</b>: it keeps 84 to 88 MHz out of the mixer, next to the FM broadcast band. It also keeps out paging, aircraft and commercial signals that would overload it. It goes <em>after</em> the amplifier so that its 1.8 dB loss doesn't spoil the noise figure.</p>
+@@END@@
+
+@@AREA rxmix|Receive mixer and 28 MHz output|U5 C46 L13 C47 R10 R11 R12 J2@@
+<p><b>What it is.</b> U5 shifts 144 MHz down to 28 MHz. A low-pass filter and a 3 dB attenuator follow.</p>
+<p><b>How it works.</b> It's the same mixer chip as in the transmitter, used the other way round. C46, L13 and C47 form a <b>three-element low-pass filter</b> that keeps the 28 to 32 MHz result and drops the 116 MHz leak by about 27 dB. R10, R11 and R12 make sure the mixer sees 50 ohms at every frequency. Without that, reflections go back into the mixer and make spurious signals.</p>
+<p>From the antenna to RX OUT the whole receive path has about 14 dB of gain <b class="src calc">calc</b>: enough to lift 2 m signals above the radio's own noise, but not so much that strong ones overload it.</p>
+@@END@@
+
+@@AREA seq|Sequencer|Q4 R28 R29 D8 C75 R30 Q5 D9 D10 R31 C76@@
+<p><b>What it is.</b> The circuit that makes things happen in the right order.</p>
+<p><b>How it works.</b> Q4 turns the PTT signal the right way up: <code>TX_ON</code> goes to 5 V when you key. From there it splits. One path runs through D8 to Q5, which pulls in both relays at once. The other goes through R31 into C76, a slow fill that takes about 35 ms to reach the level that allows bias. That second signal is <code>SEQ</code>.</p>
+<p>On release the diodes swap the order. D10 empties C76 in about a millisecond, so the bias goes first. C75 keeps the relays held for another 12 to 18 ms.</p>
+@@TIMING@@
+<p class="cap">Calculated times. The exact point where a transistor switches varies from part to part, so allow 25 to 50 ms for the bias delay. What matters is the order.</p>
+@@END@@
+
+@@AREA bias|Module bias|Q6 Q7 Q8 R32 SW2 RV1 C77@@
+<p><b>What it is.</b> The switch and the adjuster for the power module's gate voltage. Anything that wants to stop the transmitter does it here.</p>
+<p><b>How it works.</b> Q6 and Q7 are in series, like two switches in a row. Both must be on: Q6 says "the relays have moved" and Q7 says "the temperature is fine". Then Q8 passes 5 V through SW2 to the trimmer RV1. You set RV1 once, and its wiper is <code>VGG</code>.</p>
+<p>SW2 is a plain thermal switch bolted to the heatsink. It opens at 85 °C and cuts the bias with no help from any chip. That's the backup if the main temperature circuit ever fails.</p>
+@@END@@
+
+@@AREA swr|High-SWR cutoff|U8 R33 RV2 C78 C98@@
+<p><b>What it is.</b> A comparator that stops the transmitter if too much power comes back from the antenna.</p>
+<p><b>How it works.</b> U8 compares <code>VREF</code>, the reflected power, with a level you set on RV2. If it's higher, U8 pulls <code>SEQ</code> to ground and the bias drops. With no output there's no reflection, so U8 lets go, and the sequencer tries again about 35 ms later. If the antenna is really broken, the box pulses gently instead of cooking the module.</p>
+<p>C98 sits right at U8's input, so RF picked up along the way can't cause a false trip or hide a real one.</p>
+@@END@@
+
+@@AREA temp|Temperature sensor and cutoffs|U9 C79 R34 R35 C80 R36 R37 R38 R39 R40 R41 R42 R43 R44 R45 U10 R46 R47 C81@@
+<p><b>What it is.</b> A thermometer on the heatsink and three comparators that act on it.</p>
+<p><b>How it works.</b> U9, an LM35, gives 10 mV per degree Celsius: 0.25 V is 25 °C. Three pairs of resistors make three fixed voltages to compare it with.</p>
+@@SCH comp@@
+<div class="tw"><table class="num"><thead><tr><th>At</th><th>TEMP pad</th><th>What happens</th></tr></thead><tbody><tr><td>45 °C, rising</td><td>0.45 V</td><td>fan starts</td></tr><tr><td>36 °C, falling</td><td>0.36 V</td><td>fan stops</td></tr><tr><td>75 °C, rising</td><td>0.75 V</td><td>bias cut</td></tr><tr><td>66 °C, falling</td><td>0.67 V</td><td>bias allowed again</td></tr><tr><td>under 3 °C</td><td>0.03 V</td><td>bias cut: it thinks the sensor has failed</td></tr></tbody></table></div>
+<p>The gap between on and off is called <b>hysteresis</b>. R43 and R45 make it, by feeding a little of the output back to the input. Without it the fan would chatter on and off. If the sensor's wire breaks or shorts, the reading falls to zero and the bias is cut. It fails safe.</p>
+<p>The 5 V supply is allowed to be 4.8 to 5.2 V, which moves the 75 °C cut anywhere from about 72 to 78 °C <b class="src calc">calc</b>.</p>
+@@END@@
+
+@@AREA fan|Fan drive|C82 L18 C83 D11 J8 Q9 Q14 R57@@
+<p><b>What it is.</b> A switch for any 12 V PC fan.</p>
+<p><b>How it works.</b> Q9 connects the fan's ground wire when the comparator says so. Q14 does the same when the ESP32 asks. Either one can run the fan, and neither can stop the other. L18 and the capacitors keep the fan motor's electrical noise out of the receiver. D11 catches the kick when the fan is switched off.</p>
+@@END@@
+
+@@AREA mon|Monitor|U11 U12 U13 R48 R49 R50 R51 R52 C85 C86 C87 Q10 Q11 Q12 Q13 R53 R54 R55 R56 SW3 L19 C89 U14 C90 D12 C84 C88 C93 C94 C95 C96 C97@@
+<p><b>What it is.</b> A small ESP32 computer with Wi-Fi that watches power, SWR, temperature, voltage and current. <b>Its program hasn't been written yet.</b> The transverter works fully without it.</p>
+<p><b>How it works.</b> U11 reads the voltage across R18 to get the current. U13 holds four buffers, amplifiers with a gain of one, so the ESP32 can look at the detector voltages without loading them. Q10, Q11 and Q12 tell it which stage of transmit the box is in.</p>
+@@SCH mon2@@
+<p>It has two controls. Through Q13 it can pull <code>BIAS_EN</code> low and stop a transmission. Through Q14 it can start the fan. If the ESP32 crashes or has no power, resistors hold both of those off.</p>
+@@SCH mon3@@
+@@SCH mon4@@
+<p>It has its own 5 V regulator, U14, and its own supply filter, because a small computer is a noisy neighbour for a receiver. Pull the jumper SW3 to switch it off completely. If you ever hear a mystery noise, try that first.</p>
+@@END@@
+
+<h3 id="shield">The shield</h3>
+<p>From the first filter to the antenna the transmitter has about 65 dB of gain: a few million times. If one millionth of the output leaked back to the input, the whole thing would oscillate. A copper box over the small-signal side stops that leak. Every wire that crosses under its wall runs inside the board, between two ground layers.</p>
+<h3>Signal levels, stage by stage</h3>
+<p>If you ever get lost, come back to these two charts. Measure at a point, compare, and you'll know which side of it the fault is on.</p>
+@@LEVELS@@
+</section>

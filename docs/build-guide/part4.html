@@ -1,0 +1,154 @@
+<section id="points">
+<h2>Test points</h2>
+<p>There are 18 bare copper pads for a meter or scope probe, a 4-pin header and one RF socket. "Resting" means switched on and not transmitting. All voltages are measured from a GND pad.</p>
+@@TPMAP@@
+<div class="tw"><table class="wide tp"><thead><tr><th>Pad</th><th>Resting</th><th>Transmitting</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td><b>+12V</b></td><td>13.6–13.9 V</td><td>13.3–13.9 V</td><td>Power after SW1 and the 2 A fuse. It follows the supply, so it isn't exactly 12</td></tr>
+<tr><td><b>+5V</b></td><td>4.8–5.2 V</td><td>4.8–5.2 V</td><td>The main regulator, U6. Everything small depends on it</td></tr>
+<tr><td><b>5V RX</b></td><td>4.8–5.2 V</td><td>0 V</td><td>Power to the receive amplifier</td></tr>
+<tr><td><b>5V TX</b></td><td>0 V</td><td>4.8–5.2 V</td><td>Power to the two transmit amplifiers</td></tr>
+<tr><td><b>3V3</b></td><td>3.2–3.4 V</td><td>3.2–3.4 V</td><td>The ESP32's own supply. 0 V with the SW3 jumper off is normal</td></tr>
+<tr><td><b>PTT</b></td><td>about 5 V</td><td>0.4–0.6 V</td><td>The key line. Low means transmit</td></tr>
+<tr><td><b>TX ON</b></td><td>0 V</td><td>4.7–5.2 V</td><td>PTT, turned the right way up</td></tr>
+<tr><td><b>COIL</b></td><td>13.6–13.9 V</td><td>under 0.3 V</td><td>Low pulls both relays in</td></tr>
+<tr><td><b>SEQ</b></td><td>0 V</td><td>4.6–5.2 V after about 0.3 s</td><td>The delayed "go". Pulsing means the SWR cutoff is tripping. A meter pulls it down slightly, which is normal</td></tr>
+<tr><td><b>BIAS EN</b></td><td>4.7–5.2 V</td><td>4.7–5.2 V</td><td>"Temperature is fine". Near 0 means too hot, below 3 °C, sensor fault, or the ESP32 has stopped it</td></tr>
+<tr><td><b>VGG</b></td><td>0 V</td><td>your setting, 4.2–4.7 V</td><td>The module's bias. <b>Any voltage here at rest is a fault</b></td></tr>
+<tr><td><b>TEMP</b></td><td>0.20 V at 20 °C</td><td>up to 0.60 V</td><td>10 mV per °C. Fan at 0.45, cut at 0.75</td></tr>
+<tr><td><b>I+ to I−</b></td><td>under 0.1 mV</td><td>17–22 mV at 50 W</td><td>Module current: 1 mV is 0.5 A. Meter on its millivolt range, one lead on each</td></tr>
+<tr><td><b>J6 FWD</b></td><td>0 V</td><td>1.5–2.4 V at 50 W</td><td>Forward power. See the chart below</td></tr>
+<tr><td><b>J6 REF</b></td><td>0 V</td><td>under 0.2 V into a good load</td><td>Reflected power</td></tr>
+<tr><td><b>J6 5V, GND</b></td><td>4.8–5.2 V</td><td>4.8–5.2 V</td><td>Supply for test jigs. Keep it under 50 mA</td></tr>
+<tr><td><b>GND</b> × 4</td><td colspan="2">0 V</td><td>Use the one nearest your probe</td></tr>
+<tr><td><b>J9 DRIVE TEST</b></td><td>nothing</td><td>+15 to +19 dBm</td><td>RF into 50 Ω. Works only with C99 fitted and the module <em>not</em> fed</td></tr>
+</tbody></table></div>
+<div class="note"><p>Meter leads act as aerials next to a 50 W transmitter. If a reading jumps about while you're keyed, twist the leads together, keep them away from the output side, and trust the reading at low power more.</p></div>
+<h3 id="fwdref">What FWD and REF should read</h3>
+@@DETECT@@
+<p class="cap">Calculated from the printed coupler, less a quarter volt for the diode. Expect your own to differ by 25% or so. Measure yours against a good power meter once and write the numbers down.</p>
+<h3>Supply current as a health check</h3>
+<div class="tw"><table class="num"><thead><tr><th>State</th><th>Current at 13.8 V</th></tr></thead><tbody>
+<tr><td>SW1 off</td><td>under 2 mA</td></tr><tr><td>Resting, no RF chips fitted</td><td>10–30 mA</td></tr><tr><td>Resting, receive amplifier fitted</td><td>95–145 mA</td></tr><tr><td>The same with the ESP32 on</td><td>130–300 mA</td></tr><tr><td>Keyed, no module bias</td><td>230–340 mA, plus the ESP32</td></tr><tr><td>The fan running</td><td>add what its label says</td></tr><tr><td>Keyed, 50 W out</td><td>8.5–11 A</td></tr></tbody></table></div>
+</section>
+
+<section id="tuning">
+<h2>Tuning guide</h2>
+<p>Everything on the board that can be adjusted, and when:</p>
+<div class="tw"><table class="wide"><thead><tr><th>Adjuster</th><th>Sets</th><th>Set it in</th><th>Target</th></tr></thead><tbody>
+<tr><td>C3, C6, C9 and L1–L3</td><td>Transmit filter 1</td><td>Stage 4, touch up in 13</td><td>Flat, 144 to 148 MHz</td></tr>
+<tr><td>C18, C21, C24 and L5–L7</td><td>Transmit filter 2</td><td>Stage 4, touch up in 13</td><td>Flat, 144 to 148 MHz</td></tr>
+<tr><td>C38, C41, C44 and L10–L12</td><td>Receive filter 3</td><td>Stage 4, touch up in 13</td><td>Flat, 144 to 148 MHz</td></tr>
+<tr><td>L16, L17 spacing</td><td>Output filter match</td><td>Stage 7</td><td>S11 of −14 dB or lower</td></tr>
+<tr><td>C73, C74 (optional parts)</td><td>Cancels the relay's stray coil</td><td>Stage 7, only if needed</td><td>As above</td></tr>
+<tr><td>RV1, BIAS</td><td>Power module gate voltage</td><td>Stage 14</td><td>50 W at full drive, near 4.4 V</td></tr>
+<tr><td>RV2, SWR TRIP</td><td>Reflected power that stops transmit</td><td>Stage 15</td><td>0.80 V</td></tr>
+<tr><td>The radio's drive level</td><td>Level into the mixer</td><td>Stage 9</td><td>+17 dBm at J9, never over +20</td></tr></tbody></table></div>
+
+<h3 id="tune-bpf">The three band-pass filters</h3>
+<p>You're tuning three swings to the same rhythm. They're joined, so moving one disturbs the others a little. That's why you go round more than once.</p>
+@@FILTER@@
+<ol class="do">
+<li>Use the 100 to 200 MHz calibration, made at the <em>tips</em> of the pigtails. Show S21 and S11 together, 10 dB per division.</li>
+<li>Connect to the filter as in <a href="#s4">stage 4</a>. Keep the two pigtails apart and pointing away from each other.</li>
+<li>Look for the hump. If it's well below 144 MHz, the coils are too strong: <b>stretch</b> all three a little. If it's well above 148, <b>squeeze</b> them.</li>
+<li>Put a marker at 146 MHz. With a <b>plastic</b> tool, turn the first trimmer for the most S21. Then the second, then the third. A metal screwdriver changes the tuning as it touches.</li>
+<li>Go round again, two or three times, until nothing improves.</li>
+<li>Now stop watching the peak and watch the <b>shape</b>. Put markers at 144, 146 and 148. Use tiny moves to make the top level.</li>
+<li>Look at S11. A well-tuned filter shows two or three dips across the band, all below −12 dB. Use the first and last trimmers to level them.</li>
+<li>Take your hand and the tool away before you believe any reading.</li>
+</ol>
+<div class="tw"><table class="wide"><thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr><td>A narrow peak instead of a flat top</td><td>The three aren't on the same frequency</td><td>Go round again, from the middle trimmer</td></tr>
+<tr><td>The top slopes down to the right</td><td>Too much capacitance</td><td>Turn all three trimmers back by the same small amount</td></tr>
+<tr><td>The top slopes down to the left</td><td>Too little capacitance</td><td>Turn all three up by the same small amount</td></tr>
+<tr><td>A trimmer ends at one stop</td><td>Its coil is off by more than about 11%</td><td>At maximum capacitance, squeeze that coil. At minimum, stretch it. Then start again</td></tr>
+<tr><td>A trimmer peaks twice in one full turn</td><td>Normal. It passes the right value going up and coming down</td><td>Either one is fine</td></tr>
+<tr><td>Flat, but 5 dB loss or more</td><td>A poor joint, an ordinary capacitor in the wrong spot, or flux in a trimmer</td><td>Reheat the coil joints first</td></tr>
+<tr><td>Almost nothing gets through</td><td>An open part or a short</td><td>Check each 2.4 pF capacitor, then each coil's enamel</td></tr></tbody></table></div>
+<p><b>How sensitive is it?</b> In simulation, moving one trimmer by 1 pF, about a seventh of its range, costs up to 0.4 dB somewhere in the band and brings the worst S11 up to between −10 and −16 dB. So small moves are enough.</p>
+<p><b>Coil length.</b> A 3-turn coil on a 5 mm bit comes to about 42 nH at 4.5 mm long, 39 at 5 mm and 37 at 5.5 mm <b class="src calc">calc</b>. Half a millimetre moves it about 7%.</p>
+
+<h3 id="tune-lpf">Output filter and relay</h3>
+<ol class="do">
+<li>With the setup of <a href="#s7">stage 7</a>, watch S11 at the module's output pad from 140 to 150 MHz, keyed.</li>
+<li>Find the dip. The design puts it near 144 MHz, below −25 dB.</li>
+<li>If the dip is <b>below</b> the band, stretch both coils slightly. If it's <b>above</b>, squeeze them. Move both by the same amount. Making both coils 5% stronger costs about 7 dB of match at 148 MHz <b class="src calc">calc</b>.</li>
+<li>Get S11 below −14 dB (SWR 1.5) from 144 to 148 MHz. Below −17 is good, and there's no need to chase more.</li>
+<li>If the coils can't do it, the relay is probably the cause. Fit 2.2 pF high-Q capacitors at C73 and C74, both together, and try again. In simulation that takes the relay from SWR 1.2–1.45 down to under 1.2.</li>
+<li>Check 288 MHz afterwards. Stretching the coils costs a little harmonic filtering: about 1 dB for 5%.</li>
+</ol>
+
+<h3 id="tune-bias">RV1: bias and output power</h3>
+<p>The gate voltage works like a throttle limit. These are Mitsubishi's typical curves at 144 MHz, 12.5 V and full drive, read by eye from the graph:</p>
+@@BIASCHART@@
+<ul class="plain">
+<li>The curve is steep. Near 4.4 V, a tenth of a volt is worth about 10 W. Turn RV1 slowly.</li>
+<li>It drifts with temperature. Set it with the heatsink warm, then check it cold.</li>
+<li><b>For FM, CW and digital modes,</b> set 50 W at full drive as in <a href="#s14">stage 14</a>. The radio then can't push it higher.</li>
+<li><b>For SSB,</b> run less drive, so peaks reach 30 to 40 W. A module held back by its bias distorts on voice peaks. More bias with less drive is cleaner. It also idles at a much higher current and takes away the 50 W limit, so get someone experienced to help before you try it.</li>
+</ul>
+
+<h3 id="tune-swr">RV2: high-SWR cutoff</h3>
+<div class="tw"><table class="num"><thead><tr><th>RV2, volts</th><th>Trips at 50 W near</th><th>Use</th></tr></thead><tbody><tr><td>0.30</td><td>SWR 1.7</td><td>Testing only</td></tr><tr><td>0.50</td><td>SWR 2.0–2.3</td><td>Cautious</td></tr><tr><td><b>0.80</b></td><td><b>SWR 3</b></td><td><b>Normal</b></td></tr><tr><td>1.35 (maximum)</td><td>SWR 5 to 9</td><td>Don't use</td></tr></tbody></table></div>
+<p class="cap">Calculated for a quarter-volt diode drop. It responds to reflected <em>power</em>, so at 10 W it takes a much worse antenna to trip it.</p>
+<p>If it trips on an antenna that measures well, look for a bad plug or water in the coax before you turn RV2 up.</p>
+
+<h3 id="tune-drive">Drive level from the radio</h3>
+<ul class="plain"><li>RF1 can give up to +17 dBm. Set the limit in the radio program to whatever gave +17 dBm at J9 in stage 9.</li><li>If the 147.4 MHz spur or your signal's width is too high, lower the drive first. Mixer spurs fall two or three times faster than the signal does.</li><li>Recheck the drive after a change of radio program. A new program may set the level differently.</li></ul>
+</section>
+
+<section id="faults">
+<h2>When something's wrong</h2>
+<p>Start with the supply current and the +5V pad. They settle half of all faults. Then use the level chart to halve the chain, and halve it again.</p>
+<div class="tw"><table class="wide"><thead><tr><th>What happens</th><th>Look here first</th></tr></thead><tbody>
+<tr><td>Dead, no green light</td><td>The supply's own fuse, F1, F2, SW1, then +12V</td></tr>
+<tr><td>The 15 A fuse blows at once</td><td>Leads reversed, so D3 did its job. Then a short on the I− line</td></tr>
+<tr><td>Deaf on receive</td><td>116 MHz at J3. Then 5V RX, then U4's pad 3, then COIL (it should be high)</td></tr>
+<tr><td>Receives strong signals only</td><td>U4's 97 mA, then K2, then L20</td></tr>
+<tr><td>FM broadcast stations heard on 2 m</td><td>Filter 3's tuning, or the shield lid</td></tr>
+<tr><td>A hum or birdie that comes and goes</td><td>Pull SW3 to switch off the ESP32. Then stop the fan</td></tr>
+<tr><td>Red light on but no power out</td><td>BIAS EN, SEQ and VGG, in that order. If all are right, measure the drive</td></tr>
+<tr><td>BIAS EN stays low</td><td>Too hot, or below 3 °C, or a broken lead on U9. TEMP will tell you</td></tr>
+<tr><td>Power pulses on and off</td><td>The SWR cutoff. Check the antenna, then REF</td></tr>
+<tr><td>VGG is fine, no current</td><td>I− voltage, then the module's leads. The module may have failed</td></tr>
+<tr><td>Current, but no RF out</td><td>Drive missing: C59, U2, U3. Then K1</td></tr>
+<tr><td>Power with no drive</td><td>It's oscillating. Ground strips, shield lid, C60 to C63</td></tr>
+<tr><td>Low power, high current</td><td>Output filter, or the dummy load's SWR</td></tr>
+<tr><td>Power fades within a minute</td><td>Heat. Thermal paste, module screws, fan direction</td></tr>
+<tr><td>TEMP jumps when keyed</td><td>RF getting into the sensor's leads. Check C80 and the shield, and report it: it's one of the open questions in this design</td></tr>
+<tr><td>The radio program loses the ESP32 on transmit</td><td>Clip-on ferrite on the USB cable, or unplug it</td></tr></tbody></table></div>
+</section>
+
+<section id="record">
+<h2>Your settings</h2>
+<p>Fill these in when you finish. They're the reference for every later repair.</p>
+@@CHECKS
+r1|VGG at 50 W|near 4.4 V|data|
+r2|Current at 50 W|about 10 A|data|
+r3|FWD pin at 50 W|about 1.9 V|calc|
+r4|RV2 middle pin|0.80 V|calc|
+r5|Radio drive setting for 50 W|your radio's own scale|rule|
+r6|Drive at J9, full|+17 dBm|calc|
+r7|Receive gain, antenna to RX OUT|+14 dB|calc|
+r8|Worst harmonic or spur, and its frequency|60 dB down or more|rule|
+r9|TEMP after 10 minutes on and off|under 0.70 V|rule|
+@@
+<h3>Words used here</h3>
+<dl class="gl">
+<dt>Attenuator, or pad</dt><dd>Resistors that throw away a known amount of signal, and keep the 50 ohms steady</dd>
+<dt>Choke</dt><dd>A coil that passes DC and blocks RF</dd>
+<dt>Comparator</dt><dd>A chip that says which of two voltages is higher</dd>
+<dt>IF</dt><dd>Intermediate frequency. Here, the 28 to 32 MHz side</dd>
+<dt>Insertion loss</dt><dd>What a filter takes from the signal you want</dd>
+<dt>LO</dt><dd>Local oscillator. Here, 116 MHz</dd>
+<dt>P1dB</dt><dd>The output level where an amplifier starts to run out: it gives 1 dB less than it should</dd>
+<dt>PTT</dt><dd>Push to talk. The signal that means "transmit"</dd>
+<dt>Q</dt><dd>How little a coil or capacitor loses. High Q means low loss and sharp tuning</dd>
+<dt>Resonator</dt><dd>A coil and capacitor tuned to one frequency</dd>
+<dt>S11, S21</dt><dd>What bounces back from port 1, and what gets from port 1 to port 2</dd>
+<dt>Spur</dt><dd>Any signal you didn't mean to make</dd>
+<dt>SWR</dt><dd>How well something matches 50 ohms. 1 is perfect</dd>
+</dl>
+<h3>Where the numbers come from</h3>
+<p>The filter, coupler, timing and temperature figures were simulated from the project's schematic. Part limits come from the makers' datasheets: <a href="https://www.changpuak.ch/electronics/airband/PGA-103+-4.pdf">PGA-103+</a>, <a href="https://pe2bz.philpem.me.uk/Reference/-%20Mini-Circuits/html2/ADE-1.htm">ADE-1</a> and <a href="https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra80h1415m1.pdf">RA80H1415M1</a>. The radio's connections come from the <a href="https://github.com/softerhardware/Hermes-Lite2/wiki/External-Connections">Hermes Lite 2 wiki</a>, and its 116 MHz level from <a href="https://groups.google.com/g/hermes-lite/c/x0r3t9Ge3Nc">one owner's measurement</a>.</p>
+</section>

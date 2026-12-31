@@ -1,0 +1,400 @@
+<section id="gear">
+<h2>Test equipment</h2>
+<div class="tw"><table class="wide"><thead><tr><th>Tool</th><th>What it's for here</th><th>Watch out</th></tr></thead><tbody>
+<tr><td><b>Multimeter</b></td><td>Voltages, resistance, shorts. Most of the tests</td><td>On the test pads only. Don't put its leads on an RF line while you measure RF</td></tr>
+<tr><td><b>Adjustable supply,</b> 13.8 V, 15 A, with a current limit</td><td>Powers everything. The current limit saves parts when something's wrong</td><td>Set the voltage and limit <em>before</em> connecting the board. Never above 15 V</td></tr>
+<tr><td><b>NanoVNA</b></td><td>Tunes the filters, checks SWR</td><td>Never connect it to anything that's transmitting. Use a 40 dB attenuator on port 1 when you measure an amplifier</td></tr>
+<tr><td><b>TinySA</b> or another spectrum analyzer</td><td>Shows which signals are present and how strong</td><td>Too much power destroys it. Work out the level first, then add attenuators to keep it under −10 dBm</td></tr>
+<tr><td><b>Oscilloscope,</b> 2 channels, 20 MHz or better</td><td>Checks the order of the sequencer. A cheap one is fine</td><td>10× probe on the slow-signal pads, with its short ground spring on a GND pad</td></tr>
+<tr><td><b>RF power meter</b> for 144 MHz, 5 to 100 W</td><td>Sets the output power</td><td>Many short-wave meters read wrong at 144 MHz</td></tr>
+<tr><td><b>Dummy load,</b> 50 Ω, 100 W, good at 144 MHz</td><td>Absorbs the power instead of an antenna</td><td>It gets hot. Check it on the NanoVNA first: SWR under 1.2 at 146 MHz</td></tr>
+<tr><td><b>Attenuators:</b> 40 dB small, and 60 dB in total with the first one rated 100 W</td><td>Protects the NanoVNA and TinySA</td><td>The power rating matters on the first one only. Check which end is the input</td></tr>
+<tr><td><b>Thermometer</b> (a meter's probe is fine)</td><td>Checks the fan and heat cutoff</td><td>Press it to the metal, with a dab of paste</td></tr>
+</tbody></table></div>
+
+<h3>Small things to make first</h3>
+<ul class="plain">
+<li><b>Two coax pigtails.</b> Thin coax (RG-316 or RG-178), about 100 mm, with an SMA plug on one end. Strip the other end to 3 mm of centre wire and a 3 mm twist of braid. Shorter is better.</li>
+<li><b>A calibration set for the pigtails.</b> You need the NanoVNA to measure from the pigtail's <em>tip</em>, not its plug. Leave the tip open for OPEN, solder centre to braid for SHORT, and solder two 100 Ω chips side by side across it for LOAD. For THROUGH, solder the two tips together. Calibrate 50 to 500 MHz for the general looks, and again for 100 to 200 MHz for tuning. Save each in its own slot.</li>
+<li><b>A temporary 5 V regulator.</b> The main one, U6, bolts to the heatsink, so it can't go in until the case is built. Until then, borrow U14 (the same part): bolt it to a scrap of aluminium and run three short wires to U6's holes. The square hole is the 12 V input, the middle is ground and the third is the 5 V output.</li>
+<li><b>A fake temperature sensor.</b> A 4.7 kΩ resistor from the 5V pin of J6 to one end of a 1 kΩ potentiometer, the other end to ground, and the wiper on the TEMP pad. It gives about 0 to 0.85 V, which stands for 0 to 85 °C.</li>
+<li><b>A push button on an RCA plug,</b> to key PTT by hand.</li>
+</ul>
+<div class="note"><h3>How to put a limit on trouble</h3><p>Before each power-up, set the supply's current limit to the number given in that stage. If the supply drops into current limit, switch off and look for the cause. Don't raise the limit to get past it.</p></div>
+</section>
+
+<section id="order">
+<h2>The build order at a glance</h2>
+<p>The order follows three rules. Passive parts come first, because they can be measured with no power. The safety circuits come before anything they protect. The power module, the dearest part, goes in last, when everything feeding it is known to be good.</p>
+@@STAGEMAP@@
+</section>
+
+<section id="build">
+<h2>Build and test</h2>
+
+@@STAGE s0|Before you spend money|@@
+<p>Two things could sink the project before you pick up an iron. Check them first.</p>
+@@DO@@
+<li>Buy the case and measure its inside: width, slot height, screw positions, and how far the rails reach over the board. Those numbers set the board's outline.</li>
+<li>Print the board and both end plates at full size. Lay the real connectors, switch and Powerpole on the paper.</li>
+<li>Get the 116 MHz output working on your Hermes Lite 2. No ordinary radio program turns on the CL2 connector. It takes a short Python script, and <code>rf/lo.py</code> in the project has the settings for it.</li>
+<li>Connect CL2 to the TinySA through a 20 dB attenuator and measure it.</li>
+<li>Have someone with RF power experience review the schematic and board.</li>
+@@CHECKS
+s0a|Case measured, and every connector fits the paper print|Everything lines up|rule|Change the outline before you order
+s0b|CL2 at 116 MHz, attenuator added back in|+8 to +11 dBm|data|Nothing there: the script didn't reach the clock chip. Too low: check the 20 dB sum and the cable
+s0c|CL2 frequency|116.000 MHz, within 5 kHz|calc|A steady offset is fine. You can correct it in the radio program
+s0d|Someone else has reviewed the design|Done, and their points answered|rule|Don't order the board yet
+@@
+@@ENDSTAGE@@
+
+@@STAGE s1|Look over the board as it arrives|@@
+<p>The board shop fits 122 of the cheap, common parts. Find any problem now, while the board is still easy to send back.</p>
+@@DO@@
+<li>Under a magnifier, look for missing parts, parts standing on end, and solder bridges between the legs of U8 and the transistors.</li>
+<li>Set the meter to ohms. Put the black lead on a GND pad and the red lead on each pad below. Wait for the reading to settle, as capacitors charge up.</li>
+@@CHECKS
+s1a|+12V pad to GND|Over 1 kΩ|rule|A short: look at C57 and U8 first
+s1b|+5V pad to GND|Over 1 kΩ|rule|A short: look at C56 and the transistors Q2, Q3, Q4 and Q8
+s1c|I+ pad and I− pad to GND|Over 100 kΩ, climbing|rule|This is the 15 A line. Don't go on until any short is found
+s1d|3V3 pad to GND|Over 1 kΩ|rule|Look at C84
+s1e|5V TX pad and 5V RX pad to GND|Over 1 kΩ|rule|Look at C12 to C14 and C27 to C29, or C32 to C34
+@@
+@@ENDSTAGE@@
+
+@@STAGE s2|Solder the small RF parts and the coils|C1 C4 C7 C10 C16 C19 C22 C25 C36 C39 C42 C45 C2 C8 C17 C23 C37 C43 C46 C47 C49 C91 C92 L4 L8 L9 L13 L14 L15 L20 L1 L2 L3 L5 L6 L7 L10 L11 L12 C3 C6 C9 C18 C21 C24 C38 C41 C44 J1 J2 J3@@
+<p>These are the parts of the three band-pass filters, the splitter and the small low-pass filters. No chip goes in yet.</p>
+@@DO@@
+<li>Take out one value at a time. These chips have no markings, and a swapped 15 pF and 8.2 pF looks identical. Check each strip on the meter's capacitance range if you have one.</li>
+<li>Solder the chips. Tack one end, straighten the part, solder the other end, then go back to the first.</li>
+<li>Wind nine coils: 3 turns of 0.8 mm enamelled wire, close together, on a 5 mm drill bit. Spread each to 5 mm long. Scrape and tin the ends.</li>
+<li>Fit the coils with their legs as short as you can. Every extra millimetre of leg shifts the tuning.</li>
+<li>Fit the nine trimmers. The chamfered end goes to pad 1, the signal side. Heat the pad, not the trimmer, and keep flux out of it.</li>
+<li>Set each trimmer about half way.</li>
+<li>Slip the rear plate over the three SMA jacks as a guide, solder one leg of each, check they sit straight, then solder the rest.</li>
+@@CHECKS
+s2a|Across each trimmer (its coil is beside it)|Under 1 Ω|calc|Open: the coil's enamel wasn't scraped off, or a cold joint
+s2b|J1 centre pin to GND|About 47 Ω|calc|51 Ω in parallel with 561. Something else: check R1, R2 and R3
+s2c|J2 centre pin to GND|About 155 Ω|calc|300 Ω in parallel with 320. Check R10, R11 and R12
+s2d|J3 centre pin to GND|No reading (open)|calc|C48 blocks DC. A short means solder on the SMA jack
+s2e|U1 pad 3, U2 pad 1, U4 pad 1 and U5 pad 3, each to GND|No reading (open)|calc|A capacitor blocks DC at each of these. A short means a solder bridge
+@@
+@@ENDSTAGE@@
+
+@@STAGE s3|Check the passive parts with the NanoVNA|@@
+<p>S21 is how much gets <em>through</em>. S11 is how much <em>bounces back</em>. Loss shows as a negative number, so −1.8 dB means 1.8 dB lost.</p>
+<p>The empty pads of U1 to U5 are your connection points. Solder a pigtail's centre to the pad named below, and its braid to a ground pad right beside it.</p>
+@@DO@@
+<li>Recall the 50 to 500 MHz calibration, or make a new one from 10 to 500 MHz for the two 28 MHz tests.</li>
+<li>Work through the table. Use short joints, and don't leave the iron on the pads long.</li>
+<li>For the splitter, solder a 51 Ω resistor from the <em>other</em> mixer's pad 6 to ground. A splitter reads wrong with one output open.</li>
+@@CHECKS
+s3a|<b>Transmit attenuator:</b> J1 to U1 pad 2, at 28 MHz|S21 −26 to −28 dB|calc|Check R1 to R3
+s3b|<b>Splitter, transmit side:</b> J3 to U1 pad 6, at 116 MHz|S21 −3 to −4.5 dB|calc|Check L14, C50 and C49
+s3c|<b>Splitter, receive side:</b> J3 to U5 pad 6, at 116 MHz|Within 0.5 dB of the other side|calc|A difference means one arm has a wrong value
+s3d|<b>Splitter input,</b> S11 at 116 MHz|−15 dB or lower|calc|Usually the missing 51 Ω on the other side
+s3e|<b>Receive output filter:</b> U5 pad 2 to J2, at 28 to 30 MHz|S21 −3 to −4.5 dB|calc|Check C46, C47 and L13
+s3f|The same path at 116 MHz|S21 −22 dB or lower|calc|L13 or a capacitor is missing or the wrong value
+@@
+<p>Take the 51 Ω resistor and pigtails off, and clean the pads with solder wick.</p>
+@@ENDSTAGE@@
+
+@@STAGE s4|Tune the three filters|@@
+<p>This is the slowest job of the build and the one that matters most for how well it works. Allow an evening. The full method is in the <a href="#tune-bpf">tuning guide</a>. The connections and targets are here.</p>
+<div class="tw"><table><thead><tr><th>Filter</th><th>Port 1 to</th><th>Port 2 to</th><th>Trimmers, in order</th></tr></thead><tbody>
+<tr><td>1, transmit</td><td>U1 pad 3</td><td>U2 pad 1</td><td>C3, C6, C9</td></tr><tr><td>2, transmit</td><td>U2 pad 3</td><td>U3 pad 1</td><td>C18, C21, C24</td></tr><tr><td>3, receive</td><td>U4 pad 3</td><td>U5 pad 3</td><td>C38, C41, C44</td></tr></tbody></table></div>
+@@CHECKS
+s4a|<b>Filter 1</b> S21, 144 to 148 MHz|−1.8 to −3 dB, flat within 0.5 dB|calc|Lopsided: retune. Over 4 dB: a wrong value or a poor joint
+s4b|Filter 1 S11, 144 to 148 MHz|−12 dB or lower|calc|Touch up C3 and C9
+s4c|Filter 1 S21 at 116 MHz|−40 dB or lower|calc|Move the pigtails apart, then check values
+s4d|<b>Filter 2</b> S21, 144 to 148 MHz|−13 to −15 dB, flat within 0.5 dB|calc|This includes its 11.4 dB attenuator, so it isn't a fault
+s4e|Filter 2 S21 at 116 MHz|−50 dB or lower|calc|Leakage between the pigtails can hide the true figure
+s4f|<b>Filter 3</b> S21, 144 to 148 MHz|−1.8 to −3 dB, flat within 0.5 dB|calc|As for filter 1
+s4g|Filter 3 S11, 144 to 148 MHz|−12 dB or lower|calc|Touch up C38 and C44
+s4h|Filter 3 S21 at 88 MHz|−60 dB or lower|calc|You may only see the NanoVNA's own floor, which is fine
+s4i|No trimmer sits at the end of its travel|All between the ends|calc|Squeeze or stretch that coil and tune again
+@@
+<p>Save a picture of each trace. If the finished box ever acts up, you'll want them.</p>
+@@ENDSTAGE@@
+
+@@STAGE s5|Power and control circuits|D3 F1 F2 R18 C54 C63 D1 D2 D8 D10 R39 R43 R45 U10 RV1 RV2 SW1 D4 D5 J4 J5 J6 J8 SW3 L18 C82 K1 K2@@
+<p>Now the board gets its supply, relays and sequencer. There's still no RF part that could be damaged.</p>
+@@DO@@
+<li>Solder U10 and the small parts. Match every pin 1 mark. Check the stripe on D3, C54, C63 and C82, and the direction of each BAT54.</li>
+<li>Fit both end plates dry. Solder one pin of each edge connector, check that everything lines up, then solder the rest. Bend the lights' legs so they sit 3.5 mm above the board.</li>
+<li>Turn RV1 until its wiper (the VGG pad) reads 0 Ω to ground.</li>
+<li>Wire the temporary 5 V regulator into U6's holes. Leave the jumper off SW3.</li>
+<li>Leave the 15 A fuse out for now. Check the Powerpole's polarity with the meter: the red housing is +.</li>
+<li>Set the supply to 13.8 V with a <b>100 mA</b> limit. Fit the fuse, switch SW1 off, and connect.</li>
+<li>Work down the table. Press the PTT button where it says "keyed". Raise the limit to 200 mA for the keyed tests.</li>
+@@CHECKS
+s5a|Before power, SW1 off: I+ pad to GND, black lead on GND|Over 10 kΩ, climbing|rule|D3 or C54 is backwards, or there's a bridge
+s5b|Before power: +12V pad to COIL pad, red lead on +12V|255 to 310 Ω|calc|This is both relay coils in parallel. Near 360: K2 is missing. Near 1.3 kΩ: K1 is
+s5c|SW1 off: supply current|Under 2 mA after a second|calc|Over that: D3 or C54 is leaking or backwards
+s5d|SW1 off: I− pad to GND|13.7 to 13.9 V|calc|Zero: F1 or R18. This line stays live whatever SW1 does
+s5e|SW1 on: +12V pad|13.6 to 13.9 V, green light on|calc|Zero: F2 or SW1
+s5f|SW1 on: +5V pad|4.8 to 5.2 V|data|Stop if it's over 5.2. The amplifiers' limit is 6 V
+s5g|SW1 on, resting: supply current|10 to 30 mA|calc|High: feel for a warm part, with power off
+s5h|Keyed: supply current|65 to 110 mA|calc|Low: a relay coil isn't pulling in. You should hear K1 click
+s5i|PTT pad, resting then keyed|5 V, then about 0.5 V|calc|Never drops: J5 or R19
+s5j|TX ON pad, resting then keyed|0 V, then 4.9 V or more, red light on|calc|Q4, R28 or R29
+s5k|COIL pad, resting then keyed|13.8 V, then under 0.3 V|calc|Q5, D8 or R30
+s5l|5V RX pad, resting then keyed|About 5 V, then 0 V|calc|Q1, Q2 or D1
+s5m|5V TX pad, resting then keyed|0 V, then about 5 V|calc|Q3 or D2. Both 5V RX and 5V TX on together is a fault: stop
+s5n|BIAS EN pad with no sensor fitted|Under 0.3 V|calc|This one <em>should</em> be low. The missing sensor looks like a fault, so the bias is blocked. If it reads 5 V, the fail-safe doesn't work: check R41 and U10
+@@
+@@ENDSTAGE@@
+
+@@STAGE s6|Prove the safety circuits|@@
+<p>These circuits must stop the transmitter when something goes wrong. Test them with fake signals now, before there's anything to protect.</p>
+@@DO@@
+<li>Connect the fake temperature sensor to the TEMP pad. Set it to 0.25 V, which stands for 25 °C.</li>
+<li>Put a <b>temporary wire link</b> across the two holes of SW2, the heat switch. It comes out again when the real switch goes in.</li>
+<li>Plug a fan into J8. Raise the supply limit to 600 mA.</li>
+<li>Turn the fake sensor slowly and note the voltage where each thing happens. The fan and the bias switch at different points going up and coming down. That's meant to happen.</li>
+<li>For the bias range, key PTT and turn RV1 from end to end while you read VGG. Set it to 4.4 V for the timing tests, and <b>back to 0 V when you finish</b>.</li>
+<li>For the SWR test, set RV2's middle pin to 0.80 V. Then touch a 33 kΩ resistor from the 5V pin of J6 to its REF pin. That puts about 1.2 V on REF, like a bad antenna.</li>
+@@CHECKS
+s6a|TEMP pad when the fan starts, going up|0.44 to 0.48 V|calc|Never starts: Q9, R46, or the fan's plug
+s6b|TEMP pad when the fan stops, coming down|0.35 to 0.41 V|calc|Same as the start point: R43 is missing
+s6c|TEMP pad when BIAS EN drops, going up|0.72 to 0.79 V|calc|<b>Must work.</b> Check R38, R39 and U10
+s6d|TEMP pad when BIAS EN returns, coming down|0.63 to 0.71 V|calc|Same as the cut point: R45 is missing
+s6e|TEMP pad shorted to GND: BIAS EN|Under 0.3 V|calc|<b>Must work.</b> Check R40, R41 and U10
+s6f|VGG pad, resting|0 V|calc|Any voltage here means the module could conduct on receive. Find it now
+s6g|VGG pad, keyed, RV1 end to end|0 V to about 5 V, never over 5.2|calc|Backwards or stuck: RV1 or Q8
+s6h|Keyed at 4.4 V, then TEMP shorted to GND|VGG falls to 0 V|calc|<b>Must work.</b> Check Q7
+s6i|RV2 middle pin, end to end|0 V to about 1.35 V|calc|Check R33
+s6j|Keyed at 4.4 V, 33 kΩ from 5V to REF|SEQ and VGG fall to about 0|calc|<b>Must work.</b> Check U8 and RV2. VGG may pulse, because it retries
+s6k|Take SW2's link out while keyed|VGG falls to 0 V|calc|Something is feeding the bias another way
+@@
+<h4>Then check the order with the oscilloscope</h4>
+<p>Put channel 1 on the PTT pad and trigger on its falling edge. Move channel 2 from pad to pad.</p>
+@@CHECKS
+s6l|Key down: PTT falling to VGG rising|25 to 50 ms|calc|Much shorter: R31 or C76. The relays wouldn't have time to move
+s6m|Key down: PTT falling to 5V TX rising|6 to 20 ms|calc|R17 or C53
+s6n|Key up: PTT rising to VGG below 3 V|5 to 11 ms|calc|D10 or C77. The module is off below about 3 V
+s6o|Key up: PTT rising to COIL rising|11 to 20 ms, and always after VGG is below 3 V|calc|<b>Must be in this order.</b> Check D8, C75 and R30
+s6p|Key up: PTT rising to 5V RX rising|25 to 60 ms|calc|R14 or C52
+@@
+<div class="note warn"><p>Turn RV1 back to 0 V and take the link out of SW2's holes. Don't go on if any line marked "must work" failed.</p></div>
+@@ENDSTAGE@@
+
+@@STAGE s7|Output filter, SWR pickup and relays|C64 C65 C66 C67 C68 C69 C70 L16 L17 R22 R23 D6 D7 R26@@
+<p>This is the path that will carry 50 W. You'll check it at a thousandth of a milliwatt first.</p>
+@@DO@@
+<li>Solder the seven white high-Q capacitors flat, with full joints at both ends. C73 and C74 stay empty.</li>
+<li>Wind two coils: 4 turns of 1.2 mm wire on a 6 mm drill bit, spread to 9 mm long. Rest their feet on the pads, so the turns stand clear of the board.</li>
+<li>Keep the module's 13.8 V pad dead for this test, because it's right beside where you'll connect. <b>Unplug J4, switch SW1 off, and feed 13.8 V into the +12V pad</b> with the supply's minus on a GND pad.</li>
+<li>Solder one pigtail to the module's output pad (U7 lead 4, the one leading to L16) and the other to the antenna hole, with braids to the nearest ground.</li>
+<li>Key PTT for the transmit tests and release it for the receive tests.</li>
+<li>For the last two, move the first pigtail to U4 pad 1.</li>
+@@CHECKS
+s7a|Meter, no power: D6's plain end to GND|65 to 72 Ω|calc|137 Ω: the other resistor or the printed line is open
+s7b|Meter: antenna hole to GND|About 100 kΩ|calc|Under 1 kΩ: a bridge at K1, or C74 fitted by mistake
+s7c|Keyed: module pad to antenna, 144 to 148 MHz|S21 −0.4 to −1 dB|calc|Over 1.5 dB: coils or relay
+s7d|Keyed: S11 at the module pad, 144 to 148 MHz|−14 dB or lower|calc|Adjust L16 and L17, then consider C73 and C74. See the <a href="#tune-lpf">tuning guide</a>
+s7e|Keyed: S21 at 288 MHz|−30 dB or lower|calc|A wrong capacitor, or the pigtails are too close together
+s7f|Keyed: S21 at 432 MHz|−45 dB or lower|calc|As above
+s7g|Released: antenna to U4 pad 1, 146 MHz|S21 −0.3 to −1 dB|calc|Check K1, K2, L20, C91 and C92
+s7h|Keyed: antenna to U4 pad 1, 146 MHz|S21 −45 dB or lower|rule|<b>This protects the receiver.</b> If it's poor, check that both relays move
+@@
+@@ENDSTAGE@@
+
+@@STAGE s8|Fit the three amplifiers|U2 U3 U4 C99 J9@@
+<p>The amplifiers are static-sensitive. Touch grounded metal first.</p>
+@@DO@@
+<li>Solder U2, U3 and U4. Flood the wide tab with solder: it's the ground and it carries the heat.</li>
+<li>Fit J9 and C99, for the drive test. C99 comes off again before the power module goes in.</li>
+<li>Power from J4 again, limit 400 mA. The temporary regulator now gets warm, so keep its scrap of aluminium on and key for short periods.</li>
+<li>Check the current first. It tells you whether each chip is alive.</li>
+<li>For the gain tests, set the NanoVNA's output power to its lowest and put a <b>40 dB attenuator on port 1</b>. Add 40 to what it shows.</li>
+<li>Finally take the NanoVNA off, put a 50 Ω load on each open end, and look at J9 with the TinySA for signals that shouldn't be there.</li>
+@@CHECKS
+s8a|Resting: supply current|95 to 145 mA|calc|About 97 mA more than before. Not up: U4 or L9. Way up: U4 is backwards or bridged
+s8b|Keyed: supply current|230 to 340 mA|calc|About 97 mA for each of U2 and U3. Only half the rise: one of them is dead
+s8c|U4 pad 3 resting, U2 and U3 pad 3 keyed|4.8 to 5.1 V|calc|Low: L4, L8 or L9
+s8d|<b>Transmit gain</b> at 146 MHz: U1 pad 3 to J9, keyed|+29 to +37 dB (screen: −11 to −3)|calc|About 25 dB low: one amplifier isn't working
+s8e|The same path, 144 to 148 MHz|Flat within 1.5 dB|calc|Touch up the trimmers
+s8f|<b>Receive gain</b> at 146 MHz: antenna to U5 pad 3, resting|+19 to +26 dB (screen: −21 to −14)|calc|Low: U4, or a relay not at rest
+s8g|TinySA on J9, keyed, no input, 10 to 1000 MHz|Nothing above −50 dBm|rule|A strong signal means it's oscillating. Check the ground tabs, C12 to C14 and C27 to C29
+@@
+@@ENDSTAGE@@
+
+@@STAGE s9|Fit the mixers and hear the band|U1 U5@@
+<p>This is the first moment it works as a radio.</p>
+@@DO@@
+<li>Solder U1 and U5. Match the pin 1 mark.</li>
+<li>In the Hermes Lite 2's program, <b>turn off its 5 W amplifier and T/R switch</b>. Then measure RF1 alone, at full drive, before it touches the board.</li>
+<li>Connect CL2 to J3 and ANT to J2. Tune the radio to 28.200 MHz, which is now 144.200.</li>
+<li>Feed a weak signal into the antenna hole: the TinySA's generator at 144.200 MHz and −60 dBm.</li>
+<li>For transmit, connect RF1 to J1. Put a U.FL lead on J9, then a 40 dB attenuator, then the TinySA. Add 40 to what it shows. Start at the lowest drive, key, and raise it in steps.</li>
+@@CHECKS
+s9a|HL2 RF1 at full drive, by itself|+17 dBm or less|data|Over that: set a lower limit in the program and write it down
+s9b|<b>Receive gain:</b> 144.2 MHz at the antenna to 28.2 MHz at J2|+10 to +17 dB|calc|Low: check the 116 MHz level at J3. No signal at all: usually no 116 MHz
+s9c|Generator off: the radio's noise level with the transverter on, compared with off|10 dB higher or more|rule|No rise: U4 isn't amplifying
+s9d|<b>Drive</b> at J9 with RF1 at 0 dBm|−3 to +5 dBm|calc|See the level chart to find the weak stage
+s9e|Drive at J9 with RF1 at +10 dBm|+7 to +14 dBm|calc|As above
+s9f|<b>Drive at J9 with RF1 at full</b>|+15 to +19 dBm|calc|<b>+20 dBm is the module's limit.</b> If it's higher, lower the radio's drive limit now
+s9g|116 MHz at J9, compared with the main signal|60 dB down or more|rule|Filters mistuned, or 116 MHz leaking past them
+s9h|147.4 MHz while sending 144.2, compared with the main signal|50 dB down or more|rule|It's made in the mixer. Lower the drive by 3 dB and see if it falls by more than 3
+s9i|Signal at J9 across 144 to 148 MHz|Within 2 dB|calc|Touch up filters 1 and 2
+@@
+<p>Write down the drive setting that gives +17 dBm at J9. You'll need it when the module goes in.</p>
+@@ENDSTAGE@@
+
+@@STAGE s10|Fit the monitor|U11 U12 U13 L19@@
+<p>The transverter doesn't need this to work, and its program isn't written yet. Fit it now because it's harder to reach later.</p>
+@@DO@@
+<li>Solder U11, U13 and L19.</li>
+<li>Solder the ESP32 board (U12) flat by its edge pads, with its USB socket level with the board's front edge. Tack two corners, check it, then do the rest.</li>
+<li>Leave the SW3 jumper off. Power the ESP32 from a USB cable only.</li>
+<li>If you like, load a standard "I2C scanner" example for the XIAO ESP32S3. It should find the current sensor.</li>
+@@CHECKS
+s10a|USB in, transverter off: 3V3 pad|3.2 to 3.4 V|data|Low or zero: a solder bridge on U12 or U11. Unplug quickly
+s10b|USB in, transverter off: +5V pad|Under 0.5 V|calc|The USB is feeding the rest of the board. Check D12
+s10c|I2C scanner (optional)|One device, at 0x40|calc|Check U11, R48 and R49
+s10d|USB out, transverter on, keyed: BIAS EN with the fake sensor at 0.25 V|4.7 V or more|calc|An unpowered ESP32 must not block transmit. Check Q13 and R56
+@@
+@@ENDSTAGE@@
+
+@@STAGE s11|Shield walls, case and heatsink|U6 U9 U14 SW2 J7@@
+<p>Now it becomes a box. This stage is mostly metalwork, with a few checks that save grief later.</p>
+@@DO@@
+<li><b>Test the heat switch before you fit it.</b> Clip the meter across SW2 and warm it with a hair dryer, with a thermometer against its tab.</li>
+<li>Take off the temporary regulator, and the fake sensor.</li>
+<li>Solder the shield's four walls to the bare ground track, inside and out. Leave the lid off.</li>
+<li>Bolt the heatsink to the drilled case half with four M3 × 4 screws, and thermal paste between them. Nothing longer: they'd reach the fins.</li>
+<li>Fit the fan with its arrow pointing down into the fins, and the guard on top. Its screws must end flush with the heatsink's base.</li>
+<li>Set the five aluminium blocks in place with a thin layer of paste under each.</li>
+<li>Slide the board in from the rear, parts facing you, in the slots nearest the heatsink.</li>
+<li>Bend the legs of the sensor U9, the switch SW2 and the regulators U14 and U6 to reach their holes. Put paste under each tab, <b>do up the screw first</b>, then solder the legs. Cut U14's legs flush.</li>
+<li>Fit the antenna jack to the rear plate with a ground braid under each of the two lower nuts. Fit the Wi-Fi jack to the front plate.</li>
+<li>Fit both end plates with the two upper screws. Solder the antenna wire from the jack's cup to the board, and press both braids flat on their pads and flood them with solder. Keep all three as short as they'll go.</li>
+<li>Plug in the fan.</li>
+@@CHECKS
+s11a|SW2 cool, on the bench|Under 1 Ω|data|A switch that's open when cool is the wrong type
+s11b|SW2 warmed|Opens at 80 to 90 °C, closes again when cool|data|<b>Don't fit one that stays closed.</b>
+s11c|Power off: +12V, +5V and I− pads to the case|Over 1 kΩ each|rule|A tab, screw or block is touching something live
+s11d|Power off: SW2's tab to each of its legs|No reading (open)|rule|A tab joined to a leg would short the bias circuit
+s11e|Case, heatsink and antenna jack shell to a GND pad|Under 1 Ω|rule|Sand the anodizing off where they meet
+s11f|Antenna jack centre to its shell|About 100 kΩ|calc|A short: stray strands of braid
+s11g|Power on, 400 mA limit: +5V pad|4.8 to 5.2 V|data|Check U6's legs. This is now the real regulator
+s11h|TEMP pad|Room temperature: 0.20 V is 20 °C|data|Zero: U9's wiring. It must read within about 2 °C of your thermometer
+s11i|BIAS EN pad, at room temperature|4.7 V or more|calc|The sensor is now real, so the bias is allowed
+s11j|SW3 jumper on: supply current|Rises by 30 to 150 mA|rule|More: check U14 and D12
+s11k|Hear the band, and check drive at J9 again|Within 2 dB of stage 9|rule|The walls or a wire has moved something
+@@
+@@ENDSTAGE@@
+
+@@STAGE s12|Heat test, with real heat|@@
+<p>You proved the circuit with a fake sensor. Now prove the real sensor, in its real place, stops the bias. <b>Do this before the module goes in:</b> it's the part this protects.</p>
+@@DO@@
+<li>Stand the box on its side so the fan can breathe.</li>
+<li>Tape your thermometer to the aluminium block next to the sensor.</li>
+<li>Key PTT and set RV1 so VGG reads 1 V. That gives you something to watch.</li>
+<li>Warm the sensor and its block with a hair dryer or hot-air tool on low, slowly. The fan will fight you above 45 °C, so unplug it once you've seen it start.</li>
+<li>Let it cool and watch everything come back.</li>
+<li>Turn RV1 back to 0 V. Plug the fan back in.</li>
+@@CHECKS
+s12a|Fan starts|43 to 48 °C|calc|Compare the TEMP pad with the thermometer
+s12b|VGG drops to 0|72 to 80 °C|calc|<b>Must work. Don't fit the module until it does.</b>
+s12c|VGG returns while cooling|63 to 71 °C|calc|Check R45
+s12d|Fan stops while cooling|33 to 40 °C|calc|Check R43
+@@
+@@ENDSTAGE@@
+
+@@STAGE s13|Shield lid|@@
+<p>The lid is metal close to the coils, so it shifts the filters a little. Fit it, then correct.</p>
+@@DO@@
+<li>Tack the lid to the walls in six or eight places. Don't solder it all round yet, as you may need to get back in.</li>
+<li>Send a steady signal and read J9 at 144, 146 and 148 MHz. Touch up C3, C6, C9, C18, C21 and C24 through the holes.</li>
+<li>Do the same on receive with a steady weak signal, watching the radio's signal meter. Touch up C38, C41 and C44.</li>
+@@CHECKS
+s13a|Drive at J9: 144, 146 and 148 MHz|Within 2 dB of each other|calc|Retune with small moves, an eighth of a turn at most
+s13b|Drive at J9, full|+15 to +19 dBm|calc|Must stay under +20
+s13c|Receive level at 144, 146 and 148 MHz|Within 2 dB of each other|calc|Touch up C38, C41 and C44
+s13d|TinySA on J9, keyed, no input|Nothing above −50 dBm|rule|If it only oscillates with the lid on, tack the lid in more places
+@@
+@@ENDSTAGE@@
+
+@@STAGE s14|Power module and bias|U7@@
+<p>This is the expensive part, and the first real power. Read the whole stage before you start.</p>
+<div class="note warn"><h3>The bias alone can cook it</h3><p>The datasheet's curves show the module drawing roughly <b>8 A with almost no drive</b> when its gate is at 5 V. That's about 100 W of heat with nothing coming out. So raise the bias slowly, watch the current, and key for a few seconds at a time.</p></div>
+@@DO@@
+<li>Unplug the supply. <b>Take C99 off, and check C59 is on.</b></li>
+<li>Spread a thin layer of thermal paste on the long block. Put a copper ground strip under each module screw. Tighten the two M3 × 12 screws a little at a time, side to side: a bent base cracks the module. Mitsubishi asks for 0.4 to 0.6 N·m, which is snug, not tight.</li>
+<li>Trim the leads to 7 mm. They should lie flat on their pads. If they don't, the block is the wrong thickness. Fix the block rather than bending the leads.</li>
+<li>Solder the ground strips first, then the leads: under 350 °C and under 3 seconds each.</li>
+<li>Connect the 100 W dummy load through the power meter. Disconnect RF1, so there's no drive. Check RV1 is at 0 V.</li>
+<li>Stand the box on its side, with the fan clear and the lower half of the case still off. It has to be open for this stage and the next, so keep your hands out while it's keyed.</li>
+<li><b>First power-up.</b> Limit the supply to 1 A. Don't key yet.</li>
+<li><b>Find the starting point.</b> Limit 3 A. Key, and raise RV1 slowly until the current climbs by 0.1 A. Release. Note VGG.</li>
+<li><b>Go to 4.0 V.</b> Limit 8 A. Raise VGG in 0.1 V steps, keyed for 3 seconds at a time. Watch the power meter too: with no drive it must read zero.</li>
+<li><b>Add drive.</b> Connect RF1 at its lowest setting. Raise it in steps to the setting that gave +17 dBm. Expect about 15 W.</li>
+<li><b>Set the power.</b> Limit 12 A. With full drive, raise VGG until the meter reads 50 W. Stop there. Now the radio can't push it past 50 W even at full drive.</li>
+<li>Leave the module for a minute between long key-downs, and watch TEMP.</li>
+@@CHECKS
+s14a|Power off: VGG lead to GND, and I− pad to GND|Not a short|rule|Solder bridge at the module's leads
+s14b|Powered, not keyed: supply current|As before the module, within 2 mA|data|The module leaks 1 mA at most with its gate at 0
+s14c|VGG where current starts to climb|2.8 to 3.7 V|data|Below 2.5: something's wrong, stop
+s14d|No drive, VGG 4.0 V: supply current|1 to 5.5 A|rule|Over 6 A: stop and look for oscillation
+s14e|No drive: power meter|0 W|calc|<b>Any power means it's oscillating.</b> Stop. Check the ground strips, C60 to C63 and the shield
+s14f|Full drive, VGG 4.0 V|Around 15 W, 5 to 6.5 A|data|These are typical curves. Yours may differ by half a volt
+s14g|<b>50 W out:</b> VGG|4.2 to 4.7 V|data|Needs over 4.7: low drive, or loss in the output filter
+s14h|50 W out: current|8.5 to 11 A|data|Over 11 A: poor efficiency. Check the dummy load's SWR and the output coils
+s14i|50 W out: FWD pin of J6|1.5 to 2.4 V|calc|Zero: D7 or its solder joints
+s14j|50 W out: REF pin of J6|Under 0.2 V|calc|High into a good load: R22 and R23, or the jack's ground braids
+s14k|One minute at 50 W: TEMP pad|Under 0.60 V, fan running|rule|Climbing past 60 °C: too much paste, or the block isn't flat
+s14l|One minute at 50 W: power|Drops less than 10%|rule|More: it's overheating. Check the paste and screws
+@@
+<p>At each power, note the current. A table of power against current is the best health record you can have.</p>
+@@ENDSTAGE@@
+
+@@STAGE s15|High-SWR cutoff, at real power|@@
+<p>You proved the comparator with a resistor. Now check the pickup with real RF, without risking the module. Two 50 Ω loads on a T adapter make 25 Ω, an SWR of 2:1, which the module can take.</p>
+@@DO@@
+<li>With the box off, put a T adapter right at the antenna jack, with a 50 Ω load on each side. Both must be rated for at least 25 W.</li>
+<li>Set RV2's middle pin to <b>0.30 V</b>.</li>
+<li>Leave the power meter out. Read the forward power from J6's FWD pin and the <a href="#fwdref">chart of FWD and REF</a>.</li>
+<li>Start from the lowest drive. Key for 3 seconds at a time and raise the drive in steps until the output cuts out.</li>
+<li>Set RV2 to its working value, <b>0.80 V</b>. That's about 3:1 at 50 W.</li>
+<li>Go back to the single good dummy load.</li>
+@@CHECKS
+s15a|2:1 load, RV2 at 0.30 V: forward power where it trips|15 to 45 W|calc|Never trips: <b>don't use an antenna.</b> Check D6, U8 and RV2
+s15b|2:1 load at about 20 W: REF pin|0.10 to 0.35 V|calc|Same as with a good load: the pickup isn't telling forward from reflected
+s15c|Good load, RV2 at 0.80 V, 50 W|Doesn't trip|calc|Trips: REF is too high into a good load
+s15d|RV2 middle pin, final setting|0.80 V|calc|Write down the exact value
+@@
+@@ENDSTAGE@@
+
+@@STAGE s16|Close it and check for harmonics|@@
+<p>An unclean transmitter can interfere with aircraft, police or television. Don't skip this one.</p>
+@@DO@@
+<li>Unplug the supply and let it cool. Press the Wi-Fi lead onto the ESP32. Fit the lower half and all the end screws.</li>
+<li>Connect the antenna jack to the 100 W attenuator, then the smaller ones, then the TinySA. You need at least 60 dB in total. 50 W is +47 dBm, so that leaves −13 dBm.</li>
+<li>Send a steady carrier at 144.2 MHz and 50 W for a few seconds at a time. Look from 50 to 600 MHz.</li>
+<li>If a harmonic looks high, add 10 dB of attenuation. A real one drops by 10 dB, the same as the carrier. One made inside the TinySA drops by more.</li>
+@@CHECKS
+s16a|Both case halves to the antenna jack's shell|Under 1 Ω|rule|Sand the anodizing at the joints
+s16b|288 MHz (2nd harmonic), below the carrier|60 dB or more|calc|Under 60: output filter. The design figure is about 70
+s16c|432 MHz (3rd harmonic), below the carrier|60 dB or more|calc|As above
+s16d|116 MHz, below the carrier|60 dB or more|calc|Filters 1 and 2, or the shield
+s16e|Anything else, 50 to 600 MHz|60 dB down or more|rule|Note its frequency. If it moves the opposite way to your tuning, it's a mixer product
+s16f|10 minutes, 1 minute on and 1 off, at 50 W|TEMP stays under 0.70 V, and nothing cuts out|rule|Check the fan's direction and the thermal paste
+@@
+@@ENDSTAGE@@
+
+@@STAGE s17|On the air|@@
+@@DO@@
+<li>Check the antenna alone on the NanoVNA. Its SWR should be under 1.5 at your frequency.</li>
+<li>Connect the radio: RF1 to TX IN, ANT to RX OUT, CL2 to 116 MHz, EXTTR to PTT. Set the program's transverter offset to 116 MHz.</li>
+<li>Check once more that the radio's own 5 W amplifier and T/R switch are off. 5 W into RX OUT would destroy the receive mixer.</li>
+<li>Start at 5 W with a friend listening, then go up. Ask about your audio and your width.</li>
+<li>Ground the mast, use a coax lightning arrestor, and keep the mast farther from power lines than its height. At 50 W, keep people at least 4 m from a simple whip and 9 m from the front of a 10 dBi beam.</li>
+@@CHECKS
+s17a|Antenna SWR, by itself|Under 1.5|rule|Fix the antenna. Don't raise RV2 to get past it
+s17b|REF pin, or the monitor's reading, at 50 W|Under 0.3 V|calc|Water in the coax or a bad plug
+s17c|Report from another station|Clean, on frequency|rule|Wide or distorted: lower the drive
+@@
+@@ENDSTAGE@@
+</section>

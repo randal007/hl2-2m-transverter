@@ -1,0 +1,76 @@
+<section id="start">
+<p class="kick">2 m transverter for the Hermes Lite 2</p>
+<h1>Build, test and tune guide</h1>
+<p class="lead">This guide builds the transverter in small stages. Each stage ends with a measurement, so a mistake shows up while it's still easy to find. You don't need an RF background: the first half explains what every part of the circuit does and why it's there.</p>
+
+<div class="note warn"><h3>This is a first build of a paper design</h3>
+<p>Nobody has built or measured this board yet. The numbers below are what the design <em>should</em> do. Treat a small miss as information and a big miss as a reason to stop. Have someone with RF power experience look over the design before you order boards.</p></div>
+
+<p>Each expected value says where it came from:</p>
+<ul class="legend">
+<li><b class="src calc">calc</b> worked out or simulated from the values on the schematic, with ideal layout</li>
+<li><b class="src data">data</b> from the part maker's datasheet</li>
+<li><b class="src rule">rule</b> a workshop rule of thumb, or a sensible limit I chose</li>
+</ul>
+<p>Tick boxes and readings you type in are saved as you go. <span id="savestate">Checking where they can be saved…</span></p>
+
+<h2 id="safety">Stay safe</h2>
+<ul class="plain">
+<li><b>RF burns.</b> 50 W at 144 MHz burns skin and nerves, and you may not feel it until afterwards. Never touch the output side, or lean over it, while the transmitter is keyed.</li>
+<li><b>The power switch doesn't disconnect the amplifier.</b> It only switches the low-power circuits. The module's 13.8 V stays on, so unplug the supply before you reach in.</li>
+<li><b>High current.</b> A 13.8 V supply won't shock you, but 15 A will melt a tool or a ring. Take rings and watches off, and use the 15 A fuse at the supply end every time.</li>
+<li><b>Hot metal.</b> The heatsink and the metal near the module can reach 75 °C.</li>
+<li><b>Static.</b> The amplifier chips and the power module are easily killed by it. Wear a wrist strap, or touch grounded metal before you touch them.</li>
+<li><b>Eyes and lungs.</b> Wear glasses when you trim leads. Saw circuit board wet, with a mask on.</li>
+<li><b>Never transmit into an antenna on the bench,</b> and never into nothing at all. Use a dummy load until the last stage.</li>
+<li><b>Licence.</b> In Canada, building a transmitter from scratch needs the Advanced qualification. Check your own country's rules before you key it.</li>
+</ul>
+</section>
+
+<section id="big">
+<h2>What this box does</h2>
+<p>The Hermes Lite 2 is a good short-wave radio. It stops at about 38 MHz, so it can't hear or transmit on the 2 m band (144 to 148 MHz). A <b>transverter</b> sits between the radio and the antenna and shifts everything up or down by a fixed amount.</p>
+<p>The fixed amount here is <b>116 MHz</b>. The radio works at 28 to 32 MHz, and the box adds or subtracts 116:</p>
+<div class="tw"><table class="num"><thead><tr><th>Radio is tuned to</th><th>Plus</th><th>On the air</th></tr></thead><tbody>
+<tr><td>28.000 MHz</td><td>116 MHz</td><td>144.000 MHz</td></tr><tr><td>28.200 MHz</td><td>116 MHz</td><td>144.200 MHz (SSB calling)</td></tr><tr><td>30.520 MHz</td><td>116 MHz</td><td>146.520 MHz (FM simplex)</td></tr><tr><td>32.000 MHz</td><td>116 MHz</td><td>148.000 MHz</td></tr></tbody></table></div>
+<p>On receive, it amplifies the weak 2 m signal, shifts it down and hands it to the radio. On transmit, it takes the radio's tiny 28 MHz signal, shifts it up, cleans it and amplifies it to about 50 W.</p>
+@@ARCH@@
+<p class="cap">Transmit runs along the top, left to right. Receive runs along the bottom, right to left. Both share the 116 MHz oscillator in the middle and the antenna relay on the right.</p>
+<h3>Everything else is there to keep it alive</h3>
+<p>About half the parts never touch the radio signal. They switch between receive and transmit in a safe order, set the power module's bias, run the fan, and shut the transmitter down if it gets too hot or the antenna goes bad. The small ESP32 computer only watches. It can stop a transmission or turn the fan on, but it can't start one or override a safety cutoff.</p>
+</section>
+
+<section id="basics">
+<h2>RF in ten minutes</h2>
+<p>These eight ideas are enough to follow the rest of the guide.</p>
+
+<h3>1. dB and dBm</h3>
+<p>Radio signals range from a million-millionth of a watt to 50 W, so we count in <b>decibels</b>. dB compares two levels. dBm is an actual power, compared with one milliwatt. Gains add and losses subtract, which makes a chain of stages easy to follow.</p>
+<div class="two">
+<div class="tw"><table class="num"><thead><tr><th>Change</th><th>Power</th></tr></thead><tbody><tr><td>+3 dB</td><td>× 2</td></tr><tr><td>+10 dB</td><td>× 10</td></tr><tr><td>+20 dB</td><td>× 100</td></tr><tr><td>−3 dB</td><td>half</td></tr><tr><td>−1.8 dB</td><td>two thirds</td></tr><tr><td>−40 dB</td><td>1/10,000</td></tr></tbody></table></div>
+<div class="tw"><table class="num"><thead><tr><th>Level</th><th>Power</th></tr></thead><tbody><tr><td>+47 dBm</td><td>50 W</td></tr><tr><td>+20 dBm</td><td>100 mW</td></tr><tr><td>+17 dBm</td><td>50 mW</td></tr><tr><td>+7 dBm</td><td>5 mW</td></tr><tr><td>0 dBm</td><td>1 mW</td></tr><tr><td>−93 dBm</td><td>S9 on 2 m</td></tr></tbody></table></div>
+</div>
+
+<h3>2. 50 ohms and SWR</h3>
+<p>A cable carries radio power properly only when what's on its end looks like the cable. Here everything is made for <b>50 ohms</b>. If the end doesn't match, some power bounces back. <b>SWR</b> says how much: 1:1 is perfect, 1.5:1 is good, 3:1 sends a quarter of the power back. <b>Return loss</b> is the same thing in dB, and bigger is better: 14 dB is SWR 1.5, and 20 dB is SWR 1.2. A NanoVNA shows it as S11, with a minus sign.</p>
+
+<h3>3. Coils and capacitors</h3>
+<p>A capacitor passes high frequencies more easily than low ones. A coil does the opposite. Put the two side by side and they <b>resonate</b>: at one frequency they swap energy back and forth like a swing. That's how you pick out one frequency. More turns, or turns squeezed closer together, make a stronger coil and lower the resonant frequency. More capacitance lowers it too.</p>
+
+<h3>4. Filters</h3>
+<p>A filter lets some frequencies through and blocks others. This board uses two kinds:</p>
+<ul class="plain"><li><b>Low-pass:</b> everything below a certain frequency gets through. Coils sit in line with the signal, and capacitors go to ground.</li><li><b>Band-pass:</b> only a slice in the middle gets through. It's made of several resonators in a row, each tuned to the same frequency.</li></ul>
+<p>Every filter loses a little of the signal you want. That's its <b>insertion loss</b>.</p>
+
+<h3>5. Mixers</h3>
+<p>A mixer multiplies two signals. Feed it 28 and 116 MHz and out come the <b>sum</b> (144) and the <b>difference</b> (88). You always get both, plus some leftovers, so a filter must follow to keep the one you want. The strong, steady 116 MHz signal is called the <b>local oscillator</b>, or LO.</p>
+
+<h3>6. The image</h3>
+<p>Mixers work both ways. On receive, 144 − 116 = 28, but 116 − 88 = 28 as well. So a signal at 88 MHz would land right on top of 144 MHz. That's the bottom of the FM broadcast band, with very strong stations. The band-pass filter ahead of the receive mixer has to knock that down hard: about 77 dB here <b class="src calc">calc</b>.</p>
+
+<h3>7. Harmonics</h3>
+<p>Any amplifier working hard also makes signals at two, three and more times its frequency. For 144 MHz that's 288 and 432 MHz. They would interfere with other people, so a low-pass filter after the power amplifier removes them.</p>
+
+<h3>8. Bias, and why amplifiers need an order</h3>
+<p>The power module amplifies only while a small DC voltage, its <b>bias</b>, is on its gate pin. No bias, no output. That makes bias the safest thing to switch: relays move first while there's no power, then the bias comes on. On release the bias goes first. Relay contacts that move while carrying 50 W burn.</p>
+</section>
