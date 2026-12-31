@@ -193,7 +193,15 @@ for k,v in dict(ARCH=arch,AREACHIPS=lambda:''.join(f'<a href="#a-{i}">{j}. {t}</
 assert '@@' not in re.sub('base64,[^"]*','',src),re.findall('.{30}@@.{30}',src)[:5]
 assert len(IDS)==len(set(IDS)); print(len(IDS),'checks',len(STG),'stages',len(AREAS),'areas')
 for a in re.findall(r'<a href="#([\w-]+)"',src): assert f'id="{a}"' in src,a
-page=rd('head.html')+DEFS+rd('nav.html')+'<main>'+src+'</main>'+'<div id="tip" hidden></div><script>'+rd('page.js')+'</script>\n'
+def col(h,l): return f'<div><h3>{h}</h3><ul>'+''.join(f'<li><a href="#{a}">{t}</a></li>' for a,t in l)+'</ul></div>'
+MENU=[('The guide',[('start','Start'),('safety','Stay safe'),('big','What this box does'),('basics','RF in ten minutes'),('gear','Test equipment'),('order','Build order at a glance')]),
+ ('The circuit',[(f'a-{i}',f'{j}. {t}') for j,(i,t,_) in enumerate(AREAS,1)]+[('shield','The shield')]),
+ ('Build stages',[(i,f'{i[1:]}. {t}') for i,t,_ in STG]),
+ ('Test and tune',[('points','Test points'),('fwdref','What FWD and REF should read'),('tuning','Tuning guide'),('tune-bpf','The three band-pass filters'),('tune-lpf','Output filter and relay'),('tune-bias','Bias and output power'),('tune-swr','High-SWR cutoff'),('tune-drive','Drive level from the radio'),('faults',"When something's wrong"),('record','Your settings')])]
+nav=rd('nav.html'); assert '@@MENU@@' in nav
+nav=nav.replace('@@MENU@@',''.join(col(h,l) for h,l in MENU))
+for a in re.findall(r'<a href="#([\w-]+)"',nav): assert f'id="{a}"' in src,a
+page=rd('head.html')+DEFS+nav+'<main>'+src+'</main>'+'<div id="tip" hidden></div><script>'+rd('page.js')+'</script>\n'
 if len(sys.argv)>1: open(sys.argv[1],'w').write(page)
 i=page.index('</title>')+8
 open(os.path.join(H,'..','build-guide.html'),'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+page[:i]+'</head><body>'+page[i:]+'</body></html>')

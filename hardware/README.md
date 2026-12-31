@@ -5,7 +5,7 @@ This version replaces the two separate boards of revision A.
 
 - `transverter/`: the whole transverter on one board, with a parts list (`_bom.csv`)
 - `tv.pretty/`: footprints drawn for this project (module, coils, RF capacitor, connectors, switch, ESP32 sockets)
-- `transverter/transverter.kicad_pcb`: board layout, started. RF path placed, nothing routed yet.
+- `transverter/transverter.kicad_pcb`: the board, placed and routed. It passes KiCad's design rules, but nobody has reviewed or built it.
 
 ## What changed from revision A
 - One board. The two cables between the boards are now traces (TX_DRV and RX_IN).

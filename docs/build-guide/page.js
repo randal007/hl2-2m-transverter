@@ -20,6 +20,9 @@ document.addEventListener("change",function(e){var t=e.target;if(t.dataset.c)sav
 function go(){var h=location.hash.slice(1),e=h&&document.getElementById(h);if(!e)return;var d=e.closest("details");if(d&&!d.open){d.open=true;e.scrollIntoView()}}
 addEventListener("hashchange",go);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){var x=document.getElementById(a.getAttribute("href").slice(1)),d=x&&x.closest("details");if(d)d.open=true}});
+var menu=document.getElementById("menu");
+document.addEventListener("click",function(e){if(menu.open&&(!menu.contains(e.target)||e.target.closest(".mp a")))menu.open=false});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus()}});
 paint();go();say("Saved in this browser.");
 if(window.claude&&claude.use)claude.use("db").then(function(db){
   if(!db)return;col=db.collection("log");

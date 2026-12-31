@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2M transverter in 3D</title>
+<meta name="description" content="Turn the 2 m transverter for the Hermes Lite 2 around, open its case and look at the board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--hi:#fbfcfb;--lo:#cdd6d1;--ink:#16211c;--mut:#4d5b54;--sf:#fff;--ln:#c3cec8;--ac:#0d6b48}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--hi:#3a4742;--lo:#111816;--ink:#e6eeea;--mut:#a9bab1;--sf:#1a2320;--ln:#3b4a43;--ac:#63c99b}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 42%,var(--hi),var(--lo) 78%);color:var(--ink);font:1rem/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+header,footer{position:fixed;left:0;right:0;padding:14px 16px;pointer-events:none}header{top:0;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+footer{bottom:0;display:grid;justify-items:center;gap:10px}
+h1{font:700 1.5rem/1.1 "Barlow Semi Condensed","Arial Narrow",sans-serif;margin:0}
+a{color:var(--ac);pointer-events:auto;white-space:nowrap}
+#n{margin:0;min-height:1.45em;color:var(--mut);text-align:center}#n b{color:var(--ink)}
+.b{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+button{pointer-events:auto;font:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--sf);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(max-width:480px){.b{gap:6px}button{padding:0 11px}}
+body.shot header,body.shot footer{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="3D model of the transverter. Drag to turn it, pinch or scroll to zoom, tap a part for its name."></canvas>
+<header><h1>2M transverter</h1><a href="https://github.com/randal007/hl2-2m-transverter">Project page</a></header>
+<footer><p id="n" role="status">Loading the model…</p>
+<div class="b" role="group" aria-label="View"><button data-v="closed">Closed</button><button data-v="rear">Rear</button><button data-v="open">Open</button><button data-v="apart">Apart</button><button data-v="board">Board</button></div></footer>
+<script type="module" src="model.js"></script>
+</body></html>
