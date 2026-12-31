@@ -15,7 +15,7 @@ Value,References,Footprint,Mounting,LCSC # if known,Qty
 47u 25V,C82,CP_Radial_D6.3mm_P2.50mm,through-hole,,1
 10p,C91 C92,C_0805_2012Metric,surface-mount,,2
 1n,C99,C_0805_2012Metric,only if needed,C46653,1
-BAT54,D1 D2 D8 D10,SOT-23,surface-mount,C22466368,4
+BAT54,D1 D2 D8 D10 D13,SOT-23,surface-mount,C22466368,5
 SMCJ16A,D3,D_SMC,surface-mount,,1
 ON green,D4,LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,through-hole,,1
 TX red,D5,LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,through-hole,,1
@@ -23,7 +23,7 @@ TX red,D5,LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,through-hole,,1
 15A,F1,Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin,through-hole,,1
 2A,F2,Fuse_1206_3216Metric,surface-mount,,1
 TX IN (HL2 RF1),J1,SMA_Amphenol_132289_EdgeMount,surface-mount,,1
-RX OUT (HL2 ANT),J2,SMA_Amphenol_132289_EdgeMount,surface-mount,,1
+RX OUT (HL2 IO board J9),J2,SMA_Amphenol_132289_EdgeMount,surface-mount,,1
 116 MHz (HL2 CL2),J3,SMA_Amphenol_132289_EdgeMount,surface-mount,,1
 13.8V Powerpole PP15-45 red + black -,J4,Powerpole_PP15-45_1336G1_2pole_PROVISIONAL,through-hole,,1
 PTT RCA jack (HL2 EXTTR),J5,RCA_SameSky_RCJ-01_Horizontal,through-hole,,1

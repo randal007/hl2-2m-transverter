@@ -35,7 +35,7 @@ L = [
  ('100 k 1206', 'R26', 1, 2, 'RC1206FR-07100KL', ('311-100KFRCT-ND', 170797, .18, .085), ('603-RC1206FR-07100KL', 792855, .10, .024), ''),
  ('Trimpot 1 k', 'RV1', 1, 1, '3296W-1-102LF', ('3296W-102LF-ND', 12139, 3.92, 3.261), ('652-3296W-1-102LF', 18087, 2.40, 2.01), ''),
  ('Trimpot 10 k', 'RV2', 1, 1, '3296W-1-103LF', ('3296W-103LF-ND', 25027, 4.06, 3.384), ('652-3296W-1-103LF', 17875, 2.43, 2.04), ''),
- ('BAT54 single SOT-23', 'D1 D2 D8 D10', 4, 5, 'BAT54-TP / NSVBAT54LT1G', ('BAT54TPMSCT-ND', 32134, .21, .132), ('863-NSVBAT54LT1G', 93085, .34, .173), 'Check that it is the single diode: pin 1 anode, 3 cathode'),
+ ('BAT54 single SOT-23', 'D1 D2 D8 D10 D13', 5, 6, 'BAT54-TP / NSVBAT54LT1G', ('BAT54TPMSCT-ND', 32134, .21, .132), ('863-NSVBAT54LT1G', 93085, .34, .173), 'Check that it is the single diode: pin 1 anode, 3 cathode'),
  ('SMCJ16A clamp', 'D3', 1, 1, 'SMCJ16A', ('SMCJ16ABCT-ND', 3299, 1.40, .875), ('576-SMCJ16A', 11963, .90, .453), ''),
  ('1N5711W SOD-123', 'D6 D7', 2, 3, '1N5711W-7-F', ('1N5711W-FDICT-ND', 7, .39, .265), None, 'Only 7 left at DigiKey'),
  ('LED 3 mm green', 'D4', 1, 2, 'LTL-4231N', ('160-1142-ND', 73632, .30, .212), ('859-LTL-4231N', 29908, .19, .132), ''),

@@ -63,7 +63,7 @@ POWER = ['/+12V', '/+5V', '/5V_TX', '/5V_RX', '/5V_X', '/COIL_N', '/FAN_N',
 # SMA: flange 0.1 mm inside the edge, so its pads (which reach the flange) clear the edge line.
 EDGE = [
     ('J1', 'rear', 9.5, 2.64, 270),    # TX IN (HL2 RF1). SMA flange at the board edge.
-    ('J2', 'rear', 23.5, 2.64, 270),   # RX OUT (HL2 ANT)
+    ('J2', 'rear', 23.5, 2.64, 270),   # RX OUT (HL2 IO board J9)
     ('J3', 'rear', 37.5, 2.64, 270),   # 116 MHz LO (HL2 CL2)
     ('J5', 'rear', 52.0, 2.6, 180),    # PTT RCA
     ('J4', 'rear', 72.0, None, 180),   # Powerpole: mating face at the outside of the plate (set below)
@@ -249,6 +249,7 @@ put('C82', 130.2, 122.8, 0); put('L18', 125.0, 119.2, 0); put('C83', 125.0, 122.
 put('Q14', 113.0, 119.6, 0); put('Q9', 118.0, 119.6, 0); put('R57', 113.0, 123.2, 0)
 # PTT input filter beside the RCA jack
 put('R19', 60.5, 138.5, 90); put('C58', 60.5, 142.4, 90)
+put('D13', 9.6, 120.0, 0)  # keeps a switched-off transverter from pulling the shared PTT line down
 # Added after the board review (2026-12-30). C81 sits 0.5 mm further right, so its +12V via fits between it and U10.
 put('C81', 81.05, 32.4, 0)
 put('C98', 24.75, 11.3, 270)                 # 1 nF right at U8's SWR input

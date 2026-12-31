@@ -30,7 +30,7 @@ Assembly of the main board:
 1. Turn on PCB Assembly: **Economic**, **top side**, quantity **2** (the minimum). Turn on **Confirm Parts Placement** (US$0.45).
 2. If it offers edge rails added by JLCPCB, take them. Q10, C85 and D12 sit 0.7 to 1.2 mm from the front edge.
 3. Upload `jlcpcb_bom.csv` and `jlcpcb_cpl.csv`.
-4. All 31 lines should be ticked and say Basic. (On 2026-12-31 an earlier list did. The board and the list both changed twice later that day, so start the quote again with the new `jlcpcb_main_board.zip`, `jlcpcb_bom.csv` and `jlcpcb_cpl.csv`. The end plates are unchanged.) An Extended one would add US$3.07.
+4. All 31 lines should be ticked and say Basic. (On 2026-12-31 an earlier list did. The board and the list both changed several times later that day, so start the quote again with the new `jlcpcb_main_board.zip`, `jlcpcb_bom.csv` and `jlcpcb_cpl.csv`. The end plates are unchanged.) An Extended one would add US$3.07.
 5. In the preview, the pink pin 1 dot must sit beside the board's white triangle on every Q and on U8, and the minus end of D9, D11 and D12 on the pad marked by the closed end of the white outline. Checked and right on 2026-12-31, after `scripts/jlc.py` was changed to turn the Qs and U8 the way JLCPCB draws them.
 6. If the quote switches to Standard assembly, stop. It costs far more.
 
@@ -48,7 +48,7 @@ JLCPCB's live quote, 2026-12-31, before shipping and tax:
 
 Shipping was estimated at C$36.76 for each quote on its own (UPS Worldwide Express).
 
-## 2. DigiKey, CA$199.53
+## 2. DigiKey, CA$199.74
 Upload `1_digikey.csv` to a list on digikey.ca (My Lists), and match the columns if it asks. 53 lines, in stock when checked. Low stock: 15 pF high-Q (47 left, you need 4), 1N5711W (7 left).
 
 ## 3. LCSC, about CA$38.81 (US$26.90)

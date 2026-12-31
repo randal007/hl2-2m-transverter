@@ -38,7 +38,7 @@ y=62
 s.txt(4,51,'RECEIVE: 144 MHz in from the relays, 28 MHz out',2.4)
 s.lab(8,y,'RX_IN',True); x=s.row(8,y,[('w',1)]); x=amp(s,x,y,'5V_RX'); x=s.row(x,y,[('w',1)]); x=bpf(s,x,y)
 s.add('MIX_RFL',x+4,y,'ADE-1+','RF_Mini-Circuits:Mini-Circuits_CD636_H4.11mm'); mixgnd(s,x+4,y+3); s.lab(x+4,y-4,'LO_RX'); x+=8
-x=s.row(x,y,[('w',2),('p','C','68p'),('w',4),('s','L','330n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','68p'),('w',4)]); x=pad(s,x,y,'300','20'); sma(s,x,y,'RX OUT (HL2 ANT)',False)
+x=s.row(x,y,[('w',2),('p','C','68p'),('w',4),('s','L','330n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','68p'),('w',4)]); x=pad(s,x,y,'300','20'); sma(s,x,y,'RX OUT (HL2 IO board J9)',False)
 y=86
 s.txt(4,77,'116 MHz OSCILLATOR SPLITTER',2.4)
 sma(s,8,y,'116 MHz (HL2 CL2)',True); x=s.row(8,y,[('w',1),('s','C','10n'),('w',2),('p','C','39p'),('w',5)])
@@ -70,7 +70,7 @@ s.add('L7805',64,12,'L7805CV','tv:TO-220-3_InWindow'); s.gnd(64,15); s.w((68,12)
 s.add('C_V',56,14,'10u 25V','Capacitor_SMD:C_1206_3216Metric'); s.gnd(56,16); s.add('PWR_FLAG',47,18); s.gnd(47,18)
 # ---- PTT and the signal board
 s.txt(92,6,'CONTROL CONNECTORS',2.4)
-s.add('CONN2',95,13,'PTT RCA jack (HL2 EXTTR)','tv:RCA_SameSky_RCJ-01_Horizontal'); s.w((98,12),(100,12)); s.row(100,12,[('s','R','100')]); s.w((104,12),(112,12)); s.lab(112,12,'PTT_N'); s.add('C_V',107,14,'10n'); s.gnd(107,16); s.w((98,14),(99,14)); s.gnd(99,14)
+s.add('CONN2',95,13,'PTT RCA jack (HL2 EXTTR)','tv:RCA_SameSky_RCJ-01_Horizontal'); s.w((98,12),(100,12)); s.row(100,12,[('s','R','100')]); s.w((104,12),(110,12)); s.add('BAT54_HR',112,12,'BAT54','Package_TO_SOT_SMD:SOT-23',ref='D13'); s.lab(114,12,'PTT_N'); s.add('C_V',106,14,'10n'); s.gnd(106,16); s.w((98,14),(99,14)); s.gnd(99,14)
 for yy,n,v,c in((12,'+12V','2.2k','ON green'),(18,'TX_ON','470','TX red')):
     s.lab(122,yy,n,True); s.row(122,yy,[('s','R',v)]); s.add('LED_H',128,yy,c,'LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm'); s.w((130,yy),(131,yy)); s.gnd(131,yy)
 s.add('CONN4',140,14,'TEST: FWD / REF / 5V / GND','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical')

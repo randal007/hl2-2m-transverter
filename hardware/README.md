@@ -15,6 +15,7 @@ This version replaces the two separate boards of revision A.
 - Two 7805s, U6 (main 5 V, about 2 W on transmit) and U14 (the XIAO's, about 1 W), both bolted to the main heatsink through windows (owner, 2026-12-30: no clip-on heatsinks). Their tabs are ground, so no insulator is needed. The heatsink's 75 C cutoff leaves them far below their own 125 C limit.
 - Front lights added. PTT input filtered.
 - R58, 4.7k from VGG to ground at the module's gate pin (owner, 2026-12-31): holds the bias off if RV1's ground end or its track opens. Don't leave it out.
+- D13, a BAT54 in the PTT line (owner, 2026-12-31): the radio can pull the line down, but a switched-off transverter can't. The HL2's IO board watches the same line.
 - RV2 now spans 0 to about 1.35 V, so no setting is above the roughly 1.9 V that total reflection gives at 50 W.
 - The fan is any 12 V PC fan with a 3-pin plug (owner, 2026-12-30: plenty on hand), switched on and off, with a filter on its supply. There is no fan resistor. J8 is a 3-pin Molex KK 254 friction-lock header (22-23-2031), the kind motherboards use: pin 1 ground (the switched side), 2 +12 V, 3 tach, left unconnected. The fan is switched on its ground side, so the tach couldn't be read safely while it's off anyway.
 - SW2 is a backup 85 C thermal switch (normally closed) in the bias line. It works without the 5 V rail or the comparators.

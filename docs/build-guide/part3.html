@@ -118,7 +118,7 @@ s4i|No trimmer sits at the end of its travel|All between the ends|calc|At minimu
 <p>Save a picture of each trace. If the finished box ever acts up, you'll want them.</p>
 @@ENDSTAGE@@
 
-@@STAGE s5|Power and control circuits|D3 F1 F2 R18 C54 C63 D1 D2 D8 D10 R39 R43 R45 U10 RV1 RV2 SW1 D4 D5 J4 J5 J6 J8 SW3 L18 C82 K1 K2@@
+@@STAGE s5|Power and control circuits|D3 F1 F2 R18 C54 C63 D1 D2 D8 D10 D13 R39 R43 R45 U10 RV1 RV2 SW1 D4 D5 J4 J5 J6 J8 SW3 L18 C82 K1 K2@@
 <p>Now the board gets its supply, relays and sequencer. There's still no RF part that could be damaged.</p>
 @@DO@@
 <li>Solder U10 and the small parts. Match every pin 1 mark. Check the stripe on D3, C54, C63 and C82, and the direction of each BAT54.</li>
@@ -138,7 +138,8 @@ s5e|SW1 on: +12V pad|13.6 to 13.9 V, green light on|calc|Zero: F2 or SW1
 s5f|SW1 on: +5V pad|4.8 to 5.2 V|data|Stop if it's over 5.2. The amplifiers' limit is 6 V
 s5g|SW1 on, resting: supply current|10 to 30 mA|calc|High: feel for a warm part, with power off
 s5h|Keyed: supply current|65 to 110 mA|calc|Low: a relay coil isn't pulling in. You should hear K1 click
-s5i|PTT pad, resting then keyed|5 V, then about 0.5 V|calc|Never drops: J5 or R19
+s5i|PTT pad, resting then keyed|5 V, then about 0.8 V|calc|Never drops: J5, R19, or D13 is backwards
+s5u|<b>Power off.</b> Meter on diode test: red on the PTT pad, black on the PTT jack's centre. Then swap the leads|0.2 to 0.5 V, then nothing (OL)|calc|The other way round: D13 is backwards. About zero both ways: D13 is shorted
 s5j|TX ON pad, resting then keyed|0 V, then 4.9 V or more, red light on|calc|Q4, R28 or R29
 s5k|COIL pad, resting then keyed|13.8 V, then under 0.3 V|calc|Q5, D8 or R30
 s5l|5V RX pad, resting then keyed|About 5 V, then 0 V|calc|Q1, Q2 or D1
@@ -173,10 +174,10 @@ s6k|Take SW2's link out while keyed|VGG falls to 0 V|calc|Something is feeding t
 <p>Put channel 1 on the PTT pad and trigger on its falling edge. Move channel 2 from pad to pad.</p>
 @@CHECKS
 s6l|Key down: PTT falling to VGG rising|25 to 75 ms|calc|Much shorter: R31 or C76. The relays wouldn't have time to move
-s6m|Key down: PTT falling to 5V TX rising|6 to 20 ms|calc|R17 or C53
+s6m|Key down: PTT falling to 5V TX rising|7 to 21 ms|calc|R17 or C53
 s6n|Key up: PTT rising to VGG below 3 V|2 to 9 ms|calc|D10 or C77. The module is off below about 3 V
 s6o|Key up: PTT rising to COIL rising|9 to 23 ms, and always after VGG is below 3 V|calc|<b>Must be in this order.</b> Check D8, C75 and R30
-s6p|Key up: PTT rising to 5V RX rising|15 to 65 ms|calc|R14 or C52
+s6p|Key up: PTT rising to 5V RX rising|6 to 60 ms|calc|R14 or C52
 @@
 <div class="note warn"><p>Turn RV1 back to 0 V, take the link out of SW2's holes, and take off the two temporary 2.2 kΩ resistors. Don't go on if any line marked "must work" failed.</p></div>
 @@ENDSTAGE@@
@@ -226,8 +227,9 @@ s8g|TinySA on J9, keyed, no input, 10 to 1000 MHz|Nothing above −50 dBm|rule|A
 <p>This is the first moment it works as a radio.</p>
 @@DO@@
 <li>Solder U1 and U5. Match the pin 1 mark.</li>
-<li>In the Hermes Lite 2's program, <b>turn off its 5 W amplifier and T/R switch</b>. Then measure RF1 alone, at full drive, before it touches the board.</li>
-<li>Connect CL2 to J3 and ANT to J2. Tune the radio to 28.200 MHz, which is now 144.200.</li>
+<li>In the Hermes Lite 2's program, <b>turn off its 5 W amplifier for the 2 m band</b>. If you'll use the ANT connector for receive (no IO board), turn off its T/R switch too. Then measure RF1 alone, at full drive, before it touches the board.</li>
+<li>Connect CL2 to J3. Connect J2 to the receive input on the Hermes Lite 2's IO board, which is also marked J9: don't mix it up with this board's J9. In the radio program, choose that input for the 2 m band. No IO board? Use ANT.</li>
+<li>Tune the radio to 28.200 MHz, which is now 144.200.</li>
 <li>Feed a weak signal into the antenna hole: the TinySA's generator at 144.200 MHz and −60 dBm.</li>
 <li>For transmit, connect RF1 to J1. Put a U.FL lead on J9, then a 40 dB attenuator, then the TinySA. Add 40 to what it shows. Start at the lowest drive, key, and raise it in steps.</li>
 @@CHECKS
@@ -390,8 +392,9 @@ s16f|10 minutes, 1 minute on and 1 off, at 50 W|TEMP stays under 0.70 V, and not
 @@STAGE s17|On the air|@@
 @@DO@@
 <li>Check the antenna alone on the NanoVNA. Its SWR should be under 1.5 at your frequency.</li>
-<li>Connect the radio: RF1 to TX IN, ANT to RX OUT, CL2 to 116 MHz, EXTTR to PTT. Set the program's transverter offset to 116 MHz.</li>
-<li>Check once more that the radio's own 5 W amplifier and T/R switch are off. 5 W into RX OUT would destroy the receive mixer.</li>
+<li>Connect the radio: RF1 to TX IN, the IO board's receive input (its J9) to RX OUT, CL2 to 116 MHz, and an RCA cable from EXTTR to PTT. Without an IO board, ANT goes to RX OUT. Set the program's transverter offset to 116 MHz.</li>
+<li>Check once more that the radio's own 5 W amplifier is off for the 2 m band, and the T/R switch too if RX OUT is on ANT. 5 W into RX OUT would destroy the receive mixer.</li>
+<li><b>Leaving your HF antenna connected?</b> With receive on the IO board, it can stay on ANT. Three rules: keep any HF amplifier off or in standby on 2 m; switch this box off for HF, because EXTTR keys it on every band; and keep the two antennas well apart, or strong HF could overload the receive amplifier, even with the box off. The first time, unplug the HF side, then reconnect it at low power and compare.</li>
 <li>Start at 5 W with a friend listening, then go up. Ask about your audio and your width.</li>
 <li>Ground the mast, use a coax lightning arrestor, and keep the mast farther from power lines than its height. At 50 W, keep people at least 4 m from a simple whip and 9 m from the front of a 10 dBi beam.</li>
 @@CHECKS

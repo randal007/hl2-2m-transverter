@@ -35,7 +35,7 @@ def deck(sources,tstop,k={},amps=True,bleed=False,trim=.88,swr=.8,fan=True,sw2=T
         elif re.match(r'R\d',r): o.append(f'{r} {N(r,1)} {N(r,2)} {num(v)*(k["rtol"] if r in("R31",) else 1):g}')
         elif r=='L18': o+=[f'L18 {N(r,1)} L18x 10u',f'RL18 L18x {N(r,2)} .1']
         elif r[0]=='Q': o+=[f'M{r} {N(r,3)} {N(r,1)} {N(r,2)} {N(r,2)} {"P3401" if "3401" in v else "N3400" if "3400" in v else "N7002"} L=1u W=1u']+([f'CG{r} {N(r,1)} {N(r,2)} 600p',f'CM{r} {N(r,1)} {N(r,3)} 60p'] if 'AO' in v else [f'CG{r} {N(r,1)} {N(r,2)} 40p'])
-        elif r in('D1','D2','D8','D10'): o.append(f'{r} {N(r,1)} {N(r,3)} BAT54')
+        elif r in('D1','D2','D8','D10','D13'): o.append(f'{r} {N(r,1)} {N(r,3)} BAT54')
         elif r in('D9','D11'): o.append(f'{r} {N(r,2)} {N(r,1)} SS14')
         elif r=='D3': o.append(f'D3 0 {N(r,1)} TVS')
         elif r in('D4','D5'): o.append(f'{r} {N(r,2)} {N(r,1)} LED')
@@ -178,6 +178,13 @@ def fast():
         J.append((s,dict(vn=rnd.choice((1,1.7,2.5)),vq5=rnd.choice((.65,1.45)),seqc=rnd.choice((.8,1.1)),vggc=rnd.choice((.65,1.1)),coilc=rnd.choice((.75,1.1))),rnd.choice((.88,1.))))
     R=pmap(onefast,J)
     print(f'  {len(R)} random patterns: biased with the relay coil off in {sum(q[0]>0 for q in R)}; shortest coil-on to bias {ms(min(q[1] for q in R))}; shortest bias-off to coil-off {ms(min(q[2] for q in R))}; 5V TX and 5V RX on together in {sum(q[3] for q in R)}')
+def line():
+    print('\n== The PTT line shared with an HL2 and its IO board (10k to 3.3 V through a Schottky diode)')
+    J=N('J5',1); io=f'VIO io 0 3.3\nRIO io gp 10k\nDIO gp {J} BAT54'
+    for nm,x in (('with D13',''),('without D13',f'RSH {N("D13",1)} {N("D13",3)} 1m')):
+        for w,s in (('SW1 off',dict(csw='0 0')),('supply unplugged',dict(sup='0 0')),('on, listening',{}),('on, sending',dict(cptt='0 1'))):
+            r=run(deck(s,.5,extra=io+'\n'+x),KEYS+[f'v({J})','v(gp)']); v=at(r,'v(gp)',.49)
+            print(f'  {nm:12s}{w:17s} jack {at(r,f"v({J})",.49):.2f} V, IO board sees {v:.2f} V = {"sending" if v<.8 else "listening" if v>2 else "UNCLEAR"}; PTT pad {at(r,"v(PTT_N)",.49):.2f} V')
 def bench():
     print('\n== What the build guide says to expect (stages 5 and 6, amplifiers not fitted)')
     for b in(False,True):
@@ -190,7 +197,7 @@ def bench():
     print(f'   33k from 5V to REF: REF {at(r,"v(VREF)",1.1):.2f} V, SEQ {peak(r,"v(SEQ)",.7,1.2):.2f} V, VGG {peak(r,"v(VGG)",.75,1.2):.2f} V at most')
 if __name__=='__main__':
     sys.stdout.reconfigure(line_buffering=True)
-    A=dict(key=key,power=power,swr=swr,heat=heat,fast=fast,bench=bench)
+    A=dict(key=key,line=line,power=power,swr=swr,heat=heat,fast=fast,bench=bench)
     VALS.update(a.split('=') for a in sys.argv[1:] if '=' in a)
     if VALS: print('TRIAL VALUES',VALS)
     for a in [a for a in sys.argv[1:] if '=' not in a] or A: A[a]()

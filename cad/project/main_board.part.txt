@@ -301,7 +301,7 @@ part "Main circuit board" {
     q281 = slot(from: [-63 mm, 56.59 mm], to: [-63 mm, 55.7 mm], width: 0.25 mm)
     q282 = slot(from: [-60.99 mm, 58.45 mm], to: [-57.15 mm, 62.29 mm], width: 0.25 mm)
     q283 = slot(from: [-63.03 mm, 70.41 mm], to: [-62.99 mm, 70.45 mm], width: 0.25 mm)
-    q284 = slot(from: [-61.6 mm, -45 mm], to: [-59.3 mm, -45 mm], width: 0.25 mm)
+    q284 = slot(from: [-61.6 mm, -45 mm], to: [-60.838 mm, -46.05 mm], width: 0.25 mm)
     q285 = slot(from: [-65 mm, 58.41 mm], to: [-63.18 mm, 56.59 mm], width: 0.25 mm)
     q286 = slot(from: [-10.053 mm, -65.641 mm], to: [-10.053 mm, -69.297 mm], width: 0.25 mm)
     q287 = slot(from: [-63.18 mm, 56.59 mm], to: [-63 mm, 56.59 mm], width: 0.25 mm)
@@ -943,6 +943,7 @@ part "Main circuit board" {
     q923 = slot(from: [-1 mm, -7.5 mm], to: [23.2 mm, -7.5 mm], width: 7 mm)
     q924 = slot(from: [-1.45 mm, -48 mm], to: [-1 mm, -38.8 mm], width: 5 mm)
     q925 = slot(from: [15.5 mm, 2 mm], to: [15.5 mm, -0.087 mm], width: 0.25 mm)
+    q926 = slot(from: [-59.3 mm, -45 mm], to: [-58.963 mm, -47 mm], width: 0.25 mm)
   }
   tracks = extrude(tracks_plan, 0.05 mm)
   color tracks "#3f9168"
@@ -1555,6 +1556,9 @@ part "Main circuit board" {
     q604 = rect(1.6 mm, 2.3 mm, center: [-44.5 mm, 19.45 mm])
     q605 = rect(1.4 mm, 1.025 mm, center: [15.5 mm, -0.087 mm])
     q606 = rect(1.4 mm, 1.025 mm, center: [15.5 mm, -1.913 mm])
+    q607 = rect(1.475 mm, 0.6 mm, center: [-60.838 mm, -46.05 mm])
+    q608 = rect(1.475 mm, 0.6 mm, center: [-60.838 mm, -47.95 mm])
+    q609 = rect(1.475 mm, 0.6 mm, center: [-58.963 mm, -47 mm])
   }
   pads = extrude(pads_plan, 0.1 mm)
   color pads "#dcb13c"
@@ -1765,6 +1769,7 @@ part "Main circuit board" {
   frame sot_2_at = place(origin: [-60.05 mm, 57.5 mm, thick], z: [0, 0, 1], x: [0, -1, 0])
   frame sot_3_at = place(origin: [-55.7 mm, 69.5 mm, thick], z: [0, 0, 1], x: [0, -1, 0])
   frame sot_4_at = place(origin: [-41.7 mm, 69.5 mm, thick], z: [0, 0, 1], x: [0, -1, 0])
+  frame sot_5_at = place(origin: [-59.9 mm, -47 mm, thick], z: [0, 0, 1], x: [0, -1, 0])
   frame clamp_1_at = place(origin: [14.5 mm, -15.2 mm, thick], z: [0, 0, 1], x: [1, 0, 0])
   frame light_on_1_at = place(origin: [38.5 mm, 68.1 mm, thick], z: [0, 0, 1], x: [1, 0, 0])
   frame light_tx_1_at = place(origin: [46.5 mm, 68.1 mm, thick], z: [0, 0, 1], x: [1, 0, 0])

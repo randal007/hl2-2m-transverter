@@ -11,14 +11,16 @@
 <p><b>Remember.</b> SW1 doesn't switch the power module. The clamp D3 doesn't protect against a supply set too high: it starts to conduct near 18 V, and the module's limit is 17 V <b class="src data">data</b>. Keep the supply at 13.8 V and never above 15.</p>
 @@END@@
 
-@@AREA ptt|PTT input|J5 R19 C58 D4 D5 R20 R21@@
+@@AREA ptt|PTT input|J5 R19 C58 D13 D4 D5 R20 R21@@
 <p><b>What it is.</b> The wire that tells the box to transmit, and the two front lights.</p>
-<p><b>How it works.</b> PTT means push to talk. The Hermes Lite 2's EXTTR output pulls this line to ground when it transmits, like closing a switch. When nothing pulls it down, resistors hold it at 5 V. That's why the name ends in <code>_N</code>: it's active when <em>low</em>. R19 and C58 are a small filter, so RF picked up on the cable can't key the box. The green light shows the box is on. The red one shows it's in transmit.</p>
+<p><b>How it works.</b> PTT means push to talk. The Hermes Lite 2's EXTTR output pulls this line to ground when it transmits, like closing a switch. When nothing pulls it down, resistors hold it at 5 V. That's why the name ends in <code>_N</code>: it's active when <em>low</em>. R19 and C58 are a small filter, so RF picked up on the cable can't key the box.</p>
+<p><b>D13 is a one-way valve.</b> The radio can pull this line down through it, but the box can't pull the radio's side down. That matters because the Hermes Lite 2's IO board watches the same line to know when you're transmitting. With the box switched off but still plugged in, R28 would drag the line to about 0.9 V, where the IO board can't tell on from off <b class="src calc">calc</b>. With D13 it stays at 3.3 V, clearly off, so your HF gear shouldn't notice the box.</p>
+<p><b>The lights.</b> The green light shows the box is on. The red one shows it's in transmit.</p>
 @@END@@
 
 @@AREA switch5|5 V transmit and receive switching|Q1 Q2 Q3 D1 D2 R14 R15 R16 R17 C52 C53@@
 <p><b>What it is.</b> Two electronic switches. One powers the receive amplifier, the other the transmit amplifiers. Never both.</p>
-<p><b>How it works.</b> Q2 and Q3 are transistors used as switches. When you key, <code>5V_RX</code> goes off at once and <code>5V_TX</code> comes on about 10 ms later. When you release, <code>5V_TX</code> goes off at once and <code>5V_RX</code> comes back after about 40 ms. The delays come from a resistor slowly filling a 1 µF capacitor. The diodes D1 and D2 let it empty quickly, which is how each switch can be slow one way and fast the other.</p>
+<p><b>How it works.</b> Q2 and Q3 are transistors used as switches. When you key, <code>5V_RX</code> goes off at once and <code>5V_TX</code> comes on about 13 ms later. When you release, <code>5V_TX</code> goes off at once and <code>5V_RX</code> comes back after about 26 ms. The delays come from a resistor slowly filling a 1 µF capacitor. The diodes D1 and D2 let it empty quickly, which is how each switch can be slow one way and fast the other.</p>
 <p><b>Why.</b> The transmit and receive amplifiers use similar filters side by side. With both on, the box could howl like a microphone held next to its speaker.</p>
 @@END@@
 
