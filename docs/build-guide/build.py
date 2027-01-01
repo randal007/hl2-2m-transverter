@@ -41,10 +41,10 @@ def crop(refs,pad=(56,30,58,34),box=None):
     inn=[e for b,e in BX if b[2]>x0 and b[0]<x1 and b[3]>y0 and b[1]<y1 and not(e[:5]=='<text' and (b[0]<x0-1 or b[2]>x1+1 or b[1]<y0-3 or b[3]>y1+3))]
     w,h=x1-x0,y1-y0
     return f'<div class="sch"><svg viewBox="{x0:.0f} {y0:.0f} {w:.0f} {h:.0f}" style="width:{w*1.35:.0f}px;min-width:{w*1.05:.0f}px" role="img" aria-label="Schematic of {", ".join(refs[:6])}"><g fill="none" stroke-width="1.5">{"".join(e for e in inn if e[:5]!="<text")}</g>{"".join(e for e in inn if e[:5]=="<text")}</svg></div>'
-AWAY=dict(driver='C99 J9 C59',coupler='J6',rxamp='C91 L20 C92',swr='C98',temp='C81 U10 R42 R43 R44 R45 R46 R47',fan='Q14 R57')   # drawn elsewhere on the sheet
+AWAY=dict(driver='C99 J9 C59',coupler='J6',rxamp='C91 L20 C92 L21',rxmix='U15 L23 C102 C103 C104 C105 R10 R11 R12 C46 L24 C47 J2',swr='C98',temp='C81 U10 R42 R43 R44 R45 R46 R47',fan='Q14 R57')   # drawn elsewhere on the sheet
 ONLY=dict(mon='U11 U12 R48 R49 C84')
 def sch(k,refs): return crop(ONLY[k].split() if k in ONLY else [r for r in refs if r not in AWAY.get(k,'').split()])
-EXTRA={'drive':['C99','J9'],'rxlpf':['C91','L20','C92'],'comp':['U10','C81','R42','R43','R44','R45','R46','R47'],'mon2':['U13','R50','R52','C85','C88','Q10','Q12','R53','R55'],'mon3':['Q13','R56','Q14','R57'],'mon4':['SW3','L19','C89','U14','C90','D12']}
+EXTRA={'drive':['C99','J9'],'rxlpf':['C91','L20','C92','L21'],'ifamp':['U15','L23','C102','C103','C104','C105','R10','R11','R12','C46','L24','C47','J2'],'comp':['U10','C81','R42','R43','R44','R45','R46','R47'],'mon2':['U13','R50','R52','C85','C88','Q10','Q12','R53','R55'],'mon3':['Q13','R56','Q14','R57'],'mon4':['SW3','L19','C89','U14','C90','D12']}
 # ------------------------------------------------ board maps
 OUT=''.join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/>' for k,(x,y,w,h,_) in POS.items() if k[:2]!='TP' and k!='DC1')
 DEFS=f'''<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bd" viewBox="0 0 {W} {HH}"><rect class="b0" x=".3" y=".3" width="{W-.6}" height="{HH-.6}" rx="1.5"/><rect class="b1" x="5" y="21" width="58" height="113.5"/><g class="b2">{OUT}</g></symbol></defs></svg>'''
@@ -116,7 +116,7 @@ def bias():
 def levels():
     o=''
     for t,P,c,y,yt in(('Transmit, radio at full drive (dBm)',[('Radio RF1',17),('After pad',-9.8),('Mixer U1',-15.4),('Filter 1',-17.6),('Amp U2',6.6),('Filter 2, pad',-7.1),('Amp U3',17),('Drive, J9',15.2),('Module U7',47.4),('Antenna',47)],'c2',(-25,60),(-20,0,20,40)),
-      ('Receive, an S9 signal of −93 dBm (dBm)',[('Antenna',-93),('Relays, filter',-93.5),('Amp U4',-69.3),('Filter 3',-71.5),('Mixer U5',-77.3),('RX OUT',-80.7)],'c1',(-100,-55),(-100,-80,-60))):
+      ('Receive, an S9 signal of −93 dBm (dBm)',[('Antenna',-93),('Relays, filter',-93.7),('Amp U4',-69.5),('Filter 3',-71.7),('Mixer U5',-77.5),('Amp U15',-53.4),('RX OUT',-69.7)],'c1',(-100,-45),(-100,-80,-60))):
         n=len(P); a=Ch(940,230,(-.4,n-.6),y,[],yt,'',t,(46,14,34,34)); a.line([(i,v) for i,(_,v) in enumerate(P)],c)
         for i,(s,v) in enumerate(P):
             a.dot(i,v,c); a.lab(i,v,('+' if v>0 else '')+nice(round(v)),0,-10); a.o.append(f'<text class="ax" x="{a.X(i):.1f}" y="{a.h-12}" text-anchor="middle">{s}</text>')
@@ -139,7 +139,7 @@ def arch():
     ar=lambda d,c:f'<path class="ar {c}" d="{d}" marker-end="url(#m{c})"/>'
     c=lambda i:92+i*P
     TX=[('Pad','−27 dB'),('Mixer','28 → 144'),('Filter 1','band-pass'),('Amp','+25 dB'),('Filter 2','band-pass'),('Driver','+25 dB'),('Power','50 W'),('Filter','low-pass'),('SWR','pickup')]
-    RX=[('Filter','low-pass'),('Mixer','144 → 28'),('Filter 3','band-pass'),('Amp','+25 dB'),('Filter','low-pass'),('Relay','K2')]
+    RX=[('Amp, pad','+8 dB'),('Mixer','144 → 28'),('Filter 3','band-pass'),('Amp','+25 dB'),('Filter','low-pass'),('Relay','K2')]
     o+=f'<g class="bx"><rect x="0" y="16" width="72" height="206" rx="4"/><text x="36" y="112">Hermes</text><text x="36" y="128">Lite 2</text></g>'
     for i,(a,b) in enumerate(TX): o+=bx(c(i),16,a,b,'tx')+ar(f'M{c(i)-(20 if i==0 else 10)} 39H{c(i)-2}','tx')
     for i,(a,b) in enumerate(RX): o+=bx(c(i),176,a,b,'rx')+ar(f'M{c(i)} 199H{c(i)-(18 if i==0 else 8)}','rx')

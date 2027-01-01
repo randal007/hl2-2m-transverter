@@ -1,18 +1,26 @@
-# 2 m transverter: one-board KiCad project, revision 1
+# 2 m transverter: one-board KiCad project, revision 1.1
 
 Paper design. Nothing here has been built, and nobody has reviewed it yet.
-Revision 1 is the first board (owner, 2026-12-31). The drafts before it were lettered A to E. "VE7NHW" and "REV 1" are printed between the drive test socket and D3: change the number there and in both title blocks (`gen.py` writes the schematic's) for the next board.
+Revision 1 was the first finished layout (owner, 2026-12-31), and was never ordered. Revision 1.1 (owner, 2027-01-01) changes the receive side only: see below. The drafts before them were lettered A to E. "VE7NHW" and "REV 1.1" are printed between the drive test socket and D3: change the number there and in both title blocks (`gen.py` writes the schematic's) for the next board.
 This version replaces the two separate boards of revision A.
 
 - `transverter/`: the whole transverter on one board, with a parts list (`_bom.csv`)
 - `tv.pretty/`: footprints drawn for this project (module, coils, RF capacitor, connectors, switch, ESP32 sockets)
 - `transverter/transverter.kicad_pcb`: the board, placed and routed. It passes KiCad's design rules, but nobody has reviewed or built it.
 
+## What changed in revision 1.1 (2027-01-01)
+Ideas from Q5 Signal's transverters, simulated first (`../rf/README.md`). Calculated, not measured.
+- **Receive input:** L21 (100 nH to ground) with C91 8.2 pF, L20 68 nH, C92 18 pF and C31 22 pF. It still stops Wi-Fi, and now also takes HF down by about 15 dB at 28 MHz and 38 dB at 7 MHz, and drains static. Cost: about 0.13 dB.
+- **After the receive mixer:** R59, L22 and C100 give the mixer 50 ohms at the frequencies it throws away, and L13 and C101 pass 28 MHz. Then U15, a GVA-84+ amplifier (L23 and C102 to C105 feed it), a 16 dB pad (R10 to R12) and the low-pass C46, L24, C47.
+- Result: about 23 dB of receive gain instead of 12. Total noise figure 2.0 dB instead of 5.2 with the HL2's LNA gain at 25. Strong signals overload the radio about 11 dB sooner at the same LNA gain, so run it at 20 to 25.
+- U15 takes 108 mA from 5V_RX, so U6 now makes about 2 W in receive as well as on transmit.
+- On the board, only C46, C47 and R10 to R12 moved. Twelve parts were added, and the tracks between the receive mixer and RX OUT were redrawn by hand. Running `route.py` would lose them.
+
 ## What changed from revision A
 - One board. The two cables between the boards are now traces (TX_DRV and RX_IN).
 - Temperature sensor is an LM35DT/NOPB in a TO-220 package, bolted to the heatsink. Its tab is ground.
 - The power switch carries only the low-power rail, behind its own 2 A fuse. The module stays connected to 13.8 V with its gate at zero.
-- Two 7805s, U6 (main 5 V, about 2 W on transmit) and U14 (the XIAO's, about 1 W), both bolted to the main heatsink through windows (owner, 2026-12-30: no clip-on heatsinks). Their tabs are ground, so no insulator is needed. The heatsink's 75 C cutoff leaves them far below their own 125 C limit.
+- Two 7805s, U6 (main 5 V, about 2 W) and U14 (the XIAO's, about 1 W), both bolted to the main heatsink through windows (owner, 2026-12-30: no clip-on heatsinks). Their tabs are ground, so no insulator is needed. The heatsink's 75 C cutoff leaves them far below their own 125 C limit.
 - Front lights added. PTT input filtered.
 - R58, 4.7k from VGG to ground at the module's gate pin (owner, 2026-12-31): holds the bias off if RV1's ground end or its track opens. Don't leave it out.
 - D13, a BAT54 in the PTT line (owner, 2026-12-31): the radio can pull the line down, but a switched-off transverter can't. The HL2's IO board watches the same line.
@@ -21,7 +29,7 @@ This version replaces the two separate boards of revision A.
 - SW2 is a backup 85 C thermal switch (normally closed) in the bias line. It works without the 5 V rail or the comparators.
 - R25 drains static from the antenna.
 - Antenna jack is an SO-239.
-- Added for the layout: a 300 MHz low-pass (C91, L20 56 nH, C92) in front of the RX amplifier U4, which works to 4 GHz, to keep 2.4 GHz Wi-Fi out of it; and 100 pF (C93 to C97) at the XIAO pins that reach the protection circuits.
+- Added for the layout: a low-pass (C91, L20, C92) in front of the RX amplifier U4, which works to 4 GHz, to keep 2.4 GHz Wi-Fi out of it; and 100 pF (C93 to C97) at the XIAO pins that reach the protection circuits.
 
 ## Monitor
 - U12 is a Seeed XIAO ESP32S3, soldered flat by its edge pads (footprint `tv:XIAO_ESP32S3_SMD`, pads from Seeed's library) with its USB end on the board's front edge. Its USB-C socket overhangs 1.55 mm, to 0.45 mm from the front plate, which has a 13 x 7.5 mm cutout so a standard plug seats. Its lead goes to a Wi-Fi antenna on the front plate, away from the SO-239 and the RX amplifier. Power it down by pulling jumper SW3.

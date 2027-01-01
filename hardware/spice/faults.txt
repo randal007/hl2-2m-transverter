@@ -1,16 +1,16 @@
 No fault: all good []
-303 faults. 41 do something wrong at once, 12 only disable a protection, 250 are harmless or just stop it working.
+309 faults. 41 do something wrong at once, 12 only disable a protection, 256 are harmless or just stop it working.
 
 == Wrong at once
   C58  short                            BIASED WHILE NOT KEYED; relay pulled in while not keyed; no receive
   C75  open                             relay drops 0.4 ms before the bias
   C76  open                             bias only 0 ms after the relay (needs 15); SWR TRIP LOST (biased 100 %)
-  D1   open                             both amplifier supplies on together (132 ms)
+  D1   open                             both amplifier supplies on together (131 ms)
   D2   open                             both amplifier supplies on together (42 ms)
   D8   open                             biased with the relay not pulled in for 19 ms; of that with drive: 19 ms; no power out
   D8   short                            relay drops 0.1 ms before the bias
   D9   short                            biased with the relay not pulled in for 19 ms; of that with drive: 19 ms; no power out
-  D10  open                             bias stays on after release; biased with the relay not pulled in for 90 ms; relay drops 90.2 ms before the bias
+  D10  open                             bias stays on after release; biased with the relay not pulled in for 90 ms; relay drops 90.1 ms before the bias
   D10  short                            bias only 0 ms after the relay (needs 15); SWR TRIP LOST (biased 100 %)
   Q1   drain-source short               transmit and receive amplifiers on together
   Q1   gate-drain short                 transmit and receive amplifiers on together
@@ -38,11 +38,11 @@ No fault: all good []
   R15  open                             transmit and receive amplifiers on together
   R31  short                            bias only 0 ms after the relay (needs 15); SWR TRIP LOST (biased 100 %)
   R32  open                             bias stays on after release; biased with the relay not pulled in for 432 ms; SWR TRIP LOST (biased 100 %)
-  U6   input-output short               bias only 12 ms after the relay (needs 15); VGG reaches 11.5 V (module limit 5.5); 5 V rail at 13.8 V; both amplifier supplies on together (30 ms); SWR TRIP LOST (biased 44 %)
+  U6   input-output short               bias only 12 ms after the relay (needs 15); VGG reaches 11.5 V (module limit 5.5); 5 V rail at 13.7 V; both amplifier supplies on together (27 ms); SWR TRIP LOST (biased 44 %)
   RV1  bottom end open                  biased with the relay not pulled in for 7 ms; relay drops 7.1 ms before the bias
   K1   coil open                        biased with the relay not pulled in for 19 ms; of that with drive: 19 ms; no power out
   K1   coil shorted                     biased with the relay not pulled in for 19 ms; of that with drive: 19 ms; no power out
-  U10  bridge pins 3-4                  bias only 12 ms after the relay (needs 15); VGG reaches 11.5 V (module limit 5.5); 5 V rail at 13.8 V; both amplifier supplies on together (30 ms); SWR TRIP LOST (biased 44 %)
+  U10  bridge pins 3-4                  bias only 12 ms after the relay (needs 15); VGG reaches 11.5 V (module limit 5.5); 5 V rail at 13.7 V; both amplifier supplies on together (27 ms); SWR TRIP LOST (biased 44 %)
 
 == Protection lost, nothing else to notice
   C53  short                            SWR TRIP LOST (biased 100 %); no drive

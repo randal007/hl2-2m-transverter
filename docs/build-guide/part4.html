@@ -5,7 +5,7 @@
 <div class="tw"><table class="wide tp"><thead><tr><th>Pad</th><th>Resting</th><th>Transmitting</th><th>What it tells you</th></tr></thead><tbody>
 <tr><td><b>+12V</b></td><td>13.6–13.9 V</td><td>13.3–13.9 V</td><td>Power after SW1 and the 2 A fuse. It follows the supply, so it isn't exactly 12</td></tr>
 <tr><td><b>+5V</b></td><td>4.8–5.2 V</td><td>4.8–5.2 V</td><td>The main regulator, U6. Everything small depends on it</td></tr>
-<tr><td><b>5V RX</b></td><td>4.8–5.2 V</td><td>0 V</td><td>Power to the receive amplifier</td></tr>
+<tr><td><b>5V RX</b></td><td>4.8–5.2 V</td><td>0 V</td><td>Power to the two receive amplifiers, U4 and U15</td></tr>
 <tr><td><b>5V TX</b></td><td>0 V</td><td>4.8–5.2 V</td><td>Power to the two transmit amplifiers</td></tr>
 <tr><td><b>3V3</b></td><td>3.2–3.4 V</td><td>3.2–3.4 V</td><td>The ESP32's own supply. 0 V with the SW3 jumper off is normal</td></tr>
 <tr><td><b>PTT</b></td><td>about 5 V</td><td>0.7–0.9 V</td><td>The key line. Low means transmit</td></tr>
@@ -104,8 +104,9 @@
 <tr><td>Dead, no green light</td><td>The supply's own fuse, F1, F2, SW1, then +12V</td></tr>
 <tr><td>The 15 A fuse blows at once</td><td>Leads reversed, so D3 did its job. Then a short on the I− line</td></tr>
 <tr><td>Nothing works and D3 is very hot</td><td>Leads reversed, on a supply too small to blow the fuse. Unplug it at once</td></tr>
-<tr><td>Deaf on receive</td><td>116 MHz at J3. Then 5V RX, then U4's pad 3, then COIL (it should be high)</td></tr>
-<tr><td>Receives strong signals only</td><td>U4's 97 mA, then K2, then L20</td></tr>
+<tr><td>Deaf on receive</td><td>116 MHz at J3. Then 5V RX, then pad 3 of U4 and U15 (about 5 V each), then COIL (it should be high)</td></tr>
+<tr><td>Receives strong signals only</td><td>U4's 97 mA and U15's 108 mA, then K2, then L20</td></tr>
+<tr><td>Strong stations overload the radio</td><td>Its LNA gain: 20 to 25 is enough on 2 m</td></tr>
 <tr><td>FM broadcast stations heard on 2 m</td><td>Filter 3's tuning, or the shield lid</td></tr>
 <tr><td>A hum or birdie that comes and goes</td><td>Pull SW3 to switch off the ESP32. Then stop the fan</td></tr>
 <tr><td>Red light on but no power out</td><td>BIAS EN, SEQ and VGG, in that order. If all are right, measure the drive</td></tr>
@@ -131,7 +132,7 @@ r3|FWD pin at 50 W|about 1.9 V|calc|
 r4|RV2 middle pin|0.80 V|calc|
 r5|Radio drive setting for 50 W|your radio's own scale|rule|
 r6|Drive at J9, full|+13 to +17 dBm|calc|
-r7|Receive gain, antenna to RX OUT|+12 dB|calc|
+r7|Receive gain, antenna to RX OUT|+23 dB|calc|
 r8|Worst harmonic or spur, and its frequency|60 dB down or more|rule|
 r9|TEMP after 10 minutes on and off|under 0.70 V|rule|
 @@

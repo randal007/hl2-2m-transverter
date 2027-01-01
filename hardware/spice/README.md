@@ -2,7 +2,7 @@
 
 `python3 control.py` reads `transverter.kicad_sch` and runs the sequencer, module bias, heat cutoff, SWR trip, fan and supplies in ngspice. `python3 control.py swr R31=150k` tries another part value. Full output: `results.txt` (the design now) and `old-values.txt` (before the four values below changed).
 
-These are calculated results with simplified models built from typical datasheet limits. Nothing has been measured. The RF path, the board's copper and the ESP32 program are not included. The SWR runs assume that reflected power follows the bias voltage, and the reflected levels are examples.
+These are calculated results with simplified models built from typical datasheet limits. Nothing has been measured. Rerun on 2027-01-01 for revision 1.1, whose receive amplifier U15 adds 108 mA to 5V RX: times moved by about 0.1 ms, and nothing behaves differently. The RF path, the board's copper and the ESP32 program are not included. The SWR runs assume that reflected power follows the bias voltage, and the reflected levels are examples.
 
 ## Worked as intended
 - Switching on, fast or slow, with PTT released: the bias stays at 0 V. If SW1 closes onto a live supply the relay can click once, for about 15 ms, without any bias.
@@ -42,9 +42,9 @@ So D13, a BAT54, sits in the PTT line (owner, 2026-12-31). The keyed PTT pad now
 
 ## Fault sweep and power input (2026-12-31)
 
-`python3 faults.py` fails every part one at a time (303 faults: open, shorted, stuck, neighbouring pins bridged), with a normal key press, one that overheats and one into a bad antenna. Output: `faults.txt` (add `-v` to list the harmless ones too). `python3 power_in.py`: plugging in, bounce, reversed leads. Output: `power_in.txt`.
+`python3 faults.py` fails every part one at a time (309 faults in revision 1.1: open, shorted, stuck, neighbouring pins bridged), with a normal key press, one that overheats and one into a bad antenna. Output: `faults.txt` (add `-v` to list the harmless ones too). `python3 power_in.py`: plugging in, bounce, reversed leads. Output: `power_in.txt`.
 
-- 250 faults are harmless or just stop it working.
+- 256 faults are harmless or just stop it working.
 - **RV1's ground end going open** was the only fault found that leaves the bias on with neither heat cutoff able to remove it. Fixed the same day (owner: "Yes"): R58, 4.7k from VGG to ground, sits right at the module. With RV1's ground end open the bias now goes off after all, but about 7 ms after the relay lets go, and the drive is already off by then. R58 itself missing or open brings the old risk back, so the build guide checks it in stage 1.
 - Q6, Q8 or R32 failing leaves the module biased with the key up. There is no drive then, and the 85 C switch still cuts it. The guide's stage 14 current check would show it.
 - A 5 V regulator shorted from input to output, or U10 pins 3 and 4 bridged, puts about 12 V on the module's gate (its limit is 5.5 V). Nothing on the board stops that.

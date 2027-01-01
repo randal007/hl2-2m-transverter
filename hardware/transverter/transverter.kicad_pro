@@ -181,7 +181,27 @@
       },
       {
         "netclass": "RF_mW",
-        "pattern": "Net-(C47-Pad1)"
+        "pattern": "/RX_IF"
+      },
+      {
+        "netclass": "RF_mW",
+        "pattern": "Net-(C46-Pad1)"
+      },
+      {
+        "netclass": "RF_mW",
+        "pattern": "Net-(C100-Pad1)"
+      },
+      {
+        "netclass": "RF_mW",
+        "pattern": "Net-(C101-Pad1)"
+      },
+      {
+        "netclass": "RF_mW",
+        "pattern": "Net-(C105-Pad2)"
+      },
+      {
+        "netclass": "RF_mW",
+        "pattern": "Net-(U15-OUT{slash}5V)"
       },
       {
         "netclass": "RF_mW",

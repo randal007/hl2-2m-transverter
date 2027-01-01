@@ -1,0 +1,70 @@
+
+4. Same sensitivity, how much more signal before the HL2 overloads (its LNA gain can go down as ours goes up)
+   total 3.3 dB: A revision 1, 3.2 dB pad        HL2 LNA gain 39.1, total gain 51.5 dB
+   total 3.3 dB: B 1.2 dB pad                    HL2 LNA gain 28.4, total gain 42.7 dB, +8.8 dB headroom against the first line
+   total 3.3 dB: C Q5 network, no pad            HL2 LNA gain 26.0, total gain 41.6 dB, +9.9 dB headroom against the first line
+   total 3.3 dB: D Q5 network + our filter       HL2 LNA gain 26.6, total gain 41.9 dB, +9.6 dB headroom against the first line
+   total 3.3 dB: E D + 28 MHz amp, 16 dB pad     HL2 LNA gain 20.0, total gain 43.5 dB, +8.0 dB headroom against the first line
+   total 3.3 dB: the same with a PHA-13LN+       HL2 LNA gain 20.0, total gain 42.3 dB, +9.1 dB headroom against the first line
+   total 3.3 dB: F D + 28 MHz amp, 10 dB pad     HL2 LNA gain 20.0, total gain 49.4 dB, +2.1 dB headroom against the first line
+   total 3.3 dB: G 2nd 144 MHz amp, 10 dB pad    HL2 LNA gain 20.6, total gain 42.8 dB, +8.7 dB headroom against the first line
+   total 3.3 dB: B + HF filter at the input      HL2 LNA gain 29.1, total gain 43.3 dB, +8.2 dB headroom against the first line
+   total 3.3 dB: E + HF filter: revision 1.1     HL2 LNA gain 20.0, total gain 43.3 dB, +8.2 dB headroom against the first line
+   total 3.3 dB: Q5 Mini, full gain              HL2 LNA gain 21.0, total gain 41.9 dB, +9.6 dB headroom against the first line
+   total 2.7 dB: B 1.2 dB pad                    HL2 LNA gain 36.9, total gain 51.2 dB
+   total 2.7 dB: C Q5 network, no pad            HL2 LNA gain 29.2, total gain 44.8 dB, +6.4 dB headroom against the first line
+   total 2.7 dB: D Q5 network + our filter       HL2 LNA gain 29.8, total gain 45.1 dB, +6.2 dB headroom against the first line
+   total 2.7 dB: E D + 28 MHz amp, 16 dB pad     HL2 LNA gain 20.9, total gain 44.4 dB, +6.9 dB headroom against the first line
+   total 2.7 dB: the same with a PHA-13LN+       HL2 LNA gain 21.4, total gain 43.8 dB, +7.5 dB headroom against the first line
+   total 2.7 dB: F D + 28 MHz amp, 10 dB pad     HL2 LNA gain 20.0, total gain 49.4 dB, +1.9 dB headroom against the first line
+   total 2.7 dB: G 2nd 144 MHz amp, 10 dB pad    HL2 LNA gain 22.3, total gain 44.5 dB, +6.8 dB headroom against the first line
+   total 2.7 dB: E + HF filter: revision 1.1     HL2 LNA gain 21.4, total gain 44.7 dB, +6.5 dB headroom against the first line
+   total 2.7 dB: Q5 Mini, full gain              HL2 LNA gain 22.3, total gain 43.2 dB, +8.0 dB headroom against the first line
+
+1. Whole receiver. Noise figure (dB) with the HL2 LNA gain at 20, 25, 30, 40
+                                   gain   own    20    25    30    40   IP3 in   how much sooner the HL2 overloads than revision 1
+   A revision 1, 3.2 dB pad        12.4   1.3   9.7   5.2   3.8   3.3    -6.4    +0.0 dB at the same LNA gain
+   B 1.2 dB pad                    14.3   1.2   8.1   4.1   3.0   2.6    -6.4    +1.9 dB at the same LNA gain
+   C Q5 network, no pad            15.6   1.2   7.1   3.5   2.6   2.3    -6.4    +3.2 dB at the same LNA gain
+   D Q5 network + our filter       15.2   1.2   7.4   3.7   2.7   2.4    -6.4    +2.9 dB at the same LNA gain
+   E D + 28 MHz amp, 16 dB pad     23.5   1.4   3.1   1.9   1.7   1.6    -8.1    +11.1 dB at the same LNA gain
+   the same with a PHA-13LN+       22.3   1.2   3.3   1.8   1.6   1.5    -7.1    +10.0 dB at the same LNA gain
+   F D + 28 MHz amp, 10 dB pad     29.4   1.4   1.9   1.5   1.5   1.5    -8.1    +17.0 dB at the same LNA gain
+   G 2nd 144 MHz amp, 10 dB pad    22.1   1.6   3.6   2.1   1.9   1.8   -13.3    +9.8 dB at the same LNA gain
+   B + HF filter at the input      14.2   1.3   8.3   4.3   3.2   2.8    -6.3    +1.8 dB at the same LNA gain
+   E + HF filter: revision 1.1     23.3   1.6   3.2   2.0   1.8   1.7    -7.9    +10.9 dB at the same LNA gain
+   Q5 Mini, full gain              20.9   1.1   3.8   1.9   1.6   1.4    -8.7    +8.5 dB at the same LNA gain
+
+   Weak signal gained over revision 1, dB, at an antenna noise temperature of 250 K (very quiet), 1000 K, 3000 K (noisy)
+   A revision 1, 3.2 dB pad        LNA 20:  0.0  0.0  0.0   LNA 30:  0.0  0.0  0.0   LNA 40:  0.0  0.0  0.0
+   B 1.2 dB pad                    LNA 20:  1.6  1.2  0.7   LNA 30:  0.8  0.4  0.2   LNA 40:  0.7  0.3  0.1
+   C Q5 network, no pad            LNA 20:  2.7  1.9  1.1   LNA 30:  1.3  0.6  0.2   LNA 40:  1.1  0.4  0.2
+   D Q5 network + our filter       LNA 20:  2.4  1.7  1.0   LNA 30:  1.2  0.5  0.2   LNA 40:  1.0  0.4  0.2
+   E D + 28 MHz amp, 16 dB pad     LNA 20:  6.9  4.2  2.2   LNA 30:  2.3  0.9  0.4   LNA 40:  1.8  0.7  0.3
+   the same with a PHA-13LN+       LNA 20:  6.7  4.1  2.1   LNA 30:  2.4  1.0  0.4   LNA 40:  2.0  0.8  0.3
+   F D + 28 MHz amp, 10 dB pad     LNA 20:  8.2  4.7  2.4   LNA 30:  2.5  1.0  0.4   LNA 40:  2.0  0.8  0.3
+   G 2nd 144 MHz amp, 10 dB pad    LNA 20:  6.4  4.0  2.1   LNA 30:  2.1  0.9  0.3   LNA 40:  1.6  0.6  0.2
+   B + HF filter at the input      LNA 20:  1.5  1.1  0.7   LNA 30:  0.7  0.3  0.1   LNA 40:  0.6  0.2  0.1
+   E + HF filter: revision 1.1     LNA 20:  6.8  4.2  2.2   LNA 30:  2.2  0.9  0.3   LNA 40:  1.7  0.7  0.3
+   Q5 Mini, full gain              LNA 20:  6.1  3.9  2.0   LNA 30:  2.5  1.0  0.4   LNA 40:  2.0  0.8  0.3
+
+2. Mixer output network. Match seen by the mixer: higher is better, 0 means everything is reflected back into it
+   A revision 1                loss 28-30 MHz 3.5 to 3.6 dB, 116 MHz 27 dB down; match 28-30 MHz 14 dB (8 with a 3:1 radio), 116 MHz 0, 260 MHz 0
+   B 1.2 dB pad                loss 28-30 MHz 1.6 to 1.7 dB, 116 MHz 25 dB down; match 28-30 MHz 13 dB (5 with a 3:1 radio), 116 MHz 0, 260 MHz 0
+   C Q5 network                loss 28-30 MHz 0.2 to 0.3 dB, 116 MHz 13 dB down; match 28-30 MHz 33 dB (6 with a 3:1 radio), 116 MHz 29, 260 MHz 35
+   D Q5 network + our filter   loss 28-30 MHz 0.6 to 0.8 dB, 116 MHz 40 dB down; match 28-30 MHz 13 dB (5 with a 3:1 radio), 116 MHz 27, 260 MHz 34
+   C with 5 % parts, 2000 boards: loss up to 0.42 dB, match at least 22 dB
+
+3. Receive input network. Level reaching U4, dB against a straight wire, and its noise cost at 144-148 MHz
+   MHz                              4      7     14     21     28     50     70     88     98    108    144    146    148    162    440   2440   noise cost
+   revision 1                    -0.8   -0.3   -0.2   -0.1   -0.1   -0.0    0.0    0.1    0.1    0.1    0.3    0.3    0.3    0.4  -11.9  -57.0   0.13 dB
+   Q5 (330n, 18p, 82n)          -77.3  -58.9  -41.1  -31.3  -24.4  -12.1   -5.4   -1.9   -0.8   -0.1    0.6    0.6    0.6    0.6    0.0   -0.0   0.17 dB
+   revision 1.1, one coil added  -49.3  -37.6  -26.0  -19.6  -15.1   -7.6   -4.3   -2.5   -1.8   -1.3    0.0    0.1    0.1    0.2  -18.3  -62.1   0.26 dB
+   two coils added              -60.7  -49.0  -37.1  -30.3  -25.2  -15.6   -9.7   -5.6   -3.8   -2.3    0.0    0.1    0.1   -0.1  -15.7  -60.4   0.31 dB
+   revision 1.1, one coil added: C91 8.2p, L20 68n, C92 18p, coil 100n across C92, C31 22p
+   two coils added: C91 8.2p, L20 56n, C92 18p, coil 100n across C91 and C92, C31 15p
+   HF transmitter of 125 W (+51 dBm): level at U4 (limit +21 dBm, unpowered too) if the 2 m antenna picks it up 30 / 40 dB down
+   revision 1                  4 MHz +20/+10  7 MHz +21/+11  14 MHz +21/+11  21 MHz +21/+11  28 MHz +21/+11  50 MHz +21/+11
+   Q5 (330n, 18p, 82n)         4 MHz -56/-66  7 MHz -38/-48  14 MHz -20/-30  21 MHz -10/-20  28 MHz -3/-13  50 MHz +9/-1
+   revision 1.1, one coil added 4 MHz -28/-38  7 MHz -17/-27  14 MHz -5/-15  21 MHz +1/-9  28 MHz +6/-4  50 MHz +13/+3
+   two coils added             4 MHz -40/-50  7 MHz -28/-38  14 MHz -16/-26  21 MHz -9/-19  28 MHz -4/-14  50 MHz +5/-5

@@ -8,13 +8,13 @@ O = 'order'; os.makedirs(O, exist_ok=True)
 # value, references, needed, buy, maker's part | DigiKey: number, stock, price at 1, at 10 | Mouser: number, stock, price at 1, at 10 | note
 # None = not sold or none in stock there
 L = [
- ('8.2 pF C0G 0805', 'C1 C10 C16 C25 C36 C45', 6, 10, 'C0805C829D5GACTU', ('399-C0805C829D5GACTUCT-ND', 27356, .50, .284), ('80-C0805C829D5G', 24994, .33, .189), ''),
+ ('8.2 pF C0G 0805', 'C1 C10 C16 C25 C36 C45 C91', 7, 10, 'C0805C829D5GACTU', ('399-C0805C829D5GACTUCT-ND', 27356, .50, .284), ('80-C0805C829D5G', 24994, .33, .189), ''),
  ('12 pF C0G 0805', 'C2 C8 C17 C23 C37 C43', 6, 10, 'C0805C120J5GACTU', ('399-C0805C120J5GACTUCT-ND', 116293, .26, .138), None, 'Mouser not checked'),
  ('15 pF C0G 0805', 'C5 C20 C40', 3, 5, 'C0805C150J5GACTU', ('399-C0805C150J5GACTUCT-ND', 22902, .24, .134), ('80-C0805C150J5GAC', 27343, .13, .072), ''),
  ('2.4 pF C0G 0805', 'C4 C7 C19 C22 C39 C42', 6, 10, '08051A2R4CAT2A', ('478-10821-1-ND', 7492, .39, .39), ('581-08051A2R4CAT2A', 8468, .26, .149), "DigiKey's price for 10 wasn't shown, so its price for 1 is used"),
  ('68 pF C0G 0805', 'C46 C47', 2, 3, 'C0805C680J5GACTU', ('399-C0805C680J5GACTUCT-ND', 10008, .29, .16), ('80-C0805C680J5G', 38451, .12, .071), ''),
  ('39 pF C0G 0805', 'C49', 1, 2, 'C0805C390J5GACTU', ('399-C0805C390J5GACTUCT-ND', 24894, .53, .303), ('80-C0805C390J5G', None, .12, .068), "Mouser's stock read as 7,507 once and 0 once"),
- ('10 pF C0G 0805', 'C91 C92', 2, 3, 'C0805C100J5GACTU', ('399-C0805C100J5GAC7800CT-ND', 120477, .21, .114), ('80-C0805C100J5G', 240311, .11, .061), ''),
+ ('18 pF C0G 0805', 'C92', 1, 2, 'C0805C180J5GACTU', ('399-C0805C180J5GACTUCT-ND', 65352, .24, .134), None, 'Read 2027-01-01. Mouser not checked. Price for 10 assumed'),
  ('1 nF X7R 0805', 'C99', 1, 2, 'C0805C102K5RACTU', ('399-C0805C102K5RACTUCT-ND', 729527, .24, .132), ('80-C0805C102K5R', 134233, .19, .109), 'Only for the drive test'),
  ('Trimmer 3-10 pF', 'C3 C6 C9 C18 C21 C24 C38 C41 C44', 9, 10, 'SGC3S100', ('2447-SGC3S100CT-ND', 8283, 2.78, 1.86), None, '10 cost less than 9'),
  ('10 pF 500 V high-Q 1111', 'C64 C65', 2, 3, 'GQM22M5C2H100JB01L', ('490-5508-1-ND', 2459, 1.97, 1.279), None, 'Mouser not checked'),
@@ -24,11 +24,12 @@ L = [
  ('22 uF 35 V', 'C63', 1, 1, 'EEU-FC1V220', ('P11230-ND', 711, .62, .381), ('667-EEU-FC1V220', 6236, .39, .186), 'Leads 2.0 mm apart, holes 2.5 mm: spread them slightly'),
  ('47 uF 35 V', 'C82', 1, 1, 'EEU-FC1V470', ('P11232-ND', 5904, .74, .452), ('667-EEU-FC1V470', 4297, .48, .221), ''),
  ('470 nH 0805', 'L4 L8 L9', 3, 4, 'CW201212-R47J', ('CW201212-R47JCT-ND', 34423, .39, .324), ('652-CW201212-R47J', 7410, .26, .215), ''),
- ('330 nH 0805', 'L13', 1, 2, 'CW201212-R33J', ('CW201212-R33JCT-ND', 10055, .39, .324), ('652-CW201212-R33J', 7011, .26, .215), ''),
- ('100 nH 0805', 'L14 L15', 2, 3, 'CW201212-R10J', ('CW201212-R10JCT-ND', 5555, .39, .324), ('652-CW201212-R10J', 1075, .26, .215), ''),
- ('56 nH 0805', 'L20', 1, 2, 'CW201212-56NJ', ('118-CW201212-56NJCT-ND', 2000, .39, .324), ('652-CW201212-56NJ', 8211, .26, .215), ''),
- ('10 uH 1210, 0.7 A', 'L18 L19', 2, 2, 'LQH32PN100MN0L', ('490-5340-1-ND', 48985, .45, .372), ('81-LQH32PN100MN0L', 1272, .27, .219), 'Fan or ESP32 current only: under 0.4 A'),
+ ('330 nH 0805', 'L13 L22 L24', 3, 4, 'CW201212-R33J', ('CW201212-R33JCT-ND', 10055, .39, .324), ('652-CW201212-R33J', 7011, .26, .215), ''),
+ ('100 nH 0805', 'L14 L15 L21', 3, 4, 'CW201212-R10J', ('CW201212-R10JCT-ND', 5555, .39, .324), ('652-CW201212-R10J', 1075, .26, .215), ''),
+ ('68 nH 0805', 'L20', 1, 2, 'CW201212-68NJ', ('118-CW201212-68NJCT-ND', 5149, .39, .324), None, 'Read 2027-01-01 on the US site, US$0.26. The CA$ price is the one the rest of this series has'),
+ ('10 uH 1210, 0.7 A', 'L18 L19 L23', 3, 3, 'LQH32PN100MN0L', ('490-5340-1-ND', 48985, .45, .372), ('81-LQH32PN100MN0L', 1272, .27, .219), 'Fan, ESP32 or U15 current only: under 0.4 A'),
  ('2 mOhm 1% 2512', 'R18', 1, 1, 'CSNL2512FT2L00', ('CSNL2512FT2L00CT-ND', 482, 1.08, .693), ('708-CSNL2512FT2L00', 529, .71, .45), ''),
+ ('68 ohm 1% 0805', 'R10 R12', 2, 3, 'RC0805FR-0768RL', ('311-68.0CRCT-ND', None, .16, .061), None, 'Read 2027-01-01: DigiKey showed 20,430 in one place and none in another. If it has none, 68.1 ohm (RC0805FR-0768R1L) does the same job'),
  ('137 ohm 1% 0805', 'R22 R23', 2, 3, 'RC0805FR-07137RL', ('311-137CRCT-ND', 20262, .16, .061), ('603-RC0805FR-07137RL', 66189, .10, .018), ''),
  ('1.58 k 1% 0805', 'R39', 1, 2, 'RC0805FR-071K58L', ('311-1.58KCRCT-ND', 36479, .16, .061), ('603-RC0805FR-071K58L', 59476, .10, .018), ''),
  ('620 k 0805', 'R43 R45', 2, 3, 'RC0805FR-07620KL', ('311-620KCRCT-ND', 18778, .16, .061), ('603-RC0805FR-07620KL', 146745, .10, .018), ''),
@@ -59,6 +60,7 @@ L = [
  ('Heat switch, OPENS at 85 C', 'SW2', 1, 1, 'F20A08505ACFA06E / 67L085', ('317-1003-ND', 4809, 7.93, 6.812), ('874-67L085', 669, 10.23, 7.18), 'Must be normally closed. F20B and 67F are the wrong type: they close when hot'),
  ('Regulator 5 V', 'U6 U14', 2, 2, 'L7805CV', ('497-1443-5-ND', 79585, 2.05, 1.478), ('511-L7805CV', 1332, 1.28, .921), ''),
  ('Amplifier', 'U2 U3 U4', 3, 3, 'PGA-103+', None, ('139-PGA-103', 11226, 3.28, 3.28), 'Not at DigiKey'),
+ ('Receive amplifier, 28 MHz', 'U15', 1, 1, 'GVA-84+', ('3157-GVA-84+CT-ND', 2036, 4.83, 4.83), None, 'US$3.35 on DigiKey US 2027-01-01, converted. Same case as PGA-103+: keep them apart. LCSC C5445191 is the second choice'),
  ('Heat sensor, TO-220', 'U9', 1, 1, 'LM35DT', None, ('926-LM35DT', 4215, 7.42, 5.81), 'LM35DT/NOPB (lead-free) is out of stock at both; this is the same sensor with leaded finish'),
  ('Quad comparator', 'U10', 1, 1, 'LM2901DR', ('296-14593-1-ND', 8326, .69, .485), ('595-LM2901DR', 78129, .42, .288), ''),
  ('Current monitor', 'U11', 1, 1, 'INA226AIDGST', ('296-29100-1-ND', 277, 8.23, 8.23), None, 'The usual INA226AIDGSR is out of stock at both, but LCSC has it for US$0.67'),
@@ -96,7 +98,7 @@ def boards():
 if __name__ == '__main__':
     R = list(lines()); check()
     out('parts_to_buy.csv', ['Part', 'References', 'Needed', 'Buy', "Maker's part number", 'DigiKey number', 'DigiKey stock', 'DigiKey each CA$', 'DigiKey total CA$', 'Mouser number', 'Mouser stock', 'Mouser each US$', 'Mouser total US$', 'Mouser total CA$ (converted)', 'Cheaper at', 'Note'],
-        [[v, refs, need, buy, pn, d[0] if d else '', d[1] if d else 'none', f'{unit(d, buy):.3f}' if d else '', f'{td:.2f}' if d else '', m[0] if m else '', ('check' if m[1] is None else m[1]) if m else 'none', f'{unit(m, buy):.3f}' if m else '', f'{tm:.2f}' if m else '', f'{cad(tm):.2f}' if m else '',
+        [[v, refs, need, buy, pn, d[0] if d else '', ('check' if d[1] is None else d[1]) if d else 'none', f'{unit(d, buy):.3f}' if d else '', f'{td:.2f}' if d else '', m[0] if m else '', ('check' if m[1] is None else m[1]) if m else 'none', f'{unit(m, buy):.3f}' if m else '', f'{tm:.2f}' if m else '', f'{cad(tm):.2f}' if m else '',
           'DigiKey' if not m or (d and td <= cad(tm)) else 'Mouser', note] for v, refs, need, buy, pn, d, m, note, td, tm in R])
     out('compare_digikey_all.csv', ['Digi-Key Part Number', 'Manufacturer Part Number', 'Customer Reference', 'Quantity'], [[r[5][0], r[4].split(' / ')[0], r[1], r[3]] for r in R if r[5]])
     out('compare_mouser_all.csv', ['Mouser Part Number', 'Manufacturer Part Number', 'Customer Reference', 'Quantity'], [[r[6][0], r[4].split(' / ')[-1], r[1], r[3]] for r in R if r[6]])

@@ -48,7 +48,7 @@ NETCLASSES = {
 }
 RF_mW = ['/LO_TX', '/LO_RX', '/RX_IN', '/RX_K2', '/TX_A', '/TX_DRV', 'Net-(C1-Pad2)', 'Net-(C4-Pad2)', 'Net-(C10-Pad1)',
          'Net-(C10-Pad2)', 'Net-(C16-Pad2)', 'Net-(C22-Pad2)', 'Net-(C25-Pad2)', 'Net-(C26-Pad1)', 'Net-(C30-Pad2)',
-         'Net-(C35-Pad2)', 'Net-(C36-Pad2)', 'Net-(C42-Pad2)', 'Net-(C47-Pad1)', 'Net-(C48-Pad2)', 'Net-(J1-In)',
+         'Net-(C35-Pad2)', 'Net-(C36-Pad2)', 'Net-(C42-Pad2)', '/RX_IF', 'Net-(C46-Pad1)', 'Net-(C100-Pad1)', 'Net-(C101-Pad1)', 'Net-(C105-Pad2)', 'Net-(U15-OUT{slash}5V)', 'Net-(C48-Pad2)', 'Net-(J1-In)',
          'Net-(J2-In)', 'Net-(J3-In)', 'Net-(K2-NO_A)', 'Net-(U1-IF)', 'Net-(U1-RF)', 'Net-(U2-IN)', 'Net-(U3-IN)',
          'Net-(U4-IN)', 'Net-(U5-IF)', 'Net-(U5-RF)', 'Net-(U7-RF_IN)', 'Net-(J9-In)', 'Net-(U2-OUT{slash}5V)', 'Net-(U3-OUT{slash}5V)',
          'Net-(U4-OUT{slash}5V)', '/RX_RF']
@@ -140,8 +140,12 @@ put('C36', 52.4, Y4, 180)
 bandpass([48.0, 39.0, 30.0], Y4, ['C37', 'C40', 'C43'], ['L10', 'L11', 'L12'], ['C38', 'C41', 'C44'],
          [('C39', 43.5), ('C42', 34.5), ('C45', 25.6)], first_side=1)
 put('U5', 19.3, Y4 - 2.54, 90)            # RF in bottom right (21.84, Y4), IF bottom centre, LO top left
-put('C46', 22.2, Y4 + 5.0, 0); put('L13', 19.3, Y4 + 7.6, 270); put('C47', 22.2, Y4 + 10.2, 0)
-put('R10', 22.2, Y4 + 12.6, 0); put('R11', 19.3, Y4 + 15.0, 270); put('R12', 22.2, Y4 + 17.4, 0)
+# revision 1.1: mixer network, 28 MHz amplifier, 16 dB pad and low-pass. Its tracks were drawn by hand, none of them are in route.py
+put('L13', 19.3, Y4 + 7.6, 270)
+put('R59', 22.2, 113.0, 0); put('L22', 23.6, 110.7, 180); put('C100', 25.4, 113.3, 270); put('C101', 18.7, 119.4, 270)
+put('U15', 22.2, 121.4, 90); put('C105', 24.9, 126.64, 270); put('L23', 28.25, 124.8, 180); put('C102', 27.78, 121.52, 90)
+put('C103', 25.7, 121.52, 90); put('C104', 23.6, 117.3, 180); put('R10', 24.9, 130.2, 270); put('R11', 22.2, 129.29, 180)
+put('R12', 19.55, 130.2, 270); put('C46', 17.6, 130.2, 270); put('L24', 14.7, 129.25, 180); put('C47', 11.9, 130.2, 270)
 # LO splitter just inside the rear wall above J3 (x=37.5); both outputs drop to In2.
 put('C48', 37.5, 130.4, 90)               # from J3 up to the node at y=128.5
 put('C49', 37.5, 126.0, 90)                # node shunt
@@ -195,6 +199,7 @@ put('K2', 84.0, 97.0, 90)                  # bottom row: A1, NO A (49.9 ohm), CO
 put('R27', 90.6, 101.4, 90); put('D9', 76.8, 97.0, 90)        # 49.9 ohm load; coil flyback diode
 put('C31', 55.86, 89.9, 270)                # DC block into U4
 put('C92', 56.4, 86.9, 0); put('L20', 58.62, 89.2, 0); put('C91', 59.45, 86.4, 90)
+put('L21', 52.5, 86.9, 180)               # to ground: keeps HF and static out of U4 (revision 1.1)
 # 15 A path: Powerpole J4 -> fuse F1 (in the gap between the shield and K1) -> VIN_F along y 77 to 84 ->
 # shunt R18 -> VMOD -> module VDD lead (x 110). The INA226 reads the shunt over two thin Kelvin lines.
 put('F1', 68.5, 111.8, 90)

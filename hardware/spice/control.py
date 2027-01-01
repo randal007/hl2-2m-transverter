@@ -15,7 +15,7 @@ for (r,p),n in pn.items(): P.setdefault(r,{})[p]='0' if n=='GND' else re.sub(r'\
 N=lambda r,p:P[r][str(p)]
 SI=dict(p=1e-12,n=1e-9,u=1e-6,m=1e-3,k=1e3,R=1)
 def num(v): m=re.match(r'([\d.]+)\s*([pnumkR]?)',v); return float(m[1])*SI.get(m[2],1)
-RF=set('R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R13 R22 R23 R26 R27 R48 R49 R50 R51 R52 L16 L17 L19 L20 C89 C90 C85 C86 C87 C91 C92 C99 C59'.split())
+RF=set('R59 C100 C101 C105 L21 L22 L23 L24 R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R13 R22 R23 R26 R27 R48 R49 R50 R51 R52 L16 L17 L19 L20 C89 C90 C85 C86 C87 C91 C92 C99 C59'.split())
 CAPS_BIG={'C54':.05,'C63':.8,'C82':.4}          # electrolytics: series resistance, ohm
 VALS={}                                                       # trial values, e.g. R31=100k on the command line
 TYP=dict(vn=1.7,vq5=1.05,vp=.9,sink=16e-3,seqc=1,vggc=1,coilc=1,rtol=1,v5=5.0,bat=1)
@@ -55,7 +55,7 @@ def deck(sources,tstop,k={},amps=True,bleed=False,trim=.88,swr=.8,fan=True,sw2=T
         f'RV2a {N("RV2",1)} {N("RV2",2)} {1e4*(1-swr/(5*10/37))+1:g}',f'RV2b {N("RV2",2)} {N("RV2",3)} {1e4*swr/(5*10/37)+1:g}']
     if relays: o+=[f'LK1 {N("K1","A1")} k1x .7',f'RK1 k1x {N("K1","A2")} 360',f'LK2 {N("K2","A1")} k2x .3',f'RK2 k2x {N("K2","A2")} 1315']
     if fan: o.append(f'RFAN {N("J8",2)} {N("J8",1)} 60')
-    if amps: o+=['RU23 5V_TX 0 25.8','RU4 5V_RX 0 51.5']
+    if amps: o+=['RU23 5V_TX 0 25.8','RU4 5V_RX 0 51.5','RU15 5V_RX 0 46.3']    # 97 mA each, U15 108 mA
     if bleed: o+=['RBT 5V_TX 0 2.2k','RBR 5V_RX 0 2.2k']
     o+=['RMT 5V_TX 0 10meg','RMR 5V_RX 0 10meg']                      # a meter
     if leak: o+=[f'RLT 5V_TX p5V 5meg',f'RLR 5V_RX p5V 5meg']

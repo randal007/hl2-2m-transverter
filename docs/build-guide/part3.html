@@ -49,7 +49,7 @@ s0d|Someone else has reviewed the design|Done, and their points answered|rule|Do
 @@ENDSTAGE@@
 
 @@STAGE s1|Look over the board as it arrives|@@
-<p>The board shop fits 120 of the cheap, common parts. Find any problem now, while the board is still easy to send back. U8 and the transistors are already on it and can be hurt by static, so touch grounded metal before you handle it.</p>
+<p>The board shop fits 125 of the cheap, common parts. Find any problem now, while the board is still easy to send back. U8 and the transistors are already on it and can be hurt by static, so touch grounded metal before you handle it.</p>
 @@DO@@
 <li>Under a magnifier, look for missing parts, parts standing on end, and solder bridges between the legs of U8 and the transistors.</li>
 <li>Set the meter to ohms. Put the black lead on a GND pad and the red lead on each pad below. Wait for the reading to settle, as capacitors charge up.</li>
@@ -58,15 +58,15 @@ s1a|+12V pad to GND|Over 1 kΩ|rule|A short: look at C57 and U8 first
 s1b|+5V pad to GND|Over 1 kΩ|rule|A short: look at C56 and the transistors Q2, Q3, Q4 and Q8
 s1c|I+ pad and I− pad to GND|Over 100 kΩ, climbing|rule|This is the 15 A line. Don't go on until any short is found
 s1d|3V3 pad to GND|Over 1 kΩ|rule|Look at C84
-s1e|5V TX pad and 5V RX pad to GND|Over 1 kΩ|rule|Look at C12 to C14 and C27 to C29, or C32 to C34
+s1e|5V TX pad and 5V RX pad to GND|Over 1 kΩ|rule|Look at C12 to C14 and C27 to C29, or C32 to C34 and C102 to C104
 s1f|VGG pad to GND|4.5 to 4.9 kΩ|calc|This is R58, which holds the module's bias off if RV1 or its track fails. No reading: R58 is missing or not soldered. <b>Don't fit the module without it</b>
 @@
 @@ENDSTAGE@@
 
-@@STAGE s2|Solder the small RF parts and the coils|C1 C4 C7 C10 C16 C19 C22 C25 C36 C39 C42 C45 C2 C8 C17 C23 C37 C43 C5 C20 C40 C46 C47 C49 C91 C92 L4 L8 L9 L13 L14 L15 L20 L1 L2 L3 L5 L6 L7 L10 L11 L12 C3 C6 C9 C18 C21 C24 C38 C41 C44 J1 J2 J3@@
+@@STAGE s2|Solder the small RF parts and the coils|C1 C4 C7 C10 C16 C19 C22 C25 C36 C39 C42 C45 C2 C8 C17 C23 C37 C43 C5 C20 C40 C46 C47 C49 C91 C92 L4 L8 L9 L13 L14 L15 L20 L21 L22 L23 L24 R10 R12 L1 L2 L3 L5 L6 L7 L10 L11 L12 C3 C6 C9 C18 C21 C24 C38 C41 C44 J1 J2 J3@@
 <p>These are the parts of the three band-pass filters, the splitter and the small low-pass filters. No chip goes in yet.</p>
 @@DO@@
-<li>Take out one value at a time. These chips have no markings, and 8.2, 12 and 15 pF look identical. The 12 pF ones go at the outer two coils of each filter, the 15 pF ones at the middle coil. Check each strip on the meter's capacitance range if you have one.</li>
+<li>Take out one value at a time. These chips have no markings, and 8.2, 12 and 15 pF look identical. The 12 pF ones go at the outer two coils of each filter, the 15 pF ones at the middle coil. The one 18 pF is C92. Check each strip on the meter's capacitance range if you have one.</li>
 <li>Solder the chips. Tack one end, straighten the part, solder the other end, then go back to the first.</li>
 <li>Wind nine coils: 3 turns of 0.8 mm enamelled wire, close together, on a 5 mm drill bit. Spread each to 5 mm long. Scrape and tin the ends.</li>
 <li>Fit the coils with their legs as short as you can. Every extra millimetre of leg shifts the tuning.</li>
@@ -76,17 +76,18 @@ s1f|VGG pad to GND|4.5 to 4.9 kΩ|calc|This is R58, which holds the module's bia
 @@CHECKS
 s2a|Across each trimmer (its coil is beside it)|Under 1 Ω|calc|Open: the coil's enamel wasn't scraped off, or a cold joint
 s2b|J1 centre pin to GND|About 47 Ω|calc|51 Ω in parallel with 561. Something else: check R1, R2 and R3
-s2c|J2 centre pin to GND|About 155 Ω|calc|300 Ω in parallel with 320. Check R10, R11 and R12
+s2c|J2 centre pin to GND|About 52 Ω|calc|68 Ω in parallel with 218. Check R10, R11 and R12
 s2d|J3 centre pin to GND|No reading (open)|calc|C48 blocks DC. A short means solder on the SMA jack
+s2f|U5 pad 2 to GND|About 51 Ω|calc|This is R59 through L22. No reading: L22 or R59 has a cold joint
 s2e|U1 pad 3, U2 pad 1, U4 pad 1 and U5 pad 3, each to GND|No reading (open)|calc|A capacitor blocks DC at each of these. A short means a solder bridge
 @@
 @@ENDSTAGE@@
 
 @@STAGE s3|Check the passive parts with the NanoVNA|@@
 <p>S21 is how much gets <em>through</em>. S11 is how much <em>bounces back</em>. Loss shows as a negative number, so −1.8 dB means 1.8 dB lost.</p>
-<p>The empty pads of U1 to U5 are your connection points. Solder a pigtail's centre to the pad named below, and its braid to a ground pad right beside it.</p>
+<p>The empty pads of U1 to U5 and U15 are your connection points. Solder a pigtail's centre to the pad named below, and its braid to a ground pad right beside it.</p>
 @@DO@@
-<li>Recall the 50 to 500 MHz calibration, or make a new one from 10 to 500 MHz for the two 28 MHz tests.</li>
+<li>Recall the 50 to 500 MHz calibration, or make a new one from 10 to 500 MHz for the 28 MHz tests.</li>
 <li>Work through the table. Use short joints, and don't leave the iron on the pads long.</li>
 <li>For the splitter, solder a 51 Ω resistor from the <em>other</em> mixer's pad 6 to ground. A splitter reads wrong with one output open.</li>
 @@CHECKS
@@ -94,8 +95,10 @@ s3a|<b>Transmit attenuator:</b> J1 to U1 pad 2, at 28 MHz|S21 −26 to −28 dB|
 s3b|<b>Splitter, transmit side:</b> J3 to U1 pad 6, at 116 MHz|S21 −3 to −4.5 dB|calc|Check L14, C50 and C49
 s3c|<b>Splitter, receive side:</b> J3 to U5 pad 6, at 116 MHz|Within 0.5 dB of the other side|calc|A difference means one arm has a wrong value
 s3d|<b>Splitter input,</b> S11 at 116 MHz|−15 dB or lower|calc|Usually the missing 51 Ω on the other side
-s3e|<b>Receive output filter:</b> U5 pad 2 to J2, at 28 to 30 MHz|S21 −3 to −4.5 dB|calc|Check C46, C47 and L13
-s3f|The same path at 116 MHz|S21 −22 dB or lower|calc|L13 or a capacitor is missing or the wrong value
+s3e|<b>After the receive mixer:</b> U5 pad 2 to U15 pad 1, at 28 to 30 MHz|S21 0 to −1 dB|calc|Check L13, C101, L22 and C100
+s3f|The same path at 116 MHz|S21 −10 to −17 dB|calc|L13 or C100 is missing or the wrong value
+s3g|<b>Receive output:</b> U15 pad 3 to J2, at 28 to 30 MHz|S21 −15 to −18 dB|calc|This includes its 16 dB attenuator. Check R10 to R12, C105, C46, L24 and C47
+s3h|The same path at 116 MHz|S21 −34 dB or lower|calc|L24, C46 or C47
 @@
 <p>Take the 51 Ω resistor and pigtails off, and clean the pads with solder wick.</p>
 @@ENDSTAGE@@
@@ -193,32 +196,36 @@ s6p|Key up: PTT rising to 5V RX rising|6 to 60 ms|calc|R14 or C52
 <li>For the last two, move the first pigtail to U4 pad 1.</li>
 @@CHECKS
 s7a|Meter, no power: D6's plain end to GND|65 to 72 Ω|calc|137 Ω: the other resistor or the printed line is open
-s7b|Meter: antenna hole to GND|About 100 kΩ|calc|Under 1 kΩ: a bridge at K1, or C74 fitted by mistake
+s7b|Meter, no power: antenna hole to GND|Under 3 Ω|calc|That's L21, which drains static. No reading: K1, K2, L20 or L21 isn't making contact
+s7i|Keyed: antenna hole to GND|About 100 kΩ|calc|This is R26. Under 1 kΩ: a bridge at K1, or C74 fitted by mistake
 s7c|Keyed: module pad to antenna, 144 to 148 MHz|S21 −0.3 to −1 dB|calc|Over 1.5 dB: coils or relay
 s7d|Keyed: S11 at the module pad, 144 to 148 MHz|−14 dB or lower|calc|Adjust L16 and L17, then consider C73 and C74. See the <a href="#tune-lpf">tuning guide</a>
 s7e|Keyed: S21 at 288 MHz|−30 dB or lower|calc|A wrong capacitor, or the pigtails are too close together
 s7f|Keyed: S21 at 432 MHz|−45 dB or lower|calc|As above
-s7g|Released: antenna to U4 pad 1, 146 MHz|S21 −0.3 to −1 dB|calc|Check K1, K2, L20, C91 and C92
+s7g|Released: antenna to U4 pad 1, 146 MHz|S21 −0.4 to −1.2 dB|calc|Check K1, K2, L20, L21, C91 and C92
+s7j|Released: the same path at 28 MHz|S21 −14 dB or lower|calc|<b>This protects U4 from your HF transmitter.</b> Check L21 and C31
 s7h|Keyed: antenna to U4 pad 1, 146 MHz|S21 −45 dB or lower|rule|<b>This protects the receiver.</b> If it's poor, check that both relays move
 @@
 @@ENDSTAGE@@
 
-@@STAGE s8|Fit the three amplifiers|U2 U3 U4 C99 J9@@
+@@STAGE s8|Fit the four amplifiers|U2 U3 U4 U15 C99 J9@@
 <p>The amplifiers are static-sensitive. Touch grounded metal first.</p>
 @@DO@@
-<li>Solder U2, U3 and U4. Flood the wide tab with solder: it's the ground and it carries the heat.</li>
+<li><b>Sort the chips first.</b> U2, U3 and U4 are PGA-103+. U15 is the GVA-84+. They look alike, so open one bag at a time.</li>
+<li>Solder U2, U3, U4 and U15. Flood the wide tab with solder: it's the ground and it carries the heat.</li>
 <li>Fit J9 and C99, for the drive test. C99 comes off again before the power module goes in.</li>
-<li>Power from J4 again, limit 400 mA. The temporary regulator now gets warm, so keep its scrap of aluminium on and key for short periods.</li>
+<li>Power from J4 again, limit 400 mA. The temporary regulator now makes about 2 W, on receive too, so keep its scrap of aluminium on and switch off between tests.</li>
 <li>Check the current first. It tells you whether each chip is alive.</li>
 <li>For the gain tests, set the NanoVNA's output power to its lowest and put a <b>40 dB attenuator on port 1</b>. Add 40 to what it shows.</li>
 <li>Finally take the NanoVNA off, put a 50 Ω load on each open end, and look at J9 with the TinySA for signals that shouldn't be there.</li>
 @@CHECKS
-s8a|Resting: supply current|95 to 145 mA|calc|About 97 mA more than before. Not up: U4 or L9. Way up: U4 is backwards or bridged
+s8a|Resting: supply current|195 to 275 mA|calc|About 205 mA more than before: 97 for U4 and 108 for U15. Only half the rise: one of them is dead. Way up: one is backwards or bridged
 s8b|Keyed: supply current|230 to 340 mA|calc|About 97 mA for each of U2 and U3. Only half the rise: one of them is dead
-s8c|U4 pad 3 resting, U2 and U3 pad 3 keyed|4.8 to 5.1 V|calc|Low: L4, L8 or L9
+s8c|U4 and U15 pad 3 resting, U2 and U3 pad 3 keyed|4.8 to 5.1 V|calc|Low: L4, L8, L9 or L23
 s8d|<b>Transmit gain</b> at 146 MHz: U1 pad 3 to J9, keyed|+29 to +37 dB (screen: −11 to −3)|calc|About 25 dB low: one amplifier isn't working
 s8e|The same path, 144 to 148 MHz|Flat within 1.5 dB|calc|Touch up the trimmers
 s8f|<b>Receive gain</b> at 146 MHz: antenna to U5 pad 3, resting|+19 to +26 dB (screen: −21 to −14)|calc|Low: U4, or a relay not at rest
+s8h|<b>28 MHz amplifier:</b> U5 pad 2 to J2 at 28 to 30 MHz, resting|+5 to +10 dB (screen: −35 to −30)|calc|About 24 dB low: U15 isn't working
 s8g|TinySA on J9, keyed, no input, 10 to 1000 MHz|Nothing above −50 dBm|rule|A strong signal means it's oscillating. Check the ground tabs, C12 to C14 and C27 to C29
 @@
 @@ENDSTAGE@@
@@ -234,8 +241,8 @@ s8g|TinySA on J9, keyed, no input, 10 to 1000 MHz|Nothing above −50 dBm|rule|A
 <li>For transmit, connect RF1 to J1. Put a U.FL lead on J9, then a 40 dB attenuator, then the TinySA. Add 40 to what it shows. Start at the lowest drive, key, and raise it in steps.</li>
 @@CHECKS
 s9a|HL2 RF1 at full drive, by itself|+17 dBm or less|data|Over that: set a lower limit in the program and write it down
-s9b|<b>Receive gain:</b> 144.2 MHz at the antenna to 28.2 MHz at J2|+9 to +15 dB|calc|Low: check the 116 MHz level at J3. No signal at all: usually no 116 MHz
-s9c|Generator off: the radio's noise level with the transverter on, compared with off|10 dB higher or more|rule|No rise: U4 isn't amplifying
+s9b|<b>Receive gain:</b> 144.2 MHz at the antenna to 28.2 MHz at J2|+19 to +26 dB|calc|Low: check the 116 MHz level at J3. No signal at all: usually no 116 MHz
+s9c|Generator off, the radio's LNA gain at 30: its noise level with the transverter on, compared with off|About 12 dB higher|calc|Little rise: U4 or U15 isn't amplifying. At LNA gain 20 expect only about 5 dB
 s9d|<b>Drive</b> at J9 with RF1 at 0 dBm|−5 to +2 dBm|calc|See the level chart to find the weak stage
 s9e|Drive at J9 with RF1 at +10 dBm|+5 to +12 dBm|calc|As above
 s9f|<b>Drive at J9 with RF1 at full</b>|+13 to +17 dBm|calc|<b>+20 dBm is the module's limit.</b> Over +17: lower the radio's drive limit now. Under +13: find the weak stage

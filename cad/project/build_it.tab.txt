@@ -479,7 +479,7 @@
  "steps": [
   {
    "title": "Check the board as it arrives",
-   "note": "The board shop has already soldered 120 of its common small parts. They cost nothing extra to have fitted.\nEverything from here on is yours. Work from the hand-soldering list, and tick off each part.\nLook for bridges and missing parts before you add anything.",
+   "note": "The board shop has already soldered 125 of its common small parts. They cost nothing extra to have fitted.\nEverything from here on is yours. Work from the hand-soldering list, and tick off each part.\nLook for bridges and missing parts before you add anything.",
    "moves": [
     {
      "on": "main_board",
@@ -505,7 +505,7 @@
   },
   {
    "title": "Solder the filter chips",
-   "note": "Build the three filters first, while no mixer or amplifier connects to them.\nEach outer spot takes 15 pF. The middle one's 20 pF came fitted. Join the coils with 2.4 pF, and use 8.2 pF at both ends.",
+   "note": "Build the three filters first, while no mixer or amplifier connects to them.\nEach outer spot takes 12 pF, and the middle one 15 pF. Join the coils with 2.4 pF, and use 8.2 pF at both ends.",
    "moves": [
     {
      "add": [
@@ -650,7 +650,7 @@
   },
   {
    "title": "Solder mixers, amplifiers and chips",
-   "note": "Touch grounded metal first, since static can kill the amplifiers.\nMatch each pin 1 mark to the board.\nFlood each amplifier's tab with solder, as it carries the heat.\nD3, the big black diode, protects the supply, so check its stripe.",
+   "note": "Touch grounded metal first, since static can kill the amplifiers.\nMatch each pin 1 mark to the board.\nThree amplifiers are PGA-103+. The one by the RX IF jack is a GVA-84+: they look the same, so check the bag.\nFlood each amplifier's tab with solder, as it carries the heat.\nD3, the big black diode, protects the supply, so check its stripe.",
    "moves": [
     {
      "add": [

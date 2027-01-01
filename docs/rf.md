@@ -21,6 +21,14 @@ A G2RL-2 isn't an RF relay. If its contacts look like 10 to 20 nH, SWR through i
 ## Isolation
 Net gain at 144 MHz from the first filter to the antenna is about 65 dB. Keep the first filter and amplifier under the shield, at the far end from the output filter, with an unbroken ground between.
 
+## Receive path, revision 1.1 (2027-01-01)
+Calculated. Details and the options compared: `rf/README.md`, `rf/rx_options.py`.
+- Input: L21 100 nH to ground, C91 8.2 pF, L20 68 nH, C92 18 pF, then C31 22 pF into U4. About -15 dB at 28 MHz and -38 dB at 7 MHz, so an HF transmitter nearby can't overdrive U4, and the antenna has a DC path to ground in receive.
+- After the mixer U5: R59 (51 ohm) in series with L22 and C100 to ground soaks up 116 MHz and the sum frequency. L13 and C101 in series pass 28 MHz to U15.
+- U15 (GVA-84+, 24 dB) works to 7 GHz. Keep its two ground pins and tab on the top ground with vias close by, and C105 and the pad right at its output. C105 sits over the LO_TX stripline, with unbroken ground between them.
+- R10 to R12 (16 dB) give U15 and the radio a steady 50 ohms. U15 can give the radio at most about +6 dBm.
+- Gain 23 dB, input IP3 about -8 dBm.
+
 ## Mixer spur
 With a 116 MHz oscillator, 2LO-3IF and 5IF both cross the wanted signal at 145.000 MHz (IF 29.000). At 144.2 MHz the 2LO-3IF product lands at 147.4 MHz, inside the filters. Measure these. If they are too strong, lower the drive into the TX mixer.
 
@@ -42,7 +50,7 @@ Made by `hardware/scripts/layout.py`. Coordinates are mm from the left edge (x) 
 - The module window splits the board in two. Slow signals cross on In2 under the right side of the shield can. Behind the module (x 64 to 118) is only the 15 A path and what sits on it: fuse F1 between the shield and K1, TVS D3, C54, shunt R18 with the INA226 right beside it, and the 2 A fuse F2 to the power switch.
 - The rest is at the front, ahead of the shield: sequencer, TX/RX switching and the SWR trip at the left, buffers U13 next to the XIAO, the comparators U10 between the XIAO and the sensor window, the bias circuit and RV1 ahead of the windows, and the XIAO's own 7805 in the third window. The main 7805 (in its own window) and the fan driver are at the rear right.
 - The output low-pass column is at x 127.5. The 50 W line drops straight off the module lead (ground leads 1.4 mm either side), then turns 45 degrees into the column.
-- K2 lies with its contacts toward K1. The new RX low-pass sits inside the shield, just ahead of U4.
+- K2 lies with its contacts toward K1. The RX input filter sits inside the shield, just ahead of U4.
 
 ## Routing (`hardware/scripts/route.py`)
 - Shield can: a 1.2 mm ground ring on F.Cu with no solder mask, vias every 3 mm. Every line that crosses it goes under on In2, so the can needs no notches.
@@ -52,7 +60,7 @@ Made by `hardware/scripts/layout.py`. Coordinates are mm from the left edge (x) 
 
 ## ESP32 near the RF (research notes)
 - The XIAO ESP32S3 makes its 3.3 V with an SGM6029 buck running near 4 MHz (1.5 MHz in power-save). Its 7th harmonic is about 28 MHz, right on the IF. It is placed at the front centre (U12 at x 78, y 15), outside the shield and about 40 mm from the 50 W column. Keep its supply and signal lines away from the IF and LO lines, and filter them where they leave it.
-- The RX amplifier U4 (PGA-103+) works up to 4 GHz and had no filter in front of it. A Wi-Fi antenna on the rear plate, next to the SO-239, could have fed 2.4 GHz into it. Done (owner, 2026-12-30): the Wi-Fi jack is on the front plate, and a 300 MHz Butterworth low-pass (10 pF, 56 nH, 10 pF) sits in front of U4. Simulated with ideal parts: 0.25 dB loss at 146 MHz, 54 dB down at 2.44 GHz; real parts will give less, perhaps 30 to 40 dB.
+- The RX amplifier U4 (PGA-103+) works up to 4 GHz and had no filter in front of it. A Wi-Fi antenna on the rear plate, next to the SO-239, could have fed 2.4 GHz into it. Done (owner, 2026-12-30): the Wi-Fi jack is on the front plate, and a low-pass sits in front of U4. It was 10 pF, 56 nH, 10 pF; revision 1.1 changed it to the values under "Receive path". With ideal parts it is over 50 dB down at 2.44 GHz; real parts will give less, perhaps 30 to 40 dB.
 - 100 pF to ground at each XIAO pin that runs to the protection circuits (INHIBIT, FAN_FORCE, MON_TX, MON_SEQ, MON_BIAS), right at the pins. Done: each cap sits between its pin and the ground strip round the XIAO, so its ground end is on the strip.
 - The XIAO is soldered flat with a ground strip round three sides, ready for a shield can (owner, 2026-12-30). Its USB cable, if left plugged in, is an antenna into the box: use a clip-on ferrite.
 - Espressif's ESP32-S3 layout guide: keep every layer clear of copper under the antenna connector. The XIAO's U.FL is near the board's bottom-left corner. Route its lead away from the coils.

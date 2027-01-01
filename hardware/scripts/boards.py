@@ -9,9 +9,9 @@ def bpf(s,x,y):
     # 12/15/12 pF, not 15/20/15: the board's own copper adds a few pF to each resonator (rf/board_rf.py, 2026-12-31)
     res=lambda fx:[('p','C',fx),('w',5),('p','CT','3-10p'),('w',5),('p','L',COIL),('w',5)]
     return s.row(x,y,[('s','C','8.2p'),('w',2),*res('12p'),('s','C','2.4p'),('w',2),*res('15p'),('s','C','2.4p'),('w',2),*res('12p'),('s','C','8.2p')])
-def amp(s,x,y,rail):
+def amp(s,x,y,rail,cin='1n'):
     """DC block, PGA-103+, bias choke with decoupling, DC block"""
-    x=s.row(x,y,[('s','C','1n'),('w',1)]); s.add('PGA103',x+4,y,'PGA-103+','Package_TO_SOT_SMD:SOT-89-3'); s.gnd(x+4,y+3); x+=8
+    x=s.row(x,y,[('s','C',cin),('w',1)]); s.add('PGA103',x+4,y,'PGA-103+','Package_TO_SOT_SMD:SOT-89-3'); s.gnd(x+4,y+3); x+=8
     s.w((x,y),(x+2,y)); n=x+2
     s.add('L_V',n,y-2,'470n','Inductor_SMD:L_0805_2012Metric'); top=y-8; s.w((n,y-4),(n,top)); s.w((n,top),(n+5,top)); s.lab(n,top,rail)
     for k,v in enumerate(('100p','10n','1u')):
@@ -25,7 +25,7 @@ def sma(s,x,y,name,left):
 def mixgnd(s,x,y):
     s.w((x-1,y),(x,y));s.w((x,y),(x+1,y));s.gnd(x,y)
 
-T=s=Sch('transverter','2 m transverter, one board',['Paper design: not built, not reviewed. Run the module at 50 W','The heatsink, case, module fin and ground plane must be one solid ground','HQ = high-Q 500 V RF capacitors. C0G/NP0 for every other capacitor of 100 pF or less'],('"User" 700 726',700,726))
+T=s=Sch('transverter','2 m transverter, one board',['Paper design: not built, not reviewed. Run the module at 50 W','The heatsink, case, module fin and ground plane must be one solid ground','HQ = high-Q 500 V RF capacitors. C0G/NP0 for every other capacitor of 100 pF or less'],('"User" 700 780',700,780))
 s.by=166
 y=16
 s.txt(4,5,'TRANSMIT: 28 MHz in, 144 MHz up to +17 dBm out',2.4)
@@ -36,9 +36,12 @@ y=39
 s.w((4,y),(7,y)); s.lab(4,y,'TX_A'); x=bpf(s,7,y); x=pad(s,x,y,'100','100'); x=amp(s,x,y,'5V_TX'); x=pad(s,x,y,'470','10'); s.lab(x,y,'TX_DRV')
 y=62
 s.txt(4,51,'RECEIVE: 144 MHz in from the relays, 28 MHz out',2.4)
-s.lab(8,y,'RX_IN',True); x=s.row(8,y,[('w',1)]); x=amp(s,x,y,'5V_RX'); x=s.row(x,y,[('w',1)]); x=bpf(s,x,y)
+s.lab(8,y,'RX_IN',True); x=s.row(8,y,[('w',1)]); x=amp(s,x,y,'5V_RX','22p'); x=s.row(x,y,[('w',1)]); x=bpf(s,x,y)
 s.add('MIX_RFL',x+4,y,'ADE-1+','RF_Mini-Circuits:Mini-Circuits_CD636_H4.11mm'); mixgnd(s,x+4,y+3); s.lab(x+4,y-4,'LO_RX'); x+=8
-x=s.row(x,y,[('w',2),('p','C','68p'),('w',4),('s','L','330n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','68p'),('w',4)]); x=pad(s,x,y,'300','20'); sma(s,x,y,'RX OUT (HL2 IO board J9)',False)
+# Revision 1.1: R59, L22, C100, L13 and C101 give the mixer 50 ohms at every frequency (after Q5 Signal's L144-28M). The 28 MHz amplifier, pad and low-pass are drawn further down
+x=s.row(x,y,[('w',2)]); s.add('R_V',x,y+2,'51',ref='R59'); s.w((x,y+4),(x+4,y+4)); s.add('L_V',x,y+6,'330n','Inductor_SMD:L_0805_2012Metric','L22'); s.gnd(x,y+8); s.add('C_V',x+4,y+6,'100p',ref='C100'); s.gnd(x+4,y+8)
+x=s.row(x,y,[('w',7),('s','L','330n','Inductor_SMD:L_0805_2012Metric'),('s','C','100p',None,'C101'),('w',2),('l','RX_IF')])
+s.cnt.update(C=2,R=3,J=1)     # C46, C47, R10 to R12 and J2 keep their numbers
 y=86
 s.txt(4,77,'116 MHz OSCILLATOR SPLITTER',2.4)
 sma(s,8,y,'116 MHz (HL2 CL2)',True); x=s.row(8,y,[('w',1),('s','C','10n'),('w',2),('p','C','39p'),('w',5)])
@@ -213,9 +216,21 @@ s.ox=0
 
 # ---- added for the layout (kept at the end so earlier reference numbers don't move)
 s.ox,s.oy=100,170
-# RX input low-pass, 300 MHz Butterworth: keeps 2.4 GHz Wi-Fi out of the wideband RX amplifier U4
-s.txt(84,6,'RX INPUT LOW-PASS: 300 MHz, keeps Wi-Fi out of U4',2.0)
-s.lab(84,14,'RX_K2',True); x=s.row(84,14,[('w',2),('p','C','10p'),('w',3),('s','L','56n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','10p'),('w',3)]); s.lab(x,14,'RX_IN')
+# RX input filter (rf/rx_options.py): the low-pass half keeps 2.4 GHz Wi-Fi out of the wideband RX amplifier U4. L21 and the small C31 (22 pF)
+# keep HF transmitters out, and L21 drains static. U4 is connected to the antenna whenever the relays are released, even with the power off
+s.txt(84,6,'RX INPUT FILTER: keeps HF and Wi-Fi out of U4',2.0)
+s.lab(84,14,'RX_K2',True); x=s.row(84,14,[('w',2),('p','C','8.2p'),('w',3),('s','L','68n','Inductor_SMD:L_0805_2012Metric'),('w',1),('p','C','18p'),('w',5),('p','L','100n','Inductor_SMD:L_0805_2012Metric','L21'),('w',3)]); s.lab(x,14,'RX_IN')
+# 28 MHz amplifier (revision 1.1): raises the receiver's gain so the radio's own noise matters less. Then a 16 dB pad and the low-pass
+L08='Inductor_SMD:L_0805_2012Metric'
+s.txt(84,92,'28 MHz RECEIVE AMPLIFIER, 16 dB PAD AND LOW-PASS',2.0)
+y=106; s.lab(84,y,'RX_IF',True); s.w((84,y),(88,y)); s.add('PGA103',92,y,'GVA-84+','Package_TO_SOT_SMD:SOT-89-3','U15'); s.gnd(92,y+3); s.w((96,y),(98,y))
+s.add('L_V',98,y-2,'10u 1A','Inductor_SMD:L_1210_3225Metric','L23'); s.w((98,y-4),(98,y-8)); s.w((98,y-8),(103,y-8)); s.lab(98,y-8,'5V_RX')
+for k,(v,r) in enumerate((('100p','C102'),('10n','C103'),('1u','C104'))):
+    cx=103+5*k; s.add('C_V',cx,y-6,v,ref=r); s.gnd(cx,y-4)
+    if k<2: s.w((cx,y-8),(cx+5,y-8))
+s.w((98,y),(116,y))
+x=s.row(116,y,[('s','C','10n',None,'C105'),('w',1),('p','R','68',None,'R10'),('w',4),('s','R','150',None,'R11'),('w',1),('p','R','68',None,'R12'),('w',5),('p','C','68p',None,'C46'),('w',4),('s','L','330n',L08,'L24'),('w',1),('p','C','68p',None,'C47'),('w',4)])
+s.add('SMA_R',x+3,y,'RX OUT (HL2 IO board J9)',SMAFP,'J2'); s.gnd(x+3,y+3)
 # RF bypass at the monitor's pins that reach the protection circuits
 s.txt(84,26,'RF BYPASS AT THE XIAO PINS',2.0)
 for k,n in enumerate(('INHIBIT','FAN_FORCE','MON_TX','MON_SEQ','MON_BIAS')):

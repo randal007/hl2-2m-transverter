@@ -1,1 +1,1 @@
-{"title": "PTT diode, and receive through the IO board", "reason": "A new diode (D13) in the PTT line keeps a switched-off transverter from pulling the HL2's PTT line down. Receive now goes to the IO board's own input, so the HF antenna can stay connected."}
+{"title": "Receive amplifier, revision 1.1", "reason": "A 28 MHz amplifier after the receive mixer lifts weak signals over the radio's own noise. A coil at the receive input keeps HF transmitters and static out of the first amplifier."}

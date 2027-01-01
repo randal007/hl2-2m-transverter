@@ -94,12 +94,12 @@ class Sch:
     def gnd(s,x,y): s.add('GND',x,y,'GND')
     def txt(s,x,y,t,size=2): s.texts.append((x+s.ox+s.bx,y+s.oy+s.by,t,size))
     def row(s,x,y,items):
-        """draw a left-to-right chain; returns x of the last node"""
+        """draw a left-to-right chain; returns x of the last node. An entry is (kind, part, value, footprint, fixed reference)"""
         for it in items:
             k=it[0]
-            if k=='s': s.add(it[1]+'_H',x+2,y,it[2],*(it[3:4])); x+=4
+            if k=='s': s.add(it[1]+'_H',x+2,y,it[2],*(it[3:5])); x+=4
             elif k=='p':
-                s.add(it[1]+'_V',x,y+2,it[2],*(it[3:4])); s.gnd(x,y+4)
+                s.add(it[1]+'_V',x,y+2,it[2],*(it[3:5])); s.gnd(x,y+4)
             elif k=='w': s.w((x,y),(x+it[1],y)); x+=it[1]
             elif k=='l': s.lab(x,y,it[1])
         return x
@@ -151,7 +151,7 @@ class Sch:
         f=lambda v:('%.4f'%(v*G)).rstrip('0').rstrip('.')
         ef=lambda j='',h='',z=1.27:f'(effects (font (size {z} {z})){f" (justify {j})" if j else ""}{" (hide yes)" if h else ""})'
         o.append(f'(kicad_sch (version 20231120) (generator "tv_gen") (generator_version "1.0") (uuid "{s.root}") (paper {s.paper[0]})')
-        o.append(f'(title_block (title {q(s.title)}) (date "2026-12-31") (rev "1") (company "Randal Warren, VE7NHW") '+' '.join(f'(comment {i+1} {q(c)})' for i,c in enumerate(s.com))+')')
+        o.append(f'(title_block (title {q(s.title)}) (date "2027-01-01") (rev "1.1") (company "Randal Warren, VE7NHW") '+' '.join(f'(comment {i+1} {q(c)})' for i,c in enumerate(s.com))+')')
         o.append('(lib_symbols')
         for n in sorted({i['sym'] for i in s.items}):
             d=S[n];pw='(power) ' if d.get('power') else ''

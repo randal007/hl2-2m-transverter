@@ -1,5 +1,5 @@
 Value,References,Footprint,Mounting,LCSC # if known,Qty
-8.2p,C1 C10 C16 C25 C36 C45,C_0805_2012Metric,surface-mount,,6
+8.2p,C1 C10 C16 C25 C36 C45 C91,C_0805_2012Metric,surface-mount,,7
 12p,C2 C8 C17 C23 C37 C43,C_0805_2012Metric,surface-mount,,6
 3-10p,C3 C6 C9 C18 C21 C24 C38 C41 C44,C_Trimmer_SGC3S,surface-mount,,9
 2.4p,C4 C7 C19 C22 C39 C42,C_0805_2012Metric,surface-mount,,6
@@ -13,7 +13,7 @@ Value,References,Footprint,Mounting,LCSC # if known,Qty
 18p HQ,C68,C_1111_HighQ,surface-mount,,1
 2.2p tune,C73 C74,C_1111_HighQ,only if needed,,2
 47u 25V,C82,CP_Radial_D6.3mm_P2.50mm,through-hole,,1
-10p,C91 C92,C_0805_2012Metric,surface-mount,,2
+18p,C92,C_0805_2012Metric,surface-mount,,1
 1n,C99,C_0805_2012Metric,only if needed,C46653,1
 BAT54,D1 D2 D8 D10 D13,SOT-23,surface-mount,C22466368,5
 SMCJ16A,D3,D_SMC,surface-mount,,1
@@ -35,11 +35,12 @@ G2RL-2 DC12,K1,Relay_DPDT_Omron_G2RL-2,through-hole,,1
 G6K-2F-Y DC12,K2,Relay_DPDT_Omron_G6K-2F-Y,surface-mount,,1
 39 nH air,L1 L2 L3 L5 L6 L7 L10 L11 L12,AirCoil_39nH,through-hole,,9
 470n,L4 L8 L9,L_0805_2012Metric,surface-mount,,3
-330n,L13,L_0805_2012Metric,surface-mount,,1
-100n,L14 L15,L_0805_2012Metric,surface-mount,,2
+330n,L13 L22 L24,L_0805_2012Metric,surface-mount,,3
+100n,L14 L15 L21,L_0805_2012Metric,surface-mount,,3
 60 nH air,L16 L17,AirCoil_60nH,through-hole,,2
-10u 1A,L18 L19,L_1210_3225Metric,surface-mount,,2
-56n,L20,L_0805_2012Metric,surface-mount,,1
+10u 1A,L18 L19 L23,L_1210_3225Metric,surface-mount,,3
+68n,L20,L_0805_2012Metric,surface-mount,,1
+68,R10 R12,R_0805_2012Metric,surface-mount,,2
 2m 1% 2W,R18,R_2512_6332Metric,surface-mount,,1
 137 1%,R22 R23,R_0805_2012Metric,surface-mount,,2
 100k,R26,R_1206_3216Metric,surface-mount,,1
@@ -59,3 +60,4 @@ LM2901,U10,SOIC-14_3.9x8.7mm_P1.27mm,surface-mount,,1
 INA226,U11,MSOP-10_3x3mm_P0.5mm,surface-mount,,1
 Seeed XIAO ESP32S3,U12,XIAO_ESP32S3_SMD,surface-mount,,1
 MCP6004,U13,SOIC-14_3.9x8.7mm_P1.27mm,surface-mount,,1
+GVA-84+,U15,SOT-89-3,surface-mount,,1

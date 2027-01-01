@@ -93,6 +93,6 @@ if __name__=='__main__':
         if w=='3-10p':
             near=[q for q,(z,_) in parts.items() if q[0]=='C' and z in('12p','15p') and pn[q,'1']==pn[r,'1']][0];tr[r]=9.4e-12 if parts[near][0]=='12p' else 11.1e-12   # trimmer plus the board's own copper (rf/board_rf.py)
     m=U['RA80H1415M1'][0];print(U)
-    for nm,a,b,fs in(('TX pad',n('J1','1'),n('U1','2'),[28]),('Filter 1',n('U1','3'),n('U2','1'),[88,116,144,146,148]),('Filter 2+pad',n('U2','3'),n('U3','1'),[116,144,146,148]),('Driver to module',n('U3','3'),n(m,'1'),[146]),('RX in',n('K2','11'),n('U4','1'),[146,300,900,2440]),('RX filter',n('U4','3'),n('U5','3'),[88,116,144,146,148]),('RX low-pass',n('U5','2'),n('J2','1'),[28,30,116]),('Output filter',n(m,'4'),n('DC1','1'),[144,148,288,432])):
+    for nm,a,b,fs in(('TX pad',n('J1','1'),n('U1','2'),[28]),('Filter 1',n('U1','3'),n('U2','1'),[88,116,144,146,148]),('Filter 2+pad',n('U2','3'),n('U3','1'),[116,144,146,148]),('Driver to module',n('U3','3'),n(m,'1'),[146]),('RX in',n('K2','11'),n('U4','1'),[7,14,28,146,300,900,2440]),('RX filter',n('U4','3'),n('U5','3'),[88,116,144,146,148]),('RX mixer network',n('U5','2'),n('U15','1'),[28,30,116]),('RX pad and low-pass',n('U15','3'),n('J2','1'),[28,30,116]),('Output filter',n(m,'4'),n('DC1','1'),[144,148,288,432])):
         r=ac(parts,pn,a,b,fs,tr);print('  ',nm,' '.join(f'{f}:{x[0]:.2f}' for f,x in zip(fs,r)))
     for t,o in(('U1','U5'),('U5','U1')):print('  LO to',t,ac(parts,pn,n('J3','1'),n(t,'6'),[116],tr,ports=[n(o,'6')]).round(1)[0])

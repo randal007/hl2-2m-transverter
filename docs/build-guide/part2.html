@@ -93,11 +93,12 @@
 <p>R26 lets static electricity drain off the antenna slowly. C73 and C74 are empty spots. K1 isn't a real radio relay, and its contacts look like a small coil at 144 MHz. A few picofarads on each side can cancel that, if your measurements say it's needed.</p>
 @@END@@
 
-@@AREA rxamp|Receive input filter and amplifier|C91 L20 C92 C31 U4 L9 C32 C33 C34 C35@@
-<p><b>What it is.</b> A 300 MHz <b>low-pass filter</b>, then the low-noise receive amplifier.</p>
+@@AREA rxamp|Receive input filter and amplifier|C91 L20 C92 L21 C31 U4 L9 C32 C33 C34 C35@@
+<p><b>What it is.</b> A filter that keeps out Wi-Fi above 2 m and HF below it, then the low-noise receive amplifier.</p>
 @@SCH rxlpf@@
 <p><b>How it works.</b> C91, L20 and C92 pass 2 m with almost no loss, but take out 2.4 GHz. U4 still has gain up there, and there's a Wi-Fi antenna on the front of the box.</p>
-<p>U4 is the most important part of the receiver. The first amplifier sets how weak a signal you can hear, because everything after it amplifies its noise too. The PGA-103+ adds very little: 0.5 dB <b class="src data">data</b>. With the relay and filter ahead of it, the whole receiver should come out near 2 dB <b class="src calc">calc</b>. That's quieter than the sky and the neighbours on 2 m.</p>
+<p><b>L21 and C31 keep HF out.</b> The relays join this amplifier to the antenna whenever you aren't sending on 2 m, even with the power off. If your 2 m antenna picks up 125 W from an HF antenna next to it, 30 dB down, that's +21 dBm, the most U4 can survive <b class="src data">data</b>. L21 leads low frequencies to ground, and C31 is too small to let them by. Together they take off about 15 dB at 28 MHz and 38 dB at 7 MHz <b class="src calc">calc</b>. L21 also drains static from the antenna while you listen.</p>
+<p>U4 is the most important part of the receiver. The first amplifier sets how weak a signal you can hear, because everything after it amplifies its noise too. The PGA-103+ adds very little: 0.5 dB <b class="src data">data</b>. With the relay and filter ahead of it, the whole receiver should come out at 2 dB with the radio's LNA gain at 25, and 3.2 dB at 20 <b class="src calc">calc</b>. That's quieter than the sky and the neighbours on 2 m.</p>
 @@END@@
 
 @@AREA bpf3|Filter 3 (receive)|C36 C37 C38 L10 C39 C40 C41 L11 C42 C43 C44 L12 C45@@
@@ -105,10 +106,13 @@
 <p><b>How it works.</b> It sits between the receive amplifier and the mixer. Its main job is the <b>image</b>: it keeps 84 to 88 MHz out of the mixer, next to the FM broadcast band. It also keeps out paging, aircraft and commercial signals that would overload it. It goes <em>after</em> the amplifier so that its 1.8 dB loss doesn't spoil the noise figure.</p>
 @@END@@
 
-@@AREA rxmix|Receive mixer and 28 MHz output|U5 C46 L13 C47 R10 R11 R12 J2@@
-<p><b>What it is.</b> U5 shifts 144 MHz down to 28 MHz. A low-pass filter and a 3 dB attenuator follow.</p>
-<p><b>How it works.</b> It's the same mixer chip as in the transmitter, used the other way round. C46, L13 and C47 form a <b>three-element low-pass filter</b> that keeps the 28 to 32 MHz result and drops the 116 MHz leak by about 27 dB. R10, R11 and R12 make sure the mixer sees 50 ohms at every frequency. Without that, reflections go back into the mixer and make spurious signals.</p>
-<p>From the antenna to RX OUT the whole receive path has about 12 dB of gain <b class="src calc">calc</b>: enough to lift 2 m signals above the radio's own noise, but not so much that strong ones overload it.</p>
+@@AREA rxmix|Receive mixer and 28 MHz output|U5 R59 L22 C100 L13 C101 U15 L23 C102 C103 C104 C105 R10 R11 R12 C46 L24 C47 J2@@
+<p><b>What it is.</b> U5 shifts 144 MHz down to 28 MHz. An amplifier, a 16 dB attenuator and a low-pass filter follow.</p>
+<p><b>How it works.</b> It's the same mixer chip as in the transmitter, used the other way round. Two signals come out: 28 MHz, which you want, and 260 MHz, plus a leak of 116 MHz. L13 and C101 let only 28 MHz through. The others go through C100 into R59, a 51 ohm resistor that soaks them up. Without it they bounce back into the mixer and make spurious signals.</p>
+@@SCH ifamp@@
+<p><b>Why a second amplifier?</b> The Hermes Lite 2 is noisy on its own: its noise figure is about 15 dB at LNA gain 25, and 21 dB at 20. U15, a GVA-84+, lifts the signal by 24 dB <b class="src data">data</b> so that noise hardly matters. R10, R11 and R12 then take 16 dB off again, which keeps strong signals from overloading the radio and gives U15 a steady load. C46, L24 and C47 are a <b>three-element low-pass filter</b> that removes what's left of the 116 MHz.</p>
+<p>From the antenna to RX OUT the whole receive path has about 23 dB of gain <b class="src calc">calc</b>. <b>Set the radio's LNA gain to 20 to 25 on 2 m.</b> More gain makes it overload sooner and hears hardly anything extra.</p>
+<p><b>Don't swap the chips.</b> U15 looks exactly like U2, U3 and U4, and the pins are the same. It draws about 108 mA, and 130 at most <b class="src data">data</b>.</p>
 @@END@@
 
 @@AREA seq|Sequencer|Q4 R28 R29 D8 C75 R30 Q5 D9 D10 R31 C76@@

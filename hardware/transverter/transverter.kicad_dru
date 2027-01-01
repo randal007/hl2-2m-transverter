@@ -9,6 +9,11 @@
   (constraint clearance (min 0.15mm))
   (condition "A.memberOfFootprint('U11') && B.memberOfFootprint('U11')"))
 
+# C105 bridges the 116 MHz line LO_TX: its pads sit 0.275 mm from it either side.
+(rule "C105 over LO_TX"
+  (constraint clearance (min 0.27mm))
+  (condition "A.memberOfFootprint('C105') && B.NetName == '/LO_TX'"))
+
 # The case's slot rails rub on the outer 3.4 mm of both side edges: only ground there, on both faces.
 (rule "case rails: ground only"
   (layer outer)
