@@ -21,6 +21,14 @@
 - PTT diode and hookup (owner, 2026-12-31: "yeah, we might add it"): D13 (BAT54) in the PTT line keeps a switched-off transverter from pulling down the HL2's EXTTR line, which the IO board also watches. It replaced a 2.3 mm surface hop of that track at (9.6, 120); nothing else moved.
 - ESP32 firmware and app: not started.
 
+## Next (2026-12-31)
+1. Owner to answer: does the XPA125B change bands and key by itself through the TRRS cable today, and which file is on the Pico? Then test receive through the IO board's J9 ("ALT RX") with a signal and "RX in" selected.
+2. JLCPCB's saved quote is for the old board. Redo it with the new `hardware/order/jlcpcb_main_board.zip`, BOM and CPL. Stop before the cart: the owner orders.
+3. Measure the real case, Powerpole and power switch, and get a review by someone with RF power experience, before any order.
+4. Offered, not answered: a full-size paper print of the board, and putting the station hookup page on the public site.
+5. Ideas parked by the owner: a through-hole version on the same board size ("maybe we work on that later"). 70 cm was only asked about.
+- A reader suggested an LC low-pass instead of the 1.8 dB band-pass filters. Answer given: keep them. They sit in the small-signal stages, and a low-pass can't remove 116 MHz or 84 to 88 MHz. The 50 W output already has a low-pass (about 0.3 dB calculated). No change made.
+
 ## Owner's decisions
 - One four-layer board in a split extruded aluminum case (145 x 54 x 150 mm), circuit-board end plates, connectors on the board edge, no internal coax except the Wi-Fi lead.
 - Heatsink only, no extra plate: 150 x 150 x 25 mm from AliExpress, base about 3 mm.
@@ -40,7 +48,7 @@
 - This board is revision 1, with "VE7NHW" and "REV 1" on the silkscreen by the drive test socket (owner, 2026-12-31). For the next one, change that text, both title blocks and the 3D model's `main_board` part.
 - Licence: CERN-OHL-S v2, credited to Randal Warren, VE7NHW (owner, 2026-12-31: anyone who changes it must share the changed files and say who made it). Keep `NOTICE` and the credit in the guide.
 - No end-of-life parts. Prices in Canadian dollars. Keep it simple and easy to build.
-- HL2 hookup: RF1 to TX IN, the IO board's receive input (its J9, not this board's J9) to RX OUT, CL2 to 116 MHz, one RCA cable from EXTTR to PTT (owner, 2026-12-31). The HF antenna and Pure Signal stay connected. Without an IO board, ANT goes to RX OUT. The owner's XPA125B is keyed by the IO board, not by the RCA jack: a TRRS jack the owner added to the HL2 is wired inside to the IO board and carries band voltage and PTT. The controller takes PTT from EXTTR, so it keys the amplifier on every band: standby on 2 m, and the transverter off on HF. Whether the owner's IO board firmware (the XPA125B version) handles the J9 receive setting is not confirmed.
+- HL2 hookup: RF1 to TX IN, the IO board's receive input (its J9, not this board's J9) to RX OUT, CL2 to 116 MHz, one RCA cable from EXTTR to PTT (owner, 2026-12-31). The HF antenna and Pure Signal stay connected. Without an IO board, ANT goes to RX OUT. The owner's XPA125B is keyed by the IO board, not by the RCA jack: a TRRS jack the owner added to the HL2 is wired inside to the IO board and carries band voltage and PTT. The controller takes PTT from EXTTR, so it keys the amplifier on every band: standby on 2 m, and the transverter off on HF. Whether the owner's IO board firmware (the XPA125B version) handles the J9 receive setting is not confirmed. Seen in the owner's photo (2026-12-31) and matched to N2ADR's board file: J4 pin 8 is band voltage (GP8), J6 pin 6 is PTT (GP22, pulls to ground), J12 pin 2 is ground. The owner thinks the firmware is DL1BZ's, but DL1BZ's file of 2026-11-10 makes the band voltage with an external MCP4725 and never uses GP22, GP2 or GP3, so it can't drive those wires or switch J9: the Pico probably runs another version. Never join the amplifier's PTT to EXTTR: Xiegu's manual says 3.2 V or more on ACC pin 2 destroys its processor.
 
 ## Waiting on real parts
 Case inside width, slot height, screw positions, and how far the slot rails reach over the board (the outer 3.4 mm of both side edges has only ground on both faces, and the design rules enforce it; the fan plug's body starts 2.7 mm from the right edge, at the rear corner) (then set `BOARD` in layout.py and run `--outline`). Heatsink base thickness and fin gaps. The Powerpole PCB hole drawing (footprint is provisional). NKK switch hole sizes.
