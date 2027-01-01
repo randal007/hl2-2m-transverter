@@ -11,7 +11,7 @@
 - RF rules for the layout: `docs/rf.md`.
 - Build, test and tune guide (owner, 2026-12-30): `docs/build-guide.html`, made by `docs/build-guide/build.py` from `part1.html` to `part4.html`, the real schematic, `pos.json` (part positions), `board.webp` and `sweep.json`. If a part, value or position changes, update those and run it again. Expected readings are calculated or from datasheets, none measured. Published copy (it also stores the ticks and readings): https://claude.ai/artifact/VuTJctSL9J5LkveqUoV22t
 - The repo is public (owner, 2026-12-31), and GitHub Pages serves `docs/` from `main` at https://randal007.github.io/hl2-2m-transverter/. The README's guide menu links to section ids there (`#s0` to `#s17`, `#a-...`), so if a stage or area is added or renamed, update `README.md` too.
-- 3D viewer for the public: `docs/model.html`, `model.js` and `model.glb`. If `cad/project` changes, export the built model to a .json with the CAD tool (`model.export`), run `cad/viewer/make_glb.py`, and redo the pictures in `docs/img`.
+- 3D viewer for the public: `docs/model.html`, `model.js` and `model.glb`. If `cad/project` changes, export the built model to a .json with the CAD tool (`model.export`), run `cad/viewer/make_glb.py`, and redo the pictures in `docs/img` (`cad/viewer/pictures.sh`). The CAD tool is not on disk: fetch it from the 3D Builds artifact's own `artifact-type/` files, as its `SKILL.md` says.
 - 3D model of the whole case: `cad/project` (source files for the 3D Builds artifact). The published copy and the repo matched on 2027-01-01 (revision 1.1). Its board, parts, windows, holes and top tracks were generated from the KiCad board that day; if the board changes, the model must be updated to match. Case, heatsink and some connector bodies are still typical sizes.
 - Antenna jack close-up: `docs/antenna-jack.html` (owner likes it, 2026-12-31). Same model as https://claude.ai/artifact/UX8axYCATYn2w5ERCbJXmu; change both.
 - 3D view of the real routed board: `cad/board-view` (run `extract.py`, then serve the folder).
@@ -22,13 +22,16 @@
 - PTT diode and hookup (owner, 2026-12-31: "yeah, we might add it"): D13 (BAT54) in the PTT line keeps a switched-off transverter from pulling down the HL2's EXTTR line, which the IO board also watches. It replaced a 2.3 mm surface hop of that track at (9.6, 120); nothing else moved.
 - ESP32 firmware and app: not started.
 
-## Next (2026-12-31)
+## Next (2027-01-01)
+0. Revision 1.1 is finished, pushed, and live on the website, the build guide, the 3D Builds page and the parts list sheet. Nothing is half done.
 1. Owner to answer: does the XPA125B change bands and key by itself through the TRRS cable today, and which file is on the Pico? Then test receive through the IO board's J9 ("ALT RX") with a signal and "RX in" selected.
 2. JLCPCB's saved quote is for the board before revision 1.1. Redo it with the new `hardware/order/jlcpcb_main_board.zip`, BOM and CPL. Stop before the cart: the owner orders.
 3. Measure the real case, Powerpole and power switch, and get a review by someone with RF power experience, before any order.
 4. Offered, not answered: a full-size paper print of the board, and putting the station hookup page on the public site.
 5. Ideas parked by the owner: a through-hole version on the same board size ("maybe we work on that later"). 70 cm was only asked about.
-- A reader suggested an LC low-pass instead of the 1.8 dB band-pass filters. Answer given: keep them. They sit in the small-signal stages, and a low-pass can't remove 116 MHz or 84 to 88 MHz. The 50 W output already has a low-pass (about 0.3 dB calculated). No change made.
+- A reader suggested an LC low-pass instead of the 1.8 dB band-pass filters. Answer given: keep them. They sit in the small-signal stages, and a low-pass can't remove 116 MHz or 84 to 88 MHz. The 50 W output already has a low-pass (about 0.3 dB calculated). No change made. The owner posted that answer; on 2027-01-01 they got a follow-up to paste about revision 1.1 and how it compares with Q5 (posted or not: unknown).
+- HL2 LNA gain: the owner usually runs 20, and says it can be changed or left on automatic. Don't ask again.
+- Parts list sheet: https://claude.ai/artifact/PSc16Ns83zaPSqx2aKhTAu (rebuilt from `hardware/order` on 2027-01-01). Update it when the order files change.
 
 ## Owner's decisions
 - One four-layer board in a split extruded aluminum case (145 x 54 x 150 mm), circuit-board end plates, connectors on the board edge, no internal coax except the Wi-Fi lead.
